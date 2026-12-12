@@ -11,18 +11,16 @@ use std::fs;
 use std::path::{Component, Path, PathBuf};
 
 const LAUNCHER_HINT: &str =
-    "Horizon does not download the game: play {version} once in the launcher you play \
-Minecraft Java Edition with so it downloads the game's files, then rerun. Horizon reads the \
-official launcher's folder, ATLauncher's and the CurseForge app's; for Prism Launcher or MultiMC, \
-pass --prism-dir with its folder; for the Modrinth App or GDLauncher, prepare from the Horizon \
-launcher, which finds their files. If your launcher keeps \
-them in another folder, pass --minecraft-dir or set HORIZON_MINECRAFT_DIR, or name the files with \
---version-json, --client-jar, --libraries-dir and --assets-dir. Or, signed in with an account that \
-owns the game, prepare with downloading: Download and prepare in the Horizon launcher, or \
-horizon-launcher prepare --download, fetches every file {version} needs from Mojang.";
-const SERVER_HINT: &str = "Horizon does not download the game: download the {version} server jar yourself (minecraft.net/download/server \
-while {version} is the current release, otherwise the downloads.server.url in your launcher's \
-versions/{version}/{version}.json), then pass --server-jar PATH or set HORIZON_SERVER_JAR.";
+    "CxW Rust System does not download the game by itself: when prepared from CxW Launcher, \
+the launcher downloads the needed {version} files into its managed CxW Rust System folder \
+for you, no other launcher required. Preparing standalone: play {version} once in any \
+Minecraft Java Edition launcher so it downloads the game's files, then rerun; or pass \
+--minecraft-dir (or set CXW_MINECRAFT_DIR), --prism-dir for Prism Launcher or MultiMC \
+folders, or name the files with --version-json, --client-jar, --libraries-dir and --assets-dir.";
+const SERVER_HINT: &str = "CxW Rust System does not download the game by itself: download the {version} server jar yourself (minecraft.net/download/server \
+while {version} is the current release, otherwise the downloads.server.url in \
+versions/{version}/{version}.json), then pass --server-jar PATH or set CXW_SERVER_JAR. \
+(CxW Launcher handles this for you during preparation.)";
 
 fn hint(text: &str, version: &str) -> String {
     text.replace("{version}", version)
@@ -2431,11 +2429,8 @@ mod tests {
     fn the_missing_file_hint_names_the_download() {
         let [files, _] = layouts(Path::new("minecraft"), "9.9");
         let text = files.hint("9.9");
-        assert!(text.contains("Download and prepare"), "{text}");
-        assert!(
-            text.contains("horizon-launcher prepare --download"),
-            "{text}"
-        );
+        assert!(text.contains("managed CxW Rust System folder"), "{text}");
+        assert!(text.contains("no other launcher required"), "{text}");
     }
 
     /// The import and the launcher's download plan take the same library (#21403): a corrupt jar
