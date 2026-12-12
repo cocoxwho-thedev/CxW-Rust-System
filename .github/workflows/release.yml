@@ -1,0 +1,108 @@
+name: Build and Release CxW Rust System
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            platform: windows
+            arch: x64
+            binary: CxW-Rust-System.exe
+            prepare: CxW-Rust-System-Prepare.exe
+          - runner: windows-11-vs2026-arm
+            platform: windows
+            arch: arm64
+            binary: CxW-Rust-System.exe
+            prepare: CxW-Rust-System-Prepare.exe
+          - runner: ubuntu-24.04
+            platform: linux
+            arch: x86_64
+            binary: CxW-Rust-System
+            prepare: CxW-Rust-System-Prepare
+          - runner: ubuntu-24.04-arm
+            platform: linux
+            arch: arm64
+            binary: CxW-Rust-System
+            prepare: CxW-Rust-System-Prepare
+          - runner: macos-15-intel
+            platform: macos
+            arch: x86_64
+            binary: CxW-Rust-System
+            prepare: CxW-Rust-System-Prepare
+          - runner: macos-15
+            platform: macos
+            arch: arm64
+            binary: CxW-Rust-System
+            prepare: CxW-Rust-System-Prepare
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+      - name: Set up Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v2
+      - name: Build CxW Rust System client and prepare tool
+        shell: bash
+        run: |
+          cargo build --locked --release -p horizon-game --bin CxW-Rust-System -p horizon-prepare --bin CxW-Rust-System-Prepare
+          test -s "target/release/${{ matrix.binary }}"
+          test -s "target/release/${{ matrix.prepare }}"
+          test -s research-lock.json
+      - name: Package standalone build
+        shell: bash
+        run: |
+          staging="release-package/CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}"
+          mkdir -p "$staging"
+          cp "target/release/${{ matrix.binary }}" "$staging/"
+          cp "target/release/${{ matrix.prepare }}" "$staging/"
+          cp research-lock.json LICENSE NOTICE README.md "$staging/"
+          cp packaging/icons/cxw_rust_system.png "$staging/" 2>/dev/null || true
+          mkdir -p release-assets
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            (cd release-package && pwsh -NoProfile -Command "Compress-Archive -LiteralPath 'CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}' -DestinationPath '../release-assets/CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}.zip' -CompressionLevel Optimal")
+          else
+            (cd release-package && zip -qr "../release-assets/CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}.zip" "CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}")
+          fi
+          ls -la release-assets
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}
+          path: release-assets/*
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all builds
+        uses: actions/download-artifact@v5
+        with:
+          pattern: CxW-Rust-System-*
+          path: release-assets
+          merge-multiple: true
+      - name: Create checksums and GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mapfile -t files < <(find release-assets -maxdepth 1 -type f -printf '%f\n' | sort)
+          test "${#files[@]}" -gt 0
+          (cd release-assets && sha256sum "${files[@]}" > SHA256SUMS.txt)
+          gh release create "${GITHUB_REF_NAME}" release-assets/* \
+            --repo "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" \
+            --title "CxW Rust System ${GITHUB_REF_NAME}" \
+            --generate-notes
