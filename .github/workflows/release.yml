@@ -66,6 +66,7 @@ jobs:
           cp "target/release/${{ matrix.binary }}" "$staging/"
           cp "target/release/${{ matrix.prepare }}" "$staging/"
           cp research-lock.json LICENSE NOTICE README.md "$staging/"
+          cp -a mods "$staging/mods"
           cp packaging/icons/cxw_rust_system.png "$staging/" 2>/dev/null || true
           mkdir -p release-assets
           if [ "${{ matrix.platform }}" = "windows" ]; then
