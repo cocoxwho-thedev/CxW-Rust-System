@@ -8,6 +8,6 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-horizon-mod-api = { path = "../../crates/horizon-mod-api" }
+cxw-rust-mod-api = { path = "../../crates/cxw-rust-mod-api" }
 
 [workspace]

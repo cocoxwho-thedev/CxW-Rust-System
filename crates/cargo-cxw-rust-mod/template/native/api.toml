@@ -1,0 +1,11 @@
+[package]
+name = "mod-{id}"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .cxw-rust-system/sdk/ by any `cargo cxw-rust-mod` command (the
+# launcher builds against its own copy of the same build). Any other registry dependency must be
+# pinned with `cxw-rust-launcher native-lock .` before building.
+cxw-rust-mod-api = { path = ".cxw-rust-system/sdk/api/crates/cxw-rust-mod-api" }
+{metadata}

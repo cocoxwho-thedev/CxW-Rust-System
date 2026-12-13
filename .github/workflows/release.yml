@@ -18,33 +18,33 @@ jobs:
           - runner: windows-latest
             platform: windows
             arch: x64
-            binary: CxW-Rust-System.exe
-            prepare: CxW-Rust-System-Prepare.exe
+            binary: cxw-rust-system.exe
+            prepare: cxw-rust-prepare.exe
           - runner: windows-11-vs2026-arm
             platform: windows
             arch: arm64
-            binary: CxW-Rust-System.exe
-            prepare: CxW-Rust-System-Prepare.exe
+            binary: cxw-rust-system.exe
+            prepare: cxw-rust-prepare.exe
           - runner: ubuntu-24.04
             platform: linux
             arch: x86_64
-            binary: CxW-Rust-System
-            prepare: CxW-Rust-System-Prepare
+            binary: cxw-rust-system
+            prepare: cxw-rust-prepare
           - runner: ubuntu-24.04-arm
             platform: linux
             arch: arm64
-            binary: CxW-Rust-System
-            prepare: CxW-Rust-System-Prepare
+            binary: cxw-rust-system
+            prepare: cxw-rust-prepare
           - runner: macos-15-intel
             platform: macos
             arch: x86_64
-            binary: CxW-Rust-System
-            prepare: CxW-Rust-System-Prepare
+            binary: cxw-rust-system
+            prepare: cxw-rust-prepare
           - runner: macos-15
             platform: macos
             arch: arm64
-            binary: CxW-Rust-System
-            prepare: CxW-Rust-System-Prepare
+            binary: cxw-rust-system
+            prepare: cxw-rust-prepare
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout source
@@ -54,7 +54,7 @@ jobs:
       - name: Build CxW Rust System client and prepare tool
         shell: bash
         run: |
-          cargo build --locked --release -p horizon-game --bin CxW-Rust-System -p horizon-prepare --bin CxW-Rust-System-Prepare
+          cargo build --locked --release -p cxw-rust-game --bin cxw-rust-system -p cxw-rust-prepare --bin cxw-rust-prepare
           test -s "target/release/${{ matrix.binary }}"
           test -s "target/release/${{ matrix.prepare }}"
           test -s research-lock.json

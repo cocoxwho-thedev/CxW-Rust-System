@@ -1,0 +1,19 @@
+[
+    {
+        "UpdateStageName": "CxW Rust System install script",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "CreateFile",
+        "UpdateSourceData": "#!/bin/bash\n# CxW Rust System server install (packaging/server/pterodactyl-egg.json). Runs in the installer container with the server\n# folder at /mnt/server (override with CXW_RUST_INSTALL_DIR for a dry run). Installs the CxW Rust System release CXW_RUST_VERSION\n# names (the newest Nightly by default) with packaging/server/install.sh, which installs only what\n# CxW Rust System's signed releases list pins, and writes cxw-rust-start.sh. Nothing of Mojang's is downloaded: the prepared\n# game files go in resources/ (docs/hosting.md).\nset -eu\nDIR=\"${CXW_RUST_INSTALL_DIR:-/mnt/server}\"\n# The installer comes from CxW Rust System's download host, or from GitHub when the installer isn't on that host.\nINSTALLERS=\"https://dl.cxw-rust.dev/install/install.sh https://raw.githubusercontent.com/cocoxwho-thedev/CxW-Rust-System/main/packaging/server/install.sh\"\nTAG=\"${CXW_RUST_VERSION:-nightly}\"\n[ -n \"$TAG\" ] || TAG=nightly\ndie() { echo \"cxw_rust install: $*\" >&2; exit 1; }\n# The tag becomes part of a URL and of messages; the panel's field is free text, so accept only what a tag looks like.\ncase \"$TAG\" in\n  \"\"|[!A-Za-z0-9]*|*[!A-Za-z0-9._-]*) die \"CXW_RUST_VERSION must be a release tag (letters, digits, '.', '_' and '-'), not '$TAG'\" ;;\nesac\n[ \"${#TAG}\" -le 64 ] || die \"CXW_RUST_VERSION is longer than a release tag can be\"\ncommand -v curl >/dev/null || die \"curl is needed\"\n# install.sh checks the list's signature with OpenSSL 3, which an installer image may lack.\ncommand -v openssl >/dev/null || { command -v apt-get >/dev/null && apt-get update -qq && apt-get install -y -qq openssl >/dev/null; } || die \"OpenSSL 3 is needed\"\nmkdir -p \"$DIR\"\ncd \"$DIR\"\nTMP=$(mktemp -d)\ntrap 'rm -rf \"$TMP\"' EXIT\nGOT=\nfor INSTALLER in $INSTALLERS; do\n  curl -fsSL --proto =https -o \"$TMP/install.sh\" \"$INSTALLER\" && { GOT=1; break; }\ndone\n[ -n \"$GOT\" ] || die \"could not download the installer from $INSTALLERS\"\nsh \"$TMP/install.sh\" --version \"$TAG\" --dir \"$TMP/inst\" --bin \"$TMP/bin\"\nRELEASE=$(cd -P \"$TMP/inst/current\" && pwd)\n# Replace the program, keep the server's own files (server.toml, worlds, resources/).\nrm -rf \"$RELEASE/.local\" \"$DIR/cxw_rust\"\nmv \"$RELEASE\" \"$DIR/cxw_rust\"\nmkdir -p \"$DIR/resources\"\ncat > \"$DIR/cxw-rust-start.sh\" <<'START'\n#!/bin/sh\n# Starts cxw-rust-server in the server folder of a hosting panel (the Pterodactyl egg; docs/hosting.md).\n# The program sits in ./cxw_rust/, the prepared game files in ./resources/. The first start writes server.toml\n# from the panel's CXW_RUST_* variables (cxw-rust-server init: CXW_RUST_EULA, WORLD, SEED, WHITELIST, PLAYERS, OP,\n# ONLINE); the port always follows the panel's allocation (SERVER_PORT).\ncd \"$(dirname \"$0\")\" || exit 1\nif [ ! -f server.toml ]; then\n  ./cxw_rust/cxw-rust-server init --yes --port \"${SERVER_PORT:-25565}\" || exit 1\nfi\nsed -i \"s/^port = .*/port = ${SERVER_PORT:-25565}/\" server.toml\nexec ./cxw_rust/cxw-rust-server run\nSTART\nchmod +x \"$DIR/cxw-rust-start.sh\"\necho \"Installed CxW Rust System $TAG. Upload the prepared 26.3 game files to resources/ (docs/hosting.md), set CXW_RUST_EULA to true, and start the server.\"\n",
+        "UpdateSourceArgs": "{{$FullBaseDir}}cxw-rust-install.sh",
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "CxW Rust System download",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"CXW_RUST_INSTALL_DIR='{{$FullBaseDir}}' CXW_RUST_VERSION='{{CxwRustVersion}}' bash '{{$FullBaseDir}}cxw-rust-install.sh'\"",
+        "SkipOnFailure": false
+    }
+]

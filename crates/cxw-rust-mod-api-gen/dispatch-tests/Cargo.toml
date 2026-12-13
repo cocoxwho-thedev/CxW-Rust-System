@@ -1,0 +1,22 @@
+[package]
+name = "cxw-rust-mod-api-gen-tests"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Generated mod API dispatch contract tests"
+
+[dependencies]
+cxw-rust-core = { path = "../../cxw-rust-core" }
+cxw-rust-mod-api-macros = { path = "../../cxw-rust-mod-api-macros" }
+cxw-rust-client-core = { path = "../../cxw-rust-client-core" }
+cxw-rust-mod-runtime = { path = "../../cxw-rust-mod-runtime" }
+log = "0.4"
+serde_json = "1"
+
+[build-dependencies]
+cxw-rust-mod-api-gen = { path = ".." }
+
+[lints]
+workspace = true

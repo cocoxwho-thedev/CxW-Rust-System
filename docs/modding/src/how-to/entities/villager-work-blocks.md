@@ -1,8 +1,8 @@
 # Villager secondary work blocks
 
 Add blocks to a vanilla profession's secondary work sites with the block tag
-`horizon:villager_secondary_poi/<profession>`. For example,
-`data/horizon/tags/block/villager_secondary_poi/farmer.json`:
+`cxw_rust:villager_secondary_poi/<profession>`. For example,
+`data/cxw_rust/tags/block/villager_secondary_poi/farmer.json`:
 
 ```json
 {"values": ["minecraft:soul_sand"]}

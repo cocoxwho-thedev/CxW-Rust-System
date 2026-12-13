@@ -2,8 +2,8 @@
 """The dedicated server against vanilla's, seen from a vanilla client.
 
 The pinned server JAR first generates a world (offline mode, a fixed seed,
-respawn_radius 0) and stops; a vanilla dedicated server and Horizon's
-(`horizon-client --dedicated --nogui`) then serve copies of it with the same
+respawn_radius 0) and stops; a vanilla dedicated server and CxW Rust System's
+(`cxw-rust-client --dedicated --nogui`) then serve copies of it with the same
 server.properties, server-icon.png and lists. VanillaProtocolClient, a
 headless client made of vanilla's own codecs (any byte vanilla would not
 read is an error), pings each server, joins it in offline mode through
@@ -28,8 +28,8 @@ exactly:
 - the status response (MOTD, players, version, favicon) and the ping;
 - the legacy (pre-1.7, 0xFE) ping reply;
 - the login and configuration packets in order (compression, profile,
-  brand (Horizon's server says "horizon", vanilla's "vanilla"), features,
-  known packs, every registry, tags), allowing only the ordered Horizon
+  brand (CxW Rust System's server says "cxw_rust", vanilla's "vanilla"), features,
+  known packs, every registry, tags), allowing only the ordered CxW Rust System
   build and payload advertisements between enabled features and known packs;
 - the play packets up to the first chunk batch, in order, with entity ids,
   keep-alive ids and times and the anticheat's pings left out (the recipe property sets and
@@ -44,7 +44,7 @@ exactly:
 - after /kill, the packets from the death screen to the respawned
   inventory (PlayerList.respawn; chat, chunk data, light and keep-alives
   left out, runs of a packet counted), then that the level loads where the
-  player respawned (guests' death messages aren't Horizon's yet: left out);
+  player respawned (guests' death messages aren't CxW Rust System's yet: left out);
 - the furnace menu: its type and title, its contents, the slots each
   shift-click changes and its lit and cooking totals;
 - the snowballs each right click throws: one, though the client sends the
@@ -252,7 +252,7 @@ PLAY_PING = re.compile(r'play-\S* minecraft:ping\b')
 KEPT = re.compile(r'Tester|\[Server\]|\[Not Secure\]|There are|Stopping|Saving|ThreadedAnvilChunkStorage|All dimensions|Unknown or incomplete')
 
 
-# Guests' death messages and advancement announcements aren't Horizon's yet (the client's
+# Guests' death messages and advancement announcements aren't CxW Rust System's yet (the client's
 # own transcript leaves the death message out as well).
 NOT_YET = re.compile(r'Tester was killed|Tester has made the advancement')
 
@@ -385,7 +385,7 @@ def run_side(label, command, directory, client):
     finally:
         server.stop()
     transcript = (directory.parent / f'{label}-client.txt').read_text(encoding='utf-8').splitlines()
-    # Horizon's anticheat, on by default, ends each server tick with a play ping for its movement
+    # CxW Rust System's anticheat, on by default, ends each server tick with a play ping for its movement
     # prediction (docs/anticheat.md); vanilla's server sends none, and a client only answers them.
     transcript = [l for l in transcript if not PLAY_PING.match(l)]
     return (['legacy-ping ' + legacy] + transcript + ['console ' + l for l in console_lines(server.lines)]
@@ -395,14 +395,14 @@ def run_side(label, command, directory, client):
 def comparable_horizon(lines):
     """Keep the raw transcript intact; allow only the dedicated join's config advertisements."""
     brand = 'config minecraft:custom_payload BrandPayload[brand={}]'
-    if brand.format('horizon') not in lines:
-        return lines, ['error: Horizon\'s server did not send the brand "horizon"']
-    out = [brand.format('vanilla') if line == brand.format('horizon') else line for line in lines]
+    if brand.format('cxw_rust') not in lines:
+        return lines, ['error: CxW Rust System\'s server did not send the brand "cxw_rust"']
+    out = [brand.format('vanilla') if line == brand.format('cxw_rust') else line for line in lines]
     # A vanilla client discards these. The server advertises its build before the payload
     # query, immediately after enabled features and before the known-packs barrier.
     extensions = [
-        'config minecraft:custom_payload DiscardedPayload[id=horizon:build]',
-        'config minecraft:custom_payload DiscardedPayload[id=horizon:payloads]',
+        'config minecraft:custom_payload DiscardedPayload[id=cxw_rust:build]',
+        'config minecraft:custom_payload DiscardedPayload[id=cxw_rust:payloads]',
     ]
     for i in range(1, len(out) - 2):
         if (out[i - 1].startswith('config minecraft:update_enabled_features ')
@@ -416,24 +416,24 @@ def comparable_horizon(lines):
 PROPERTIES_PORTS = {}
 
 
-def horizon_client_joins(vanilla_server, binary, world, build, reference):
-    """Horizon's client joins a vanilla dedicated server headless: it must
+def cxw_rust_client_joins(vanilla_server, binary, world, build, reference):
+    """CxW Rust System's client joins a vanilla dedicated server headless: it must
     land where the vanilla client did, receive as many chunks, see its chat
     and /list reply, and leave as a vanilla client does (the server's log)."""
-    label = 'vanilla-for-horizon-client'
+    label = 'vanilla-for-cxw-rust-client'
     PROPERTIES_PORTS[label] = port = free_port()
     directory = build / label
     write_server_dir(directory, port, world)
-    client_dir = build / 'horizon-client'
+    client_dir = build / 'cxw-rust-client'
     shutil.rmtree(client_dir, ignore_errors=True)
     client_dir.mkdir()
-    report = build / 'horizon-client-report.json'
+    report = build / 'cxw-rust-client-report.json'
     report.unlink(missing_ok=True)
     server = Server(vanilla_server, directory, label)
     try:
         server.wait_for(r'Done \(')
-        env = lab.game_env(HORIZON_NET_REPORT=report)
-        with (build / 'horizon-client-run.log').open('w') as log:
+        env = lab.game_env(CXW_RUST_NET_REPORT=report)
+        with (build / 'cxw-rust-client-run.log').open('w') as log:
             run_game([str(c) for c in [binary, '--resources', lab.RESOURCES, '--render-distance', 2,
                                              '--game-dir', client_dir,
                                              '--server', f'127.0.0.1:{port}', '--name', PLAYER]],
@@ -451,7 +451,7 @@ def horizon_client_joins(vanilla_server, binary, world, build, reference):
         'chunks received': want_chunks,
         'own chat shown': True,
         '/list reply shown': True,
-        'server log': ['logged in', 'Tester joined the game', '[Not Secure] <Tester> hello from the horizon client',
+        'server log': ['logged in', 'Tester joined the game', '[Not Secure] <Tester> hello from the cxw_rust client',
                        'Tester lost connection: Disconnected', 'Tester left the game'],
     }
     log = '\n'.join(server.lines)
@@ -459,11 +459,11 @@ def horizon_client_joins(vanilla_server, binary, world, build, reference):
         'connected throughout': got['error'],
         'spawn position': got['position'],
         'chunks received': got['chunks'],
-        'own chat shown': any('<Tester> hello from the horizon client' in c for c in got['chat']),
+        'own chat shown': any('<Tester> hello from the cxw_rust client' in c for c in got['chat']),
         '/list reply shown': any('There are 1 of a max of 5 players online: Tester' in c for c in got['chat']),
         'server log': [k for k in expected['server log'] if k in log],
     }
-    return [f'horizon-client {k}: {"ok" if actual[k] == v else f"expected {v!r}, got {actual[k]!r}"}'
+    return [f'cxw-rust-client {k}: {"ok" if actual[k] == v else f"expected {v!r}, got {actual[k]!r}"}'
             for k, v in expected.items()]
 
 
@@ -473,21 +473,21 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     report = build / 'report.json'
     report.unlink(missing_ok=True)
-    oracle = lab.ROOT / 'mods/horizon/src/test/java/dev/horizonlab/parity/VanillaProtocolClient.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaProtocolClient.java'
     classes = build / 'classes'
     shutil.rmtree(classes, ignore_errors=True)
     classes.mkdir()
     dependencies = os.pathsep.join(map(str, [jars['server'], *libraries]))
     oh.run_logged(['javac', '--release', lock['minecraft']['java_major'], '-proc:none', '-nowarn', '-sourcepath',
-                   lab.ROOT / 'mods/horizon/src/test/java', '-cp', dependencies, '-d', classes, oracle],
+                   lab.ROOT / 'mods/cxw-rust-system/src/test/java', '-cp', dependencies, '-d', classes, oracle],
                   build, 'compile-java')
-    oh.run_logged(fast_bins.command('horizon-client'), build,
+    oh.run_logged(fast_bins.command('cxw-rust-client'), build,
                   'compile-rust')
     metadata = json.loads(subprocess.check_output(['cargo', 'metadata', '--no-deps', '--format-version', '1'],
                                                   cwd=lab.ROOT, text=True))
-    binary = Path(metadata['target_directory']) / 'fast' / ('horizon-client.exe' if os.name == 'nt' else 'horizon-client')
+    binary = Path(metadata['target_directory']) / 'fast' / ('cxw-rust-client.exe' if os.name == 'nt' else 'cxw-rust-client')
     vanilla_server = ['java', '-Xmx2g', '-Duser.timezone=UTC', '-cp', dependencies, 'net.minecraft.server.Main', 'nogui']
-    horizon_server = [binary, '--resources', lab.RESOURCES]
+    cxw_rust_server = [binary, '--resources', lab.RESOURCES]
 
     # The world, generated once by vanilla.
     generate = build / 'generate'
@@ -519,48 +519,48 @@ def main():
     def client(port, out):
         try:
             oh.run_logged(['java', '-Xmx1g', '-Duser.timezone=UTC', '-cp', str(classes) + os.pathsep + dependencies,
-                           'dev.horizonlab.parity.VanillaProtocolClient', '127.0.0.1', port, PLAYER, out, 'dedicated'],
+                           'dev.cxwrustlab.parity.VanillaProtocolClient', '127.0.0.1', port, PLAYER, out, 'dedicated'],
                           build, out.stem, timeout=300)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
             log = (build / f'{out.stem}.log').read_text(encoding='utf-8', errors='replace').splitlines()
             raise AssertionError(f'{out.stem}: {error}:\n' + '\n'.join(log[-30:])) from None
 
     results = {}
-    for label, command in [('vanilla', vanilla_server), ('horizon', horizon_server)]:
+    for label, command in [('vanilla', vanilla_server), ('cxw_rust', cxw_rust_server)]:
         PROPERTIES_PORTS[label] = free_port()
         directory = build / label
         write_server_dir(directory, PROPERTIES_PORTS[label], world)
-        if label == 'horizon':
+        if label == 'cxw_rust':
             # After --dedicated the game accepts only vanilla server arguments.
             command = [*command, '--game-dir', directory, '--dedicated', '--nogui']
         results[label] = run_side(label, command, directory, client)
         (build / f'{label}.txt').write_text('\n'.join(results[label]) + '\n', encoding='utf-8')
-    client_checks = horizon_client_joins(vanilla_server, binary, world, build, results['vanilla'])
+    client_checks = cxw_rust_client_joins(vanilla_server, binary, world, build, results['vanilla'])
     vanilla = results['vanilla']
-    horizon, errors_brand = comparable_horizon(results['horizon'])
-    errors = [l for l in vanilla + horizon if l.startswith('error')] + [l for l in client_checks if not l.endswith(': ok')] + errors_brand
+    cxw_rust, errors_brand = comparable_horizon(results['cxw_rust'])
+    errors = [l for l in vanilla + cxw_rust if l.startswith('error')] + [l for l in client_checks if not l.endswith(': ok')] + errors_brand
     for line in client_checks:
         print(line)
     differences = []
     import difflib
-    for line in difflib.unified_diff(vanilla, horizon, 'vanilla', 'horizon', n=0, lineterm=''):
+    for line in difflib.unified_diff(vanilla, cxw_rust, 'vanilla', 'cxw_rust', n=0, lineterm=''):
         differences.append(line[:400])
     # Name the chunks that differ instead of the whole line.
     chunk_lines = [dict(re.findall(r'(-?\d+,-?\d+)=(\w+)', next((l for l in side if l.startswith('play-chunks')), '')))
-                   for side in (vanilla, horizon)]
+                   for side in (vanilla, cxw_rust)]
     for key in sorted(set(chunk_lines[0]) | set(chunk_lines[1])):
         a, b = chunk_lines[0].get(key), chunk_lines[1].get(key)
         if a != b:
-            differences.append(f'chunk {key}: vanilla {a} horizon {b}')
+            differences.append(f'chunk {key}: vanilla {a} cxw_rust {b}')
     if differences or errors:
-        notes = [line for name in ('vanilla', 'vanilla-client', 'horizon', 'horizon-client')
+        notes = [line for name in ('vanilla', 'vanilla-client', 'cxw_rust', 'cxw-rust-client')
                  for line in notable_lines(build / f'{name}.log')]
         raise AssertionError(f'{len([d for d in differences if d[:1] in "+-" and d[:3] not in ("+++", "---")])} differing lines '
-                             f'(see {build}/vanilla.txt and horizon.txt):\n' + '\n'.join(errors + differences[:80] + notes))
+                             f'(see {build}/vanilla.txt and cxw_rust.txt):\n' + '\n'.join(errors + differences[:80] + notes))
     lab.write_json(report, dict(
         schema=1, minecraft=lock['minecraft']['version'], platform=platform.platform(),
         java=subprocess.check_output(['java', '--version'], text=True).splitlines()[0],
-        lines=len(vanilla), output_sha256=lab.digest(build / 'horizon.txt', 'sha256'),
+        lines=len(vanilla), output_sha256=lab.digest(build / 'cxw_rust.txt', 'sha256'),
         scope='Dedicated server seen by a vanilla-codec client: status, legacy ping, login, configuration, play '
               'start (recipes, advancements, command tree), chunks, chat, /list, failing commands\' replies, '
               'console list/say/stop, files written. Offline mode.'))

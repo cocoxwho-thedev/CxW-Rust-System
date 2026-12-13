@@ -1,15 +1,15 @@
-# Contributing to Horizon
+# Contributing to CxW Rust System
 
-Thanks for helping. Horizon is Minecraft: Java Edition 26.3 rewritten in Rust, and the one rule that shapes
+Thanks for helping. CxW Rust System is Minecraft: Java Edition 26.3 rewritten in Rust, and the one rule that shapes
 everything is that **it plays like vanilla**: first exactly like it, then better where players gain from it
 ([vanilla first, then better](#vanilla-first-then-better)). This page is the short version of how we work; questions are
-welcome on [Discord](https://discord.gg/playhorizon).
+welcome on [Discord](https://discord.gg/cxw-rust).
 
 This repository holds the game and the launcher, plus the tools, tests and docs that build, check and release them.
-The website (playhorizon.dev) is built in a separate repository from this one's README, `docs/api/` and roadmap. Anything
+The website (cxw-rust.dev) is built in a separate repository from this one's README, `docs/api/` and roadmap. Anything
 else (videos, Discord and other community material) lives elsewhere.
 
-**Where to start: [playhorizon.dev/hub](https://playhorizon.dev/hub).** It shows what is being done now and next
+**Where to start: [cxw-rust.dev/hub](https://cxw-rust.dev/hub).** It shows what is being done now and next
 ([ROADMAP.md](ROADMAP.md) in the repository), the work board, good first tasks, and the forms to report a bug or
 suggest something. A pull request for a roadmap item carries its `roadmap:<id>` label.
 
@@ -22,51 +22,51 @@ Where to report and suggest:
   on it. A GitHub issue labelled `suggestion` works too.
 
 **Mod-related pull requests are opened here, like every other.** That covers the mod API, native hooks and events
-for mods, native mods, content mods (`.hmod`), mixins, wasm mods, `cargo horizon-mod`, `horizon-mods`, mod builds and
+for mods, native mods, content mods (`.hmod`), mixins, wasm mods, `cargo cxw-rust-mod`, `cxw-rust-mods`, mod builds and
 the registry, and their docs ([mods](docs/mods.md), [native mods](docs/native-mods.md)).
 
 ## Build it
 
 - **Prerequisites:** Rust (stable), Python 3.11+, JDK 25, git 2.38 or newer, and on Linux the ALSA and udev headers
   (`libasound2-dev libudev-dev`; Void Linux: `base-devel pkg-config alsa-lib-devel eudev-libudev-devel`).
-- **Resources:** Horizon never downloads the game; it prepares its resources from your own copy of Minecraft 26.3, as
+- **Resources:** CxW Rust System never downloads the game; it prepares its resources from your own copy of Minecraft 26.3, as
   described in [Build from source](docs/native-client.md#run-from-a-checkout).
 - **Commands:**
 
   ```sh
-  cargo run --release -p horizon-prepare -- --prepare --server-jar ~/Downloads/server.jar
-  cargo run --release -p horizon-game
+  cargo run --release -p cxw-rust-prepare -- --prepare --server-jar ~/Downloads/server.jar
+  cargo run --release -p cxw-rust-game
   ```
 
 - **Launcher:** its own Cargo workspace in `launcher/` (`cd launcher && cargo run`; on NixOS, `nix-shell` first).
 
 ## Vanilla first, then better
 
-Horizon gets there in two stages. First it plays exactly like vanilla; that is what parity work is for. Then it
+CxW Rust System gets there in two stages. First it plays exactly like vanilla; that is what parity work is for. Then it
 improves on vanilla where players gain from it, mostly speed: FPS, TPS, loading, memory.
 
 Wherever vanilla has a feature, vanilla is the specification, down to the order of random calls. "Parity" here means
-Horizon gives the same results as the pinned 26.3 client and server for the same inputs, checked by a **harness**: a
-`tools/test_*_parity.py` script that runs a small Java oracle against the real game and a Rust probe against Horizon,
+CxW Rust System gives the same results as the pinned 26.3 client and server for the same inputs, checked by a **harness**: a
+`tools/test_*_parity.py` script that runs a small Java oracle against the real game and a Rust probe against CxW Rust System,
 and compares their outputs.
 
-- **Read the vanilla code before writing Horizon's.** `tools/rea_vanilla.py` queries the pinned game bytecode:
+- **Read the vanilla code before writing CxW Rust System's.** `tools/rea_vanilla.py` queries the pinned game bytecode:
   `python3 tools/rea_vanilla.py method net.minecraft.world.level.block.DispenserBlock dispenseFrom`.
   Say in your pull request which vanilla classes and methods you followed.
 - **One version: 26.3.** Parity work targets 26.3 until its parity is good, redstone first. Don't open pull requests
-  that move Horizon to a newer Minecraft version for now; to join servers on a newer version, put a Via proxy
+  that move CxW Rust System to a newer Minecraft version for now; to join servers on a newer version, put a Via proxy
   (ViaVersion, ViaProxy) in front of them.
 - **Ports of vanilla behaviour come with a harness**, new or extended, so the next change can't silently break
   them. [The parity workflow](docs/parity-workflow.md) shows how harnesses run; copy a nearby one. Where vanilla
-  has nothing to compare (Horizon's own features, performance work, refactors), no harness is needed: one Rust
+  has nothing to compare (CxW Rust System's own features, performance work, refactors), no harness is needed: one Rust
   test of the changed behaviour, or the numbers before and after.
-- **Horizon's own features** (the launcher, the new menus) follow [the design system](docs/design-system.md) and are
+- **CxW Rust System's own features** (the launcher, the new menus) follow [the design system](docs/design-system.md) and are
   off by default wherever they would change the vanilla look.
-- **Three layers: engine, platform, Horizon.**
-  - Vanilla code never depends on the platform (mods, shader packs, HDR, the settings system) or on Horizon
+- **Three layers: engine, platform, CxW Rust System.**
+  - Vanilla code never depends on the platform (mods, shader packs, HDR, the settings system) or on CxW Rust System
     (its extras, cosmetics, the shop, official servers, telemetry).
-  - The platform never depends on Horizon.
-  - Horizon uses only the platform, never the engine: it will live in its own repository.
+  - The platform never depends on CxW Rust System.
+  - CxW Rust System uses only the platform, never the engine: it will live in its own repository.
 
   [docs/layers.md](docs/layers.md) says where a new feature goes; CI checks the dependencies.
 - **Everything players run is Rust.** Python and Java are fine for dev tools and harness drivers in `tools/`, never
@@ -82,13 +82,13 @@ Parity is about what players and the vanilla game see, not about copying vanilla
 multithreaded server tick, rendering, chunk loading, memory) doesn't have to keep vanilla's internal order or its
 exact random calls. It has to work together with normal Minecraft:
 
-- **Vanilla clients and servers still work with it.** A vanilla 26.3 client plays on a Horizon server, Horizon joins
+- **Vanilla clients and servers still work with it.** A vanilla 26.3 client plays on a CxW Rust System server, CxW Rust System joins
   vanilla servers, and saves and worlds open in both, as before.
 - **The game still plays the same.** Farms, redstone, mobs and drops work the way players know from vanilla. A
   difference may only show where no player can rely on it, such as which of two mobs ticks first or exactly which
   random number a mob gets.
 - **Vanilla's slow paths aren't copied.** When vanilla spends a lot of FPS or TPS on something that can reach the
-  same result faster, Horizon does it faster. Copying a performance problem isn't parity.
+  same result faster, CxW Rust System does it faster. Copying a performance problem isn't parity.
 - **Say what changes.** The pull request names the vanilla behaviour it no longer reproduces exactly, why players
   won't notice it or why it's worth it, and how it was checked: numbers before and after, and the harnesses that
   still pass. A change players could notice, such as a different tick order on a busy server, goes behind a setting.
@@ -101,11 +101,11 @@ exact random calls. It has to work together with normal Minecraft:
   repository.
 - **The JVM bridge** (running Java mods) is only ever a separate, optional download, never installed or on by
   default. The game may offer to turn it on when it finds a Java mod; the player decides. It is promoted out of beta
-  only after MSPT and RAM benchmarks against the Java client with the same mods ([#13914](https://github.com/horizon-rust/horizon/issues/13914)).
+  only after MSPT and RAM benchmarks against the Java client with the same mods ([#13914](https://github.com/cocoxwho-thedev/CxW-Rust-System/issues/13914)).
 
 ## Licence
 
-Horizon is under the GNU Lesser General Public License, version 3 or any later version ([LICENSE](LICENSE)). The
+CxW Rust System is under the GNU Lesser General Public License, version 3 or any later version ([LICENSE](LICENSE)). The
 LGPL adds permissions to the GNU GPL version 3, whose text is in [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt). What
 you contribute is under the same licence. Code merged before the move from MIT stays available under the MIT licence
 ([LICENSES/MIT.txt](LICENSES/MIT.txt)).
@@ -113,7 +113,7 @@ you contribute is under the same licence. Code merged before the move from MIT s
 Code taken from another project must be under a licence the LGPL-3.0 accepts, such as MIT, BSD, ISC, zlib,
 Apache-2.0, MPL-2.0, LGPL-3.0 or LGPL-2.1-or-later. It keeps its copyright line and licence notice, and gets an entry
 in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Code under the GPL or the AGPL can't go in: it would put all of
-Horizon under that licence. If you aren't sure, ask on Discord first.
+CxW Rust System under that licence. If you aren't sure, ask on Discord first.
 
 ## Before asking for review
 
@@ -138,9 +138,9 @@ For a quick check while you work, `python3 tools/check_changed.py` runs rustfmt,
 
 ### Translations
 
-Most of Horizon's translations were written by machine and stay marked unreviewed until someone who speaks the
+Most of CxW Rust System's translations were written by machine and stay marked unreviewed until someone who speaks the
 language checks them. To report a wrong string or review your language, see [docs/translations.md](docs/translations.md)
-and #translations on Horizon's Discord. Never mark machine-written text as reviewed.
+and #translations on CxW Rust System's Discord. Never mark machine-written text as reviewed.
 
 ## Claim before you start
 
@@ -174,7 +174,7 @@ it (edited on every push, never repeated): talk to its author in the thread befo
 - **Prove an in-game change before you open the pull request.** If players would see or feel the change in the
   game (gameplay, mobs, blocks, items, rendering, UI, multiplayer, saves), the description shows it working on the
   pull request's own head commit: what was wrong, what you did in the game to check it, and what happened. Attach
-  before and after screenshots or a short video, or the `lan_e2e`, harness or `horizon-ctl` commands you ran with
+  before and after screenshots or a short video, or the `lan_e2e`, harness or `cxw-rust-ctl` commands you ran with
   their output. A unit test alone doesn't count, and neither does a proof from an older commit. Without it the pull
   request gets `needs-proof` and waits for review until the proof is there. Tooling, docs, tests and refactors that
   change nothing in the game don't need it.
@@ -188,8 +188,8 @@ it (edited on every push, never repeated): talk to its author in the thread befo
   ExplosionPower`, `perf(launcher): download the game's files in parallel`, `bug(saves): keep /attribute modifiers
   through a save`. The kind is one of the words below; the area is an area label, several with commas
   (`perf(chunks,rendering): ...`), or leave it out (`docs: ...`). Release notes drop the prefix.
-- **Tick its kind** in the template: `parity` (Horizon now does what vanilla does), `bug` (a crash or breakage),
-  `perf`, `feature` (new for players), `extra` (Horizon-only, off by default), `tooling` or `docs`. A workflow sets
+- **Tick its kind** in the template: `parity` (CxW Rust System now does what vanilla does), `bug` (a crash or breakage),
+  `perf`, `feature` (new for players), `extra` (CxW Rust System-only, off by default), `tooling` or `docs`. A workflow sets
   that label from the box, else from the title, and area labels (`launcher`, `mobs`, `worldgen`, `rendering`, `translations`...)
   from the title and the paths you change. A size label (`size: XS` up to 50 lines, `S` 150, `M` 500, `L` 3000,
   `XL` over) counts the lines GitHub shows as added and removed outside Markdown and test files: what counts above,
@@ -199,14 +199,14 @@ it (edited on every push, never repeated): talk to its author in the thread befo
   `skip-release` when players see no change (tooling, docs, tests), nothing for a fix. `release-now` is for crash
   fixes that shouldn't wait. pr_ready suggests one.
 
-Who reviews and merges: the Horizon Team, on CI for ordinary pull requests; an in-game change waits for the proof
+Who reviews and merges: the CxW Rust System Team, on CI for ordinary pull requests; an in-game change waits for the proof
 above, and risky ones (saves, network, world generation, the launcher's updates) also for a local proof from us
 ([merging](docs/release-flow.md#merging)).
 Prefer `COMMENT` reviews for routine suggestions so fixed PRs are not stuck waiting on one person; reserve
 `REQUEST_CHANGES` for hard blockers. If a `CHANGES_REQUESTED` review predates the fixing commits and every point
-is verified fixed on the current head, another `@horizon-rust/horizon-team` reviewer may dismiss that stale review
+is verified fixed on the current head, another `@cocoxwho-thedev/CxW-Rust-System-team` reviewer may dismiss that stale review
 (citing the fixing commit SHA) after approving. When registering new `#[ignore = "daily"]` tests, prefer a focused
-`tools/ci/ignored-tests/<area>.txt` file over appending to a shared `daily-horizon-client*.txt` list so concurrent
+`tools/ci/ignored-tests/<area>.txt` file over appending to a shared `daily-cxw-rust-client*.txt` list so concurrent
 PRs do not collide.
 A bot, CodeRabbit, also comments when a pull request opens. Treat it like any reviewer: fix what's right, say why
 when it isn't, and resolve the thread. It can't block a merge; `@coderabbitai review` asks it to look again.
@@ -237,7 +237,7 @@ new pushes, we add it again.
 
 ## Talk to us
 
-[Discord](https://discord.gg/playhorizon) for questions and ideas, [issues](https://github.com/horizon-rust/horizon/issues)
+[Discord](https://discord.gg/cxw-rust) for questions and ideas, [issues](https://github.com/cocoxwho-thedev/CxW-Rust-System/issues)
 for bugs, mod API gaps and suggestions. To take something on, `/claim` its issue ([above](#claim-before-you-start)).
 
-How Horizon is run, and how people join the Team or lead a group: [GOVERNANCE.md](GOVERNANCE.md).
+How CxW Rust System is run, and how people join the Team or lead a group: [GOVERNANCE.md](GOVERNANCE.md).

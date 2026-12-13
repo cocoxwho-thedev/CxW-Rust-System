@@ -46,11 +46,11 @@ def main():
     report.unlink(missing_ok=True)
     sources = [Path(__file__), lab.ROOT / 'tools/oracle_harness.py', lab.ROOT / 'tools/lab.py',
                lab.ROOT / 'tools/test_rust_parity.py', lab.ROOT / 'tools/test_model_baking_parity.py',
-               lab.ROOT / 'mods/horizon/src/test/java/dev/horizonlab/parity/VanillaStackMiningOracle.java',
-               lab.ROOT / 'mods/horizon/src/test/java/dev/horizonlab/parity/ParityData.java',
-               lab.ROOT / 'crates/horizon-client/examples/probe/stack_mining_probe.rs',
-               lab.ROOT / 'crates/horizon-items/src/items.rs', lab.ROOT / 'crates/horizon-items/src/item_data.rs',
-               lab.ROOT / 'crates/horizon-items/src/item_nbt.rs', lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock']
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaStackMiningOracle.java',
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java',
+               lab.ROOT / 'crates/cxw-rust-client/examples/probe/stack_mining_probe.rs',
+               lab.ROOT / 'crates/cxw-rust-items/src/items.rs', lab.ROOT / 'crates/cxw-rust-items/src/item_data.rs',
+               lab.ROOT / 'crates/cxw-rust-items/src/item_nbt.rs', lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock']
     tested = base.source_hashes(sources)
     inputs = build / 'inputs.jsonl'
     rows = list(corpus())
@@ -58,10 +58,10 @@ def main():
     input_hash = lab.digest(inputs, 'sha256')
     classes, dependencies, _ = harness.compile_oracle(build, 'VanillaStackMiningOracle', jars, baking.client_libraries(), lock['minecraft']['java_major'])
     harness.java_run(build, classes, dependencies, 'VanillaStackMiningOracle', [inputs, build / 'vanilla.txt'], 'java')
-    harness.run_logged(['cargo', 'build', '--locked', '-p', 'horizon-client-lib', '--example', 'client_probe'], build, 'rust-build', env=dict(os.environ, CARGO_BUILD_JOBS='2'))
+    harness.run_logged(['cargo', 'build', '--locked', '-p', 'cxw-rust-client-lib', '--example', 'client_probe'], build, 'rust-build', env=dict(os.environ, CARGO_BUILD_JOBS='2'))
     metadata = json.loads(subprocess.check_output(['cargo', 'metadata', '--locked', '--no-deps', '--format-version', '1'], cwd=lab.ROOT))
     binary = Path(metadata['target_directory']) / 'debug/examples' / ('client_probe.exe' if os.name == 'nt' else 'client_probe')
-    resources = Path(os.environ.get('HORIZON_TEST_RESOURCES', lab.RESOURCES))
+    resources = Path(os.environ.get('CXW_RUST_TEST_RESOURCES', lab.RESOURCES))
     harness.run_logged([binary, 'stack_mining_probe', inputs, build / 'rust.txt', resources], build, 'rust', env=lab.game_env())
     harness.compare(build / 'vanilla.txt', build / 'rust.txt', len(rows))
     base.ensure_sources_unchanged(sources, tested)

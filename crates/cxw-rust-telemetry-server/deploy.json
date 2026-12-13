@@ -1,0 +1,17 @@
+{
+  "$comment": "How the host (ludothinkpad, ludovic111/LifeOS nixos/ludothinkpad/cxw_rust.nix) deploys this service: it rebuilds when main changes a path in watchPatterns, then checks healthcheckPath.",
+  "watchPatterns": [
+    "/crates/cxw-rust-telemetry/**",
+    "/crates/cxw-rust-addresses/**",
+    "/crates/cxw-rust-bench/**",
+    "/crates/cxw-rust-core/**",
+    "/crates/cxw-rust-guest-stack/**",
+    "/crates/cxw-rust-hooks/**",
+    "/crates/cxw-rust-perf-format/**",
+    "/crates/cxw-rust-platform/**",
+    "/crates/cxw-rust-system/**",
+    "/crates/cxw-rust-telemetry-server/**",
+    "/Cargo.toml"
+  ],
+  "healthcheckPath": "/healthz"
+}

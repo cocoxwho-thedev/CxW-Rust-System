@@ -1,5 +1,5 @@
 {
-  description = "Horizon: Minecraft Java Edition 26.3 rewritten in Rust";
+  description = "CxW Rust System: Minecraft Java Edition 26.3 rewritten in Rust";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -19,17 +19,17 @@
         let
           call = pkgs.lib.callPackageWith (pkgs // packages // { inherit version; });
           packages = {
-            horizon-engine = call ./nix/horizon-engine.nix { };
-            horizon-server = call ./nix/horizon-server.nix { };
-            horizon-prepare = call ./nix/horizon-prepare.nix { };
-            horizon-client = call ./nix/horizon-client.nix { };
+            cxw-rust-engine = call ./nix/cxw-rust-engine.nix { };
+            cxw-rust-server = call ./nix/cxw-rust-server.nix { };
+            cxw-rust-prepare = call ./nix/cxw-rust-prepare.nix { };
+            cxw-rust-client = call ./nix/cxw-rust-client.nix { };
           };
         in packages;
     in {
       packages = forAllSystems (pkgs: gamePackages pkgs // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (
         let
           version = "0.2.0";
-          pname = "horizon-launcher";
+          pname = "cxw-rust-launcher";
 
           unwrapped = pkgs.rustPlatform.buildRustPackage {
             pname = "${pname}-unwrapped";
@@ -63,13 +63,13 @@
 
           desktopItem = pkgs.makeDesktopItem {
             name = pname;
-            desktopName = "Horizon";
+            desktopName = "CxW Rust System";
             genericName = "Game launcher";
-            comment = "Install, prepare and play Horizon, Minecraft: Java Edition rewritten in Rust";
+            comment = "Install, prepare and play CxW Rust System, Minecraft: Java Edition rewritten in Rust";
             exec = pname;
-            icon = "horizon";
+            icon = "cxw_rust";
             categories = [ "Game" ];
-            startupWMClass = "horizon-launcher";
+            startupWMClass = "cxw-rust-launcher";
           };
 
           horizonLauncher = pkgs.buildFHSEnv {
@@ -116,11 +116,11 @@
               pkg-config
             ];
 
-            runScript = "${unwrapped}/bin/horizon-launcher";
+            runScript = "${unwrapped}/bin/cxw-rust-launcher";
 
             profile = ''
-              export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
-              export HORIZON_LAUNCHER_DESKTOP_EXEC="''${HORIZON_LAUNCHER_DESKTOP_EXEC:-${pname}}"
+              export CXW_RUST_LAUNCHER_NO_SELF_UPDATE=1
+              export CXW_RUST_LAUNCHER_DESKTOP_EXEC="''${CXW_RUST_LAUNCHER_DESKTOP_EXEC:-${pname}}"
               export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/share/pkgconfig:''${PKG_CONFIG_PATH:-}"
             '';
 
@@ -135,31 +135,31 @@
             passthru = { inherit unwrapped; };
 
             meta = with pkgs.lib; {
-              description = "Launcher for Horizon, Minecraft: Java Edition rewritten in Rust";
-              homepage = "https://playhorizon.dev";
+              description = "Launcher for CxW Rust System, Minecraft: Java Edition rewritten in Rust";
+              homepage = "https://cxw-rust.dev";
               license = licenses.lgpl3Plus;
               platforms = [ "x86_64-linux" "aarch64-linux" ];
               mainProgram = pname;
             };
           };
         in {
-          horizon-launcher = horizonLauncher;
+          cxw-rust-launcher = horizonLauncher;
           default = horizonLauncher;
         })
       );
 
       overlays.default = final: prev: {
-        horizon-launcher = self.packages.${final.stdenv.hostPlatform.system}.horizon-launcher;
+        cxw-rust-launcher = self.packages.${final.stdenv.hostPlatform.system}.cxw-rust-launcher;
       } // gamePackages final;
 
-      # services.horizon-server (docs/nix.md).
+      # services.cxw-rust-server (docs/nix.md).
       nixosModules = {
-        horizon-server = import ./nix/module.nix { inherit self; };
-        default = self.nixosModules.horizon-server;
+        cxw-rust-server = import ./nix/module.nix { inherit self; };
+        default = self.nixosModules.cxw-rust-server;
       };
 
       checks = forAllSystems (pkgs: {
-        inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) horizon-server horizon-prepare;
+        inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) cxw-rust-server cxw-rust-prepare;
       } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         # The module in a VM, without any of Mojang's files.
         nixos-module = pkgs.testers.runNixOSTest (import ./nix/tests/server.nix { inherit self; });

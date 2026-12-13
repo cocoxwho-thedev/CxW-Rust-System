@@ -1,10 +1,10 @@
 # Publishing your mod
 
-Horizon's registry lists mods, modpacks, resource packs and shader packs made for Horizon. Players find them at
-[playhorizon.dev/mods](https://playhorizon.dev/mods) and in the launcher. Each file is checked before installation.
+CxW Rust System's registry lists mods, modpacks, resource packs and shader packs made for CxW Rust System. Players find them at
+[cxw-rust.dev/mods](https://cxw-rust.dev/mods) and in the launcher. Each file is checked before installation.
 
-1. Run `cargo horizon-mod check target/horizon-mod/<id>.hmod` on your package and put its source in a public repository under a suitable licence.
-2. Attach the file to a GitHub release of that repository and open a pull request on [horizon-rust/horizon-mods](https://github.com/horizon-rust/horizon-mods) that adds your page and version record, as its README's [Publishing without the form](https://github.com/horizon-rust/horizon-mods#publishing-without-the-form) describes. A maintainer reviews it and stages the file. The form at [playhorizon.dev/mods/submit](https://playhorizon.dev/mods/submit) can't take `.hmod` files made with this SDK yet.
+1. Run `cargo cxw-rust-mod check target/cxw-rust-mod/<id>.hmod` on your package and put its source in a public repository under a suitable licence.
+2. Attach the file to a GitHub release of that repository and open a pull request on [cocoxwho-thedev/CxW-Rust-System](https://github.com/cocoxwho-thedev/CxW-Rust-System) that adds your page and version record, as its README's [Publishing without the form](https://github.com/cocoxwho-thedev/CxW-Rust-System#publishing-without-the-form) describes. A maintainer reviews it and stages the file. The form at [cxw-rust.dev/mods/submit](https://cxw-rust.dev/mods/submit) can't take `.hmod` files made with this SDK yet.
 3. Publish each new version the same way, with a new `[[versions]]` record. Published versions are pinned and never replaced: submit a new version instead.
 
 Submit explicit version files; the registry refuses entries that follow repositories. The full rules are in [the registry index](../reference/registry-index.md).

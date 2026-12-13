@@ -1,0 +1,17 @@
+[package]
+name = "cxw-rust-command"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Commands (Brigadier): the vanilla command tree, argument types, selectors, parsing, suggestions and the network form of the tree"
+
+[dependencies]
+cxw-rust-client-core = { path = "../cxw-rust-client-core" }
+cxw-rust-core = { path = "../cxw-rust-core" }
+cxw-rust-items = { path = "../cxw-rust-items" }
+cxw-rust-protocol = { path = "../cxw-rust-protocol" }
+cxw-rust-world = { path = "../cxw-rust-world" }
+
+[lints]
+workspace = true

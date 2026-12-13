@@ -14,16 +14,16 @@ callbacks do not add or select an account. Microsoft sign-in is unchanged.
 ## Release maintainer: register a public Desktop application
 
 1. Open https://account.ely.by/dev and create an application of type **Desktop application**.
-2. Copy its public client ID. A Website registration such as the old `elyhorizon2`
+2. Copy its public client ID. A Website registration such as the old `elyby2`
    is confidential and still requires a secret; omitting that secret does not turn
    it into a public client. Create a Desktop registration instead.
 3. In your GitHub repository, open **Settings → Secrets and variables → Actions → Variables**.
-   Add `HORIZON_ELY_CLIENT_ID` with that public Desktop ID.
-4. Run the Elyhorizon release workflow. It validates the live registration before
+   Add `CXW_RUST_ELY_CLIENT_ID` with that public Desktop ID.
+4. Run the CxW Rust System release workflow. It validates the live registration before
    building, compiles the public ID into the launcher and tests the installed EXE
    after removing the build environment and using an empty launcher home.
 
-Only this public ID is distributed. **Do not set or embed HORIZON_ELY_CLIENT_SECRET**;
+Only this public ID is distributed. **Do not set or embed CXW_RUST_ELY_CLIENT_SECRET**;
 this launcher no longer reads it. No Ely.by secret belongs in Actions Secrets,
 source, installers or release artifacts. Rotate previously disclosed Website
 credentials in Ely.by and use the public Desktop registration for new releases.
@@ -31,14 +31,14 @@ credentials in Ely.by and use the public Desktop registration for new releases.
 Users of a correctly built release simply click Sign in with Ely.by; no developer
 keychain, environment variables or application setup is required on their computer.
 
-For source development, `HORIZON_ELY_CLIENT_ID` can be supplied when running Cargo
+For source development, `CXW_RUST_ELY_CLIENT_ID` can be supplied when running Cargo
 and will be compiled into that build. A runtime override takes precedence. The
 optional `account ely-configure` command accepts public `client_id` and optional
 loopback `redirect_uri` on stdin, refuses `client_secret`, and is not part of the
 normal installed-user flow. Its port is replaced by an OS-assigned free port.
 A legacy local application record is not needed by a configured release.
 
-`horizon-launcher --json account ely-status` prints only the effective and bundled
+`cxw-rust-launcher --json account ely-status` prints only the effective and bundled
 public ID, PKCE method and flow. A missing ID reports a release configuration error;
 `invalid_client` reports that the maintainer must use a public Desktop registration,
 rather than asking the player for a secret. Provider error descriptions are never
@@ -71,9 +71,9 @@ perform that check with their registered Desktop ID and a real test account.
 ### Local verification on 2026-11-07
 
 With public Desktop ID `elyherizondesktop`, the live preflight passed. A locally
-compiled installer containing the rebuilt launcher and Horizon client was installed
+compiled installer containing the rebuilt launcher and CxW Rust System client was installed
 under an isolated test application ID and fresh data homes. With all runtime
-`HORIZON_ELY_*` variables removed, the installed EXE reported the embedded public
+`CXW_RUST_ELY_*` variables removed, the installed EXE reported the embedded public
 ID, completed real browser sign-in and the loopback callback, selected the profile,
 and refreshed it from a separate process to `Ready for online play`. Both installed
 program hashes matched the staged files. Uninstallation preserved the isolated
@@ -102,15 +102,15 @@ Java instances automatically use authlib-injector 1.2.8, official build 56. It
 is downloaded into the launcher's data directory, verified against its pinned
 SHA-256 on every use, and activated only for Ely sessions.
 
-For Horizon, distribute the updated `horizon-client.exe` beside
-`horizon-launcher.exe`. The launcher selects this bundled client when the
+For CxW Rust System, distribute the updated `cxw-rust-client.exe` beside
+`cxw-rust-launcher.exe`. The launcher selects this bundled client when the
 installed version's Minecraft version and client/server hashes match its pins.
 Imported and native-mod builds retain their own executable. An upstream client
-without Ely support cannot read an Ely session. Updated Horizon refuses a bad
+without Ely support cannot read an Ely session. Updated CxW Rust System refuses a bad
 session handoff instead of silently starting with a generated offline name.
 
 To build and publish the Windows launcher and matching client from your fork,
-use the [Elyhorizon GitHub Actions release workflow](elyhorizon-releases.md).
+use the [CxW Rust System GitHub Actions release workflow](cxw-rust-releases.md).
 
 ## Accounts, servers and CLI
 
@@ -119,7 +119,7 @@ uses `ely:<undashed UUID>` for an Ely launcher's identity; games receive the rea
 UUID. The `owner` flag continues to mean Microsoft ownership, not Ely sign-in.
 Old Ely Yggdrasil sessions remain refreshable; re-signing uses browser OAuth.
 
-`horizon-launcher account ely-sign-in` prints the authorization URL and waits
+`cxw-rust-launcher account ely-sign-in` prints the authorization URL and waits
 for the browser. Existing `account select`, `refresh`, `session` and `sign-out`
 commands accept the namespaced account ID. CLI/MCP account lists expose only
 public provider, UUID and authentication status, never tokens.
@@ -129,7 +129,7 @@ OAuth token revocation; revoke the app in your Ely account's applications page
 to end its remote access. Legacy Yggdrasil sessions use `/auth/invalidate`.
 
 Ely accounts join servers configured for Ely.by, rather than Microsoft-only
-online servers. For a Horizon server set `HORIZON_AUTH_PROVIDER=elyby`, keep
+online servers. For a CxW Rust System server set `CXW_RUST_AUTH_PROVIDER=elyby`, keep
 `online-mode=true`, and set `enforce-secure-profile=false`: Ely does not issue
 Mojang secure-chat certificates. Authentication never falls back between
 identity providers.
@@ -143,13 +143,13 @@ Protocol references (documentation only):
 
 ## Diagnostics and clean-install checks
 
-See [the 0.2.2 stabilization report and verification checklist](elyhorizon-0.2.2-verification.md).
-The configured public ID for new builds is `elyhorizondesktop`, supplied through the existing
-Actions Variable `HORIZON_ELY_CLIENT_ID`. On 2026-11-08 the provider rejected that exact ID
+See [the 0.2.2 stabilization report and verification checklist](cxw-rust-0.2.2-verification.md).
+The configured public ID for new builds is `elybydesktop`, supplied through the existing
+Actions Variable `CXW_RUST_ELY_CLIENT_ID`. On 2026-11-08 the provider rejected that exact ID
 with HTTP 401 `invalid_client`; this is distinct from the older spelling used in the historical
 verification above. No fallback to another application's ID or secret is performed.
 
-A callback now receives **Login successful! Returning to Elyhorizon...** only after token exchange,
+A callback now receives **Login successful! Returning to CxW Rust System...** only after token exchange,
 profile validation, expected-account checks and account persistence succeed. The GUI restores its
 existing window once for the completed Ely login. Windows uses `ShowWindowAsync`,
 `SetForegroundWindow` and taskbar attention without input simulation; macOS/Linux use the window

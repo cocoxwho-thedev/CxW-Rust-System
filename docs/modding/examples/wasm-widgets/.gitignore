@@ -1,4 +1,4 @@
 target/
 mod.wasm
-# Built by `cargo horizon-mod build --wasm`, which also writes [wasm] into horizon-mod.toml.
+# Built by `cargo cxw-rust-mod build --wasm`, which also writes [wasm] into cxw-rust-mod.toml.
 Cargo.lock

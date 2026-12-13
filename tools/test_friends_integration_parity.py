@@ -16,14 +16,14 @@ from integration_env import suite_lock
 
 
 if __name__ == '__main__':
-    # The official executable: joining a friend is Play with Friends' hook, which horizon-client's
-    # own executable doesn't register (docs/layers.md, "How a Horizon crate plugs in").
-    subprocess.run(fast_bins.command('horizon-official', 'horizon-ctl', 'horizon-relay'), cwd=lab.ROOT, check=True)
+    # The official executable: joining a friend is Play with Friends' hook, which cxw-rust-client's
+    # own executable doesn't register (docs/layers.md, "How a CxW Rust System crate plugs in").
+    subprocess.run(fast_bins.command('cxw-rust-official', 'cxw-rust-ctl', 'cxw-rust-relay'), cwd=lab.ROOT, check=True)
     metadata = json.loads(subprocess.check_output(
         ['cargo', 'metadata', '--format-version', '1', '--no-deps'], cwd=lab.ROOT, text=True))
     bins = Path(metadata['target_directory']) / 'fast'
-    sys.argv = [sys.argv[0], '--client', str(lab.binary(bins, 'horizon-official')),
-                '--relay', str(lab.binary(bins, 'horizon-relay')), '--baseline',
+    sys.argv = [sys.argv[0], '--client', str(lab.binary(bins, 'cxw-rust-official')),
+                '--relay', str(lab.binary(bins, 'cxw-rust-relay')), '--baseline',
                 *(['--offscreen'] if sys.platform == 'darwin' else [])]
     with suite_lock():
         # The wrapper only selects binaries; test_friends isolates each game

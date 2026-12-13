@@ -3,7 +3,7 @@
 **CxW Rust System** is CoCo X Who?'s native Rust game system: Minecraft: Java
 Edition 26.3 rewritten from scratch in Rust — one native program for Windows,
 Linux, and macOS with **no JVM and no Java runtime**. It is built from the
-ElyHorizon source tree (the Ely.by-enabled Horizon distribution), rebranded
+CxW Rust System source tree (the Ely.by-enabled CxW Rust System distribution), rebranded
 end-to-end in source as CxW Rust System: binary names, window title,
 title-screen watermark, boot text, log prefixes, user-agent, resource folders
 (`.local/cxw-rust-system`), and environment variables (`CXW_RESOURCES`,
@@ -35,7 +35,7 @@ large client crates.
 
 ```sh
 # Client + prepare tool
-cargo build --locked --release -p horizon-game --bin CxW-Rust-System -p horizon-prepare --bin CxW-Rust-System-Prepare
+cargo build --locked --release -p cxw-rust-game --bin CxW-Rust-System -p cxw-rust-prepare --bin CxW-Rust-System-Prepare
 
 # Run the preparing step, then the game (Windows: add .exe)
 ./target/release/CxW-Rust-System-Prepare --prepare \
@@ -50,29 +50,29 @@ shipped next to it in every package) and Java 25 available (`JAVA_HOME` or on
 `PATH`) for the vanilla exporters. Inside CxW Launcher all of this is handled
 for you on first Play.
 
-The ElyHorizon GUI launcher (`launcher/`) is intentionally **not** part of
+The CxW Rust System GUI launcher (`launcher/`) is intentionally **not** part of
 this repository: CxW Launcher replaces it as the native launcher around this
 engine.
 
 ## Repository layout
 
-The Rust workspace keeps the upstream crate layout (`crates/horizon-*`
+The Rust workspace keeps the upstream crate layout (`crates/cxw-rust-*`
 package names are internal identifiers; the shipped binaries and all
 user-visible text are CxW Rust System). Highlights:
 
-- `crates/horizon-game` — builds the `CxW-Rust-System` binary.
-- `crates/horizon-prepare` — builds `CxW-Rust-System-Prepare` (resource
+- `crates/cxw-rust-game` — builds the `CxW-Rust-System` binary.
+- `crates/cxw-rust-prepare` — builds `CxW-Rust-System-Prepare` (resource
   preparation from your own 26.3 copy, `--check`, exporter compilation).
-- `crates/horizon-client*` / `horizon-client-render` — the game client,
+- `crates/cxw-rust-client*` / `cxw-rust-client-render` — the game client,
   renderer, and auth (including Ely.by session support).
 - `research-lock.json` — pinned 26.3 artifacts (hashes) used by the prepare
   step; ship a copy beside `CxW-Rust-System-Prepare`.
 
 ## Attribution & license
 
-Based on **ElyHorizon** ([kkerneldev/Elyhorizon](https://github.com/kkerneldev/Elyhorizon)),
-the Ely.by-enabled distribution of **Horizon**
-([horizon-rust/horizon](https://github.com/horizon-rust/horizon)) — Minecraft:
+Based on **CxW Rust System** ([kkerneldev/CxW Rust System](https://github.com/kkerneldev/CxW Rust System)),
+the Ely.by-enabled distribution of **CxW Rust System**
+([cocoxwho-thedev/CxW-Rust-System](https://github.com/cocoxwho-thedev/CxW-Rust-System)) — Minecraft:
 Java Edition 26.3 rewritten from scratch in Rust. Used and modified under the
 **GNU LGPL-3.0**; see [`LICENSE`](LICENSE), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md),
-and [`NOTICE`](NOTICE). Ely.by login support is retained from ElyHorizon.
+and [`NOTICE`](NOTICE). Ely.by login support is retained from CxW Rust System.

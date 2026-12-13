@@ -44,8 +44,8 @@ def main() -> int:
     parser.add_argument(
         "--bin",
         type=Path,
-        default=ROOT / "target/fast/horizon-client",
-        help="horizon-client to launch with --show",
+        default=ROOT / "target/fast/cxw-rust-client",
+        help="cxw-rust-client to launch with --show",
     )
     parser.add_argument("--world-frames", type=int, default=30)
     parser.add_argument("--seconds", type=float, default=45, help="watchdog, then kill")
@@ -55,7 +55,7 @@ def main() -> int:
     if sys.platform != "darwin":
         print("skip: the visible hang check is macOS-only")
         return 0
-    print("show mode: a Horizon window will open and grab the pointer", flush=True)
+    print("show mode: a CxW Rust System window will open and grab the pointer", flush=True)
     binary = args.bin if args.bin.is_absolute() else ROOT / args.bin
     if not binary.is_file():
         print(f"missing binary: {binary}", file=sys.stderr)
@@ -70,13 +70,13 @@ def main() -> int:
         subprocess.run(["rm", "-rf", str(home)], check=True)
     for folder in (home, home / "launcher", home / "xdg-data", home / "xdg-config"):
         folder.mkdir(parents=True)
-    (home / "horizon-graphics.txt").write_text(GRAPHICS)
+    (home / "cxw-rust-graphics.txt").write_text(GRAPHICS)
     log_path = home / "client.log"
     # game_env keeps this home and turns audio off. A missing home would fall back to the player's folder.
     env = lab.game_env(
         os.environ,
-        HORIZON_HOME=home,
-        HORIZON_LAUNCHER_HOME=home / "launcher",
+        CXW_RUST_HOME=home,
+        CXW_RUST_LAUNCHER_HOME=home / "launcher",
         XDG_DATA_HOME=home / "xdg-data",
         XDG_CONFIG_HOME=home / "xdg-config",
     )
@@ -132,7 +132,7 @@ def main() -> int:
         _tail(log_path)
         return 1
     text = log_path.read_text(errors="replace")
-    if "Horizon: first frame" not in text:
+    if "CxW Rust System: first frame" not in text:
         print("exited before the first frame", flush=True)
         _tail(log_path)
         return 1
@@ -152,7 +152,7 @@ def _library_test() -> int:
             "cargo",
             "test",
             "-p",
-            "horizon-client-render",
+            "cxw-rust-client-render",
             "--lib",
             "the_present_thread_does_not_wait_on_the_main_queue",
         ],

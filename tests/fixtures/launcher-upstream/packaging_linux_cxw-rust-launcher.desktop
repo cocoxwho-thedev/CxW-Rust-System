@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CxW Rust System
+GenericName=Game launcher
+Comment=Install, prepare and play CxW Rust System, Minecraft: Java Edition 26.3 rewritten in Rust
+Exec=cxw-rust-launcher
+Icon=cxw_rust
+Terminal=false
+Categories=Game;
+StartupWMClass=cxw-rust-launcher

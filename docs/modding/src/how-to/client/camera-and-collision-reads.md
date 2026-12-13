@@ -94,7 +94,7 @@ not send a packet.
 
 ## Viewed levels
 
-A server can open other levels for a client to view besides the one the player is in (`horizon:levels`,
+A server can open other levels for a client to view besides the one the player is in (`cxw_rust:levels`,
 as Immersive Portals' `ClientWorldLoader` keeps a `ClientLevel` per dimension). On a client,
 `host.level("minecraft:the_nether")` also returns a handle for each such level while the server keeps it
 open. Its block reads read the viewed level's own world, never the player's: `block_state`, `block`,
@@ -193,7 +193,7 @@ These read the local player as the client sees it. They take no mod-controlled n
   spectator). Entries come in the overlay's order (`getPlayerInfos`: list order, spectators last,
   team name, name) and stop at the 80 it draws. Header and footer are `None` when empty. It is what
   this client has been sent and changes as the server updates the list; `None` outside a world.
-  There is no NeoForge call for this: it is Horizon's own read.
+  There is no NeoForge call for this: it is CxW Rust System's own read.
 - `ClientHost::client_session().client_waypoints()` is the locator bar's tracked waypoints:
   `ClientWaypoints { entries }`. Each `ClientWaypointEntry` has the waypoint's `id` (`Uuid` for
   a player's waypoint, `Name` for a named one), its `target` (`Block`, `Chunk`, `Azimuth` or

@@ -1,6 +1,6 @@
 # CI runners
 
-GitHub runs Horizon's checks and holds its pull requests. GitLab keeps the issue and merge-request history from the days Horizon was hosted there.
+GitHub runs CxW Rust System's checks and holds its pull requests. GitLab keeps the issue and merge-request history from the days CxW Rust System was hosted there.
 
 GitHub gives the organisation 20 hosted jobs at a time, shared by every pull request, every push to main and the
 bots. On 2026-11-03 that pool had 283–351 jobs waiting (median wait 43–55 minutes) for jobs that work 1–18
@@ -9,20 +9,20 @@ we have to the max") every job that can runs on our own machines, and GitHub's p
 
 | Runner | Machine | Labels | Takes |
 | --- | --- | --- | --- |
-| `vps-checks-1`, `vps-checks-2` | the CI VPS (14 vCPU, 62 GB, no GPU), isolated user `gha` | `horizon-checks` | `mod-registry`, `telemetry-server`, `pack load bench`; `checks`' `verify` only with `SELF_HOSTED_CI=all` |
-| `vps-light-1`…`-8` | the CI VPS | `horizon-light` | The bots, as playhorizon's light runners below |
-| `playhorizon-light-1`…`-12` | playhorizon (partner's server, 8 vCPU) | `horizon-light`, `playhorizon-light` | The bots that run main's own scripts: `pr labels`, `overlap note`, `cancel-on-close`, `claim command`, `triage command`, `mojang republish`, `nightly build`'s `answer`, and `checks`' `parity-scope` |
-| `playhorizon-ci-1`, `playhorizon-ci-2` | playhorizon | `playhorizon-ci` | Nothing routed since 2026-11-03 (they took `checks` of this repository's own pull requests with the old `SELF_HOSTED_CI=all`) |
-| `playhorizon-horizon` | playhorizon | `horizon-game` | Parity ([release-flow.md](release-flow.md#the-parity-job)) |
-| `ludovics-mac-mini*` | Mac mini, gone since 2026-12 | `horizon-game`, `horizon-parity-main`, `horizon-release`, `horizon-nightly` | Parity, parity-main and the launcher's macOS release builds wait for a Mac; the game's macOS builds run on GitHub's `macos-15` |
+| `vps-checks-1`, `vps-checks-2` | the CI VPS (14 vCPU, 62 GB, no GPU), isolated user `gha` | `cxw-rust-checks` | `mod-registry`, `telemetry-server`, `pack load bench`; `checks`' `verify` only with `SELF_HOSTED_CI=all` |
+| `vps-light-1`…`-8` | the CI VPS | `cxw-rust-light` | The bots, as cxw-rust's light runners below |
+| `cxw-rust-light-1`…`-12` | cxw-rust (partner's server, 8 vCPU) | `cxw-rust-light`, `cxw-rust-light` | The bots that run main's own scripts: `pr labels`, `overlap note`, `cancel-on-close`, `claim command`, `triage command`, `mojang republish`, `nightly build`'s `answer`, and `checks`' `parity-scope` |
+| `cxw-rust-ci-1`, `cxw-rust-ci-2` | cxw-rust | `cxw-rust-ci` | Nothing routed since 2026-11-03 (they took `checks` of this repository's own pull requests with the old `SELF_HOSTED_CI=all`) |
+| `cxw-rust-cxw_rust` | cxw-rust | `cxw-rust-game` | Parity ([release-flow.md](release-flow.md#the-parity-job)) |
+| `ludovics-mac-mini*` | Mac mini, gone since 2026-12 | `cxw-rust-game`, `cxw-rust-parity-main`, `cxw-rust-release`, `cxw-rust-nightly` | Parity, parity-main and the launcher's macOS release builds wait for a Mac; the game's macOS builds run on GitHub's `macos-15` |
 
-ludodesktop (the maintainer's desktop) runs no Horizon CI since 2026-11-17 (his decision): its runners were removed.
-playhorizon's runners are installed by `tools/ci/checks-runners.sh`. Every persistent checkout (playhorizon's, the Mac
+ludodesktop (the maintainer's desktop) runs no CxW Rust System CI since 2026-11-17 (his decision): its runners were removed.
+cxw-rust's runners are installed by `tools/ci/checks-runners.sh`. Every persistent checkout (cxw-rust's, the Mac
 mini's) is kept small by [`tools/ci/git-slim.sh`](../tools/ci/git-slim.sh) before a job or while the runner is idle.
 
 Blacksmith's runners (outside GitHub's 20-job pool) took over from GitHub's on 2026-11-17 for jobs that hold no
 secret and neither publish nor release: `checks`' `verify` ([below](#verify-on-blacksmith)), `perf-wasm`,
-`cargo-horizon-mod`'s `plan`, `needs-info`, `stale pull requests`, and the bots whenever `SELF_HOSTED_CI=off` sends them away from ours.
+`cargo-cxw-rust-mod`'s `plan`, `needs-info`, `stale pull requests`, and the bots whenever `SELF_HOSTED_CI=off` sends them away from ours.
 One exception holds secrets there: [hosted parity](#hosted-parity), started by hand, whose fetch step reads the
 maintainers' vanilla data.
 
@@ -31,7 +31,7 @@ maintainers' vanilla data.
 - **Every job that holds a secret, or whose token can push, tag, publish or start workflows** (`contents: write`,
   `actions: write`): `release`'s and `launcher`'s `decide` (they choose the commit a release builds and start the
   build), `nightly build`'s `pick`, `sign` and `publish`, `launcher`'s `sign` and `publish`, `nightly command` (it
-  writes the set of pull requests the Nightly holds), `native hook stamp` (it pushes a branch). playhorizon is a
+  writes the set of pull requests the Nightly holds), `native hook stamp` (it pushes a branch). cxw-rust is a
   partner's server that the partner can reach, and a checks runner keeps what a fork's job left behind: neither may
   decide or sign what players download. `tests/test_ci_runners.py` pins it.
   Not on GitHub's own runners, as the one exception: [hosted parity](#hosted-parity)'s fetch step, on Blacksmith's,
@@ -41,8 +41,8 @@ maintainers' vanilla data.
   2026-12). The game build's `exporters` and `smoke` jobs hold the vanilla data's two secrets on GitHub's
   `ubuntu-24.04`, by [hosted parity](#hosted-parity)'s rules ([the game build's data](#the-game-builds-data)).
 
-- **Native Clippy**: `checks` lints `horizon-client --no-default-features`, `horizon-threads`, `horizon-perf-format`,
-  `horizon-perf-share` and `horizon-server` on `windows-latest` and `macos-latest`, with all targets and warnings denied.
+- **Native Clippy**: `checks` lints `cxw-rust-client --no-default-features`, `cxw-rust-threads`, `cxw-rust-perf-format`,
+  `cxw-rust-perf-share` and `cxw-rust-server` on `windows-latest` and `macos-latest`, with all targets and warnings denied.
   These two jobs start only after Linux `verify-lint` passes, skip documentation-only pull requests and run no tests or
   release builds. Their result feeds the required `verify` aggregate: a failure or cancellation blocks it, while a
   skipped job passes. Main and manual runs also lint; main saves the per-OS Rust caches that pull requests read. Hosted
@@ -65,10 +65,10 @@ per part, side by side, each on a size that fits it:
 | `verify (launcher)` (`verify-launcher`), when `verify-scope` (`rust_changes.py --launcher`) says the change reaches it | 8 vCPU | no |
 | `verify (Rust tests)` (`verify-test`), when `verify-scope` finds a Rust change | 16 vCPU: a cold build folder compiles the workspace | yes |
 | `verify (mod API)` (`verify-mod-api`), when `verify-scope` says the change can reach the mod API: the comparison and the surface report run on pull requests only; elsewhere it builds the generator to warm its disk | 4 vCPU: the generator and the comparison use one core; only its compiles use more (8 vCPU ran at ~13%) | yes |
-| `verify (Windows Wasm cache)` (`verify-windows-wasm-cache`), on pull requests changing `crates/horizon-mod-wasm/`, workspace Cargo configuration, the Rust toolchain pin, the workflow, or the selector | GitHub's `windows-latest`, x64 MSVC | no |
+| `verify (Windows Wasm cache)` (`verify-windows-wasm-cache`), on pull requests changing `crates/cxw-rust-mod-wasm/`, workspace Cargo configuration, the Rust toolchain pin, the workflow, or the selector | GitHub's `windows-latest`, x64 MSVC | no |
 
 Only `verify` is required, and it waits for all the parts. `SELF_HOSTED_CI=all` sends the Linux parts to our checks
-runners. The Windows part runs just the `horizon-mod-wasm` `module_cache` tests on a fresh GitHub runner without a
+runners. The Windows part runs just the `cxw-rust-mod-wasm` `module_cache` tests on a fresh GitHub runner without a
 build cache. `verify` accepts a skipped part when `verify-scope` answers exactly `false` or the event excludes that
 part. A failed or cancelled `verify-scope` fails `verify`. The Linux build parts end with a `load probe:` line
 (`tools/ci/load_probe.sh`: cores, load, CPU and memory use, seconds) for choosing runner sizes; its `peak` is the job's
@@ -108,7 +108,7 @@ git push origin HEAD:try/<name>                               # any branch here 
 gh workflow run checks --ref try/<name>                       # Linux: verify's parts
 gh workflow run checks --ref try/<name> -f windows=true       # and the game for Windows x64, the launcher's tests there
 gh run list --workflow checks --branch try/<name> --limit 1   # its id; then gh run watch <id>
-gh run download <id> -n horizon-windows-x64                   # the Windows game, for 3 days
+gh run download <id> -n cxw-rust-windows-x64                   # the Windows game, for 3 days
 git push origin --delete try/<name>                           # when done
 ```
 
@@ -118,9 +118,9 @@ git push origin --delete try/<name>                           # when done
   on 2026-11-19, the tree check of the whole history the slowest part. The Windows job took 48: 28 for the game, 4 for
   the folder, 15 for the launcher's tests.
 - **Windows x64** (`-f windows=true`, `windows-x64`, on `windows-latest` as the release build): the game built as
-  `game-build.yml` builds it, uploaded as the artifact `horizon-windows-x64` (kept 3 days): `horizon-client.exe`,
-  `horizon-ctl.exe`, `horizon-prepare.exe`, `horizon-server.exe`, `horizon-wasm-std.wasm` and DXC. No exporters (they
-  are compiled from Minecraft's jars on the Mac mini), so point it at resources an installed Horizon already prepared
+  `game-build.yml` builds it, uploaded as the artifact `cxw-rust-windows-x64` (kept 3 days): `cxw-rust-client.exe`,
+  `cxw-rust-ctl.exe`, `cxw-rust-prepare.exe`, `cxw-rust-server.exe`, `cxw-rust-wasm-std.wasm` and DXC. No exporters (they
+  are compiled from Minecraft's jars on the Mac mini), so point it at resources an installed CxW Rust System already prepared
   (`--resources`). Then the Wasm cache and launcher tests run. It builds from scratch, with no Rust cache read or
   saved. The repository is public: anyone signed in to GitHub can download the artifact for its 3 days, so a try run
   is no private channel.
@@ -141,17 +141,17 @@ git push origin --delete try/<name>                           # when done
 runner and runs commands there over SSH, so the job runs code nobody reviewed. It therefore runs only on `testbox/*`
 branches and fails on any other ref: on main or a tag it could write Actions cache entries that release builds
 restore, and on a branch another workflow builds (`launcher-*`) entries that a build holding a secret restores.
-Cargo's settings (the build folder, mold, no incremental compilation, `HORIZON_NO_AUDIO`, `HORIZON_TELEMETRY_URL=off`)
+Cargo's settings (the build folder, mold, no incremental compilation, `CXW_RUST_NO_AUDIO`, `CXW_RUST_TELEMETRY_URL=off`)
 are in the runner's `~/.cargo/config.toml`, so they reach only processes Cargo starts. The build folder is verify-test's
 sticky disk (`-verify-test-own`), mounted without saving: a session starts from what main's pushes and the merge queue
 last built, and nothing it builds reaches that disk or the next session (`commit: false` is the action's request at
 the job's end; a session with sudo could ask otherwise, as a [try run](#try-runs) of unreviewed code already could). The settings match verify-test's (runner
 size, checkout path, toolchain, rustflags, no incremental compilation), so `cargo test --locked --workspace --lib --bins
 --tests` rebuilds only the workspace crates the session's tree changed and those above them (plus
-`horizon-mod-host`, which embeds the commit). The CLI copies changed files with their laptop dates, so a `cargo` wrapper
+`cxw-rust-mod-host`, which embeds the commit). The CLI copies changed files with their laptop dates, so a `cargo` wrapper
 in `~/.local/bin` first dates files that differ from `HEAD` and predate the session now: an edit made before main's
 last build would otherwise look already built. A `-p` selection resolves
-other features for shared dependencies and rebuilds those once (`-p horizon-client-lib --lib`: ~170 crates, 2.5 min on
+other features for shared dependencies and rebuilds those once (`-p cxw-rust-client-lib --lib`: ~170 crates, 2.5 min on
 2026-12-10). After the checkout the job refreshes Git's index, because the CLI's sync (`git reset --hard`) would
 otherwise rewrite, and so date now, every file whose restored date the index did not know.
 
@@ -199,7 +199,7 @@ gh workflow run parity-hosted.yml --ref <branch> -f base=<commit>               
 gh workflow run parity-hosted.yml --ref <branch> -f full=true                           # everything, as main's pushes
 ```
 
-- **The game's data.** Horizon's code never downloads the game. The data comes from `horizon-rust/vanilla-data`, a
+- **The game's data.** CxW Rust System's code never downloads the game. The data comes from `cxw-rust-rust/vanilla-data`, a
   private repository of the maintainers' own Minecraft files.
   - It holds them encrypted (AES-256, zstd) in datasets made with `lab.py prepare`. Today there is one,
     `26.3-linux-x64`: the jars and libraries, without sources, sounds or other languages.
@@ -230,7 +230,7 @@ gh workflow run parity-hosted.yml --ref <branch> -f full=true                   
     output, not a variable: the oracle shim keys every variable the harnesses see, so a variable that differs
     between main's saving run and a reading run would make every reading run miss.
   - The dataset's encrypted chunks, as they are. The fetch script takes them only when they are plain files that
-    match the MANIFEST it reads from `horizon-rust/vanilla-data` each run, and downloads the dataset otherwise.
+    match the MANIFEST it reads from `cxw-rust-rust/vanilla-data` each run, and downloads the dataset otherwise.
   - Sealed by `tools/ci/sealed-cache.sh`: the build folders (`.local/parity-target`, `target/`, one entry per probe
     group, keyed by the toolchain and the UTC week), the prepared resources, and the oracle results with the
     parity state. Sealing is tar, zstd, the dataset's own encryption (AES-256-CBC, PBKDF2), then HMAC-SHA256 with
@@ -265,7 +265,7 @@ gh workflow run parity-hosted.yml --ref <branch> -f full=true                   
     planned. The lists will come from a hosted full run on main.
   - `base` matters only when the head conflicts with main: otherwise the head is tested merged into main's tip and
     compared with it, as in `parity.yml`.
-  - Each shard runs on a `run` runner with Xvfb and Mesa's software Vulkan (lavapipe), as playhorizon has. The oracle
+  - Each shard runs on a `run` runner with Xvfb and Mesa's software Vulkan (lavapipe), as cxw-rust has. The oracle
     cache is created before the harnesses start, since shims that create it at once can fail.
   - Each shard uploads `results-<shard>.json`: whether each harness passed and whether it was retried, from the
     records its own run finished (the restored state holds main's earlier ones). A harness without one, a shard
@@ -304,7 +304,7 @@ GitHub's own `ubuntu-24.04`, not Blacksmith's, and take the data by the rules ab
   request's head). Anything else, or no secrets, fails the plan, and nothing is built. The secrets reach the build only
   from `nightly-build.yml`, by name; the one step that holds them is hosted parity's fetch step, line for line, and
   the runner has only the JDK's pinned action before it and the checkout right after it.
-- **No cache, no Cargo.** Neither job restores or saves a cache entry. `horizon-prepare` is built by `preparer`, with
+- **No cache, no Cargo.** Neither job restores or saves a cache entry. `cxw-rust-prepare` is built by `preparer`, with
   no secret and no data; `smoke` runs the Linux archive's own. The built commit's preparer, game and Python tools
   run beside the data, as in hosted parity.
 - **What leaves the runner.** `exporters` uploads only our classes and their manifest (anything else fails the job);
@@ -328,8 +328,8 @@ shrunk). It takes the data by the rules above and adds none:
   that honours it. A hand start may write to its branch's cache scope, so an entry restored before the step with a
   secret could be one the same run's build job wrote. Each fuzz job therefore downloads the dataset and prepares
   the resources itself; the sealed entries stay hosted parity's.
-- **No Cargo beside the data.** The game and the preparer (`horizon-prepare`) are built once, in a job with no
-  secret, no data and no cache. The fuzz jobs run those two programs (`HORIZON_PREPARE_BINARY` tells
+- **No Cargo beside the data.** The game and the preparer (`cxw-rust-prepare`) are built once, in a job with no
+  secret, no data and no cache. The fuzz jobs run those two programs (`CXW_RUST_PREPARE_BINARY` tells
   `tools/ci/vanilla-data.sh` to use the built preparer), so no build script of the tested commit runs on a runner
   that holds the data. The tested commit's game, preparer and Python tools do run there, as in hosted parity.
 - **What leaves the runner.** Each fuzz job uploads a folder made new after its slices ended: each slice's output,
@@ -345,7 +345,7 @@ shrunk). It takes the data by the rules above and adds none:
 The repository variable `SELF_HOSTED_CI` decides, from the next job queued (queued jobs keep the runner they asked
 for):
 
-| `SELF_HOSTED_CI` | Bots (`horizon-light`) | `checks`, `mod-registry`, `telemetry-server`, `pack load bench` (`horizon-checks`) |
+| `SELF_HOSTED_CI` | Bots (`cxw-rust-light`) | `checks`, `mod-registry`, `telemetry-server`, `pack load bench` (`cxw-rust-checks`) |
 | --- | --- | --- |
 | unset (default) | ours | `verify`: Blacksmith's; the rest ours, forks' pull requests excepted |
 | `all` | ours | ours, every pull request, `verify` included |
@@ -353,12 +353,12 @@ for):
 | `off` | Blacksmith's | Blacksmith's |
 
 ```sh
-gh variable set SELF_HOSTED_CI --body light --repo horizon-rust/horizon   # or all, off
-gh variable delete SELF_HOSTED_CI --repo horizon-rust/horizon             # the default
+gh variable set SELF_HOSTED_CI --body light --repo cocoxwho-thedev/CxW-Rust-System   # or all, off
+gh variable delete SELF_HOSTED_CI --repo cocoxwho-thedev/CxW-Rust-System             # the default
 ```
 
 It is `light` since 2026-11-17, when the desktop's runners were removed. Set `light` when the CI VPS is down, `off`
-when playhorizon is down or moves: the bots would wait for it. Back to the default when they return.
+when cxw-rust is down or moves: the bots would wait for it. Back to the default when they return.
 
 ## Forks
 
@@ -384,7 +384,7 @@ checks runners may take it:
 3. A fork's pull request runs its *own* copy of the workflows, so it could name the light labels anyway. Before
    every job, the runners' `job-started.sh` (`ACTIONS_RUNNER_HOOK_JOB_STARTED`) fails any pull request event whose
    head repository isn't this one, before a line of it is on disk, unless the runner's `.env` sets
-   `HORIZON_RUNNER_POOL=checks` (only the checks runners do, the light ones never).
+   `CXW_RUST_RUNNER_POOL=checks` (only the checks runners do, the light ones never).
 4. The repository asks a maintainer to approve the runs of every outside contributor's pull request (Settings →
    Actions → "Require approval for all external contributors").
 
@@ -397,24 +397,24 @@ the rest of the system read-only), inside `gha.slice` (memory ≤ 56 GB). The be
 build folders (`/var/lib/gha/checks-<n>/target`, emptied past 40 GB), one shared cargo home and Python 3.13. The eight
 light runners have no Rust. No parity runner: without a GPU the game would render on the CPU.
 
-## On playhorizon
+## On cxw-rust
 
 Installed by `tools/ci/checks-runners.sh` (run it there; it reads the registration token on stdin, so the token never
 touches the disk or the screen):
 
 ```sh
-gh api -X POST repos/horizon-rust/horizon/actions/runners/registration-token --jq .token |
-  ssh ludovic@playhorizon 'bash ~/horizon-install/checks-runners.sh install'
-ssh ludovic@playhorizon 'bash ~/horizon-install/checks-runners.sh status'
+gh api -X POST repos/cocoxwho-thedev/CxW-Rust-System/actions/runners/registration-token --jq .token |
+  ssh ludovic@cxw-rust 'bash ~/cxw-rust-install/checks-runners.sh install'
+ssh ludovic@cxw-rust 'bash ~/cxw-rust-install/checks-runners.sh status'
 ```
 
-- Each runner is a systemd user service (`horizon-runner-ci-<n>`, `horizon-runner-light-<n>`) in
-  `~/.actions-runners/horizon-{ci,light}-<n>`, with its own work folder and `HOME`. `LIGHT_RUNNERS` (default 12) and
+- Each runner is a systemd user service (`cxw-rust-runner-ci-<n>`, `cxw-rust-runner-light-<n>`) in
+  `~/.actions-runners/cxw-rust-{ci,light}-<n>`, with its own work folder and `HOME`. `LIGHT_RUNNERS` (default 12) and
   `CI_RUNNERS` (default 2) say how many.
-- All of them run nice and pinned to CPUs 4–7, inside `horizon-ci.slice` (the CPU quota and memory cap of all CI on
-  the machine, `linux-runner.sh`). The checks runners have their own `horizon-ci-checks.slice` (memory ≤ 16 GB).
+- All of them run nice and pinned to CPUs 4–7, inside `cxw-rust-ci.slice` (the CPU quota and memory cap of all CI on
+  the machine, `linux-runner.sh`). The checks runners have their own `cxw-rust-ci-checks.slice` (memory ≤ 16 GB).
   CPUs 0–3 stay for `tools/remote.sh` runs, benchmarks and the servers.
-- `job-started.sh`, before every job: refuses a fork's pull request unless `HORIZON_RUNNER_POOL=checks`; empties a cargo build folder over 40 GB
+- `job-started.sh`, before every job: refuses a fork's pull request unless `CXW_RUST_RUNNER_POOL=checks`; empties a cargo build folder over 40 GB
   (`MAX_TARGET_GB`); collects a checkout's `.git` over 1.5 GB with `git-slim.sh` (`git gc --prune=now`, installed beside
   the hook; it also folds many packs and removes the `tmp_pack_*` of cut-short fetches) and drops one still over 4 GB
   (`MAX_GIT_GB`), which the checkout then clones again; removes the runner's diagnostic logs older than a day.

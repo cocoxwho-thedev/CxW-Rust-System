@@ -1,0 +1,34 @@
+[package]
+name = "cxw-rust-official"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The official game executable: the platform's game with CxW Rust System's own in-game parts plugged in (docs/layers.md)"
+
+# The binaries hold no tests (the library does): `cargo test` builds no empty test harness for them, each of which
+# linked the whole crate again. They still build for integration tests (CARGO_BIN_EXE_*) and clippy --all-targets.
+[[bin]]
+name = "cxw-rust-official"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+cxw-rust-addresses = { path = "../cxw-rust-addresses" }
+cxw-rust-game = { path = "../cxw-rust-game" }
+cxw-rust-platform = { path = "../cxw-rust-platform" }
+cxw-rust-theme = { path = "../cxw-rust-theme" }
+cxw-rust-heartbeat = { path = "../cxw-rust-heartbeat" }
+cxw-rust-friends = { path = "../cxw-rust-friends", features = ["game"] }
+cxw-rust-official-servers = { path = "../cxw-rust-official-servers" }
+cxw-rust-discord = { path = "../cxw-rust-discord" }
+cxw-rust-name-tag = { path = "../cxw-rust-name-tag" }
+cxw-rust-perf-share = { path = "../cxw-rust-perf-share" }
+log = "0.4"
+
+[build-dependencies]
+# The build script runs on the host, but embeds resources based on the target OS.
+winresource = "0.1"
+
+[lints]
+workspace = true

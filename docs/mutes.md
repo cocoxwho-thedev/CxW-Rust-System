@@ -37,8 +37,8 @@ the file.
 
 ## Filtering chat
 
-Horizon filters no text itself. The `chat_guard` server mod (`native/chat-guard` in
-[horizon-mods](https://github.com/horizon-rust/horizon-mods)), a native mod built into the server
+CxW Rust System filters no text itself. The `chat_guard` server mod (`native/chat-guard` in
+[cxw-rust-mods](https://github.com/cocoxwho-thedev/CxW-Rust-System)), a native mod built into the server
 ([native server export](hosting.md#native-server-export)), filters:
 
 - slurs and your own word lists in chat, message commands (`/msg`, `/tell`, `/w`, `/me`, `/say`, `/teammsg`,

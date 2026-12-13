@@ -43,7 +43,7 @@ def request(path, fields=None, post=False):
 
 def check(client_id, send=request):
     if not client_id or not client_id.strip():
-        raise ValueError("Set repository Actions Variable HORIZON_ELY_CLIENT_ID to your public Desktop application ID. No CLIENT_SECRET is needed.")
+        raise ValueError("Set repository Actions Variable CXW_RUST_ELY_CLIENT_ID to your public Desktop application ID. No CLIENT_SECRET is needed.")
     def checked(path, fields=None, post=False):
         status, value = send(path, fields, post)
         if status >= 500 or status == 429:
@@ -63,7 +63,7 @@ def check(client_id, send=request):
     if value.get("error") == "invalid_client":
         raise ValueError(f"Ely.by returned HTTP {status} invalid_client for the configured public Client ID {client_id.strip()!r}. Verify this exact ID in the Ely.by Desktop registration; no client secret will be used.")
     if status != 400 or value.get("parameter") != "code_challenge":
-        raise ValueError("Ely.by did not require PKCE for this ID. Register a Desktop application, not the old Website application (elyhorizon2).")
+        raise ValueError("Ely.by did not require PKCE for this ID. Register a Desktop application, not the old Website application (elyby2).")
     pkce = dict(fields, code_challenge=challenge, code_challenge_method="S256")
     status, value = checked("/api/oauth2/v1/validate", pkce)
     if status != 200 or value.get("success") is not True:
@@ -74,7 +74,7 @@ def check(client_id, send=request):
     # An intentionally invalid code cannot mint a token. This checks client authentication only.
     status, value = checked("/api/oauth2/v1/token", dict(
         client_id=fields["client_id"], redirect_uri=fields["redirect_uri"],
-        grant_type="authorization_code", code="elyhorizon-release-probe-" + secrets.token_urlsafe(32),
+        grant_type="authorization_code", code="cxw-rust-release-probe-" + secrets.token_urlsafe(32),
         code_verifier=verifier), True)
     if status != 400 or value.get("error") != "invalid_grant":
         raise ValueError("Secret-free code exchange was not accepted for this application. A public Desktop registration is required.")
@@ -82,7 +82,7 @@ def check(client_id, send=request):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--client-id", default=os.environ.get("HORIZON_ELY_CLIENT_ID"))
+    parser.add_argument("--client-id", default=os.environ.get("CXW_RUST_ELY_CLIENT_ID"))
     args = parser.parse_args()
     try:
         check(args.client_id)

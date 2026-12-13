@@ -103,7 +103,7 @@ class ParityFuzzWorkflowTests(unittest.TestCase):
         # The plan's copied step only asks whether the sealing script exists; no job fetches or runs it.
         for job in ("build", "fuzz", "summary"):
             self.assertNotIn("sealed-cache", yaml.safe_dump(self.fuzz["jobs"][job]), job)
-        self.assertNotIn("sccache", self.text.replace("HORIZON_NO_SCCACHE", ""))
+        self.assertNotIn("sccache", self.text.replace("CXW_RUST_NO_SCCACHE", ""))
         self.assertEqual(self.fuzz["cache-mode"], "none")
         for name, job in self.fuzz["jobs"].items():
             self.assertEqual(job["cache-mode"], "none", name)
@@ -114,16 +114,16 @@ class ParityFuzzWorkflowTests(unittest.TestCase):
             self.assertNotIn(word, build)
         self.assertEqual(self.fuzz["jobs"]["build"]["needs"], "plan")
         made = named(self.fuzz, "build", "The game in the fast profile, and the preparer")["run"]
-        self.assertIn("cargo build --release --locked -p horizon-prepare", made)
+        self.assertIn("cargo build --release --locked -p cxw-rust-prepare", made)
         for job in ("plan", "fuzz", "summary"):
             for step in steps(self.fuzz, job):
                 self.assertNotRegex(step.get("run", ""), r"\bcargo\b", (job, step.get("name")))
                 self.assertNotIn("rust-toolchain", str(step.get("uses", "")), job)
         prepared = named(self.fuzz, "fuzz", "Vanilla data, and resources prepared by the built preparer")["run"]
-        self.assertIn('HORIZON_PREPARE_BINARY="$RUNNER_TEMP/built/horizon-prepare" bash tools/ci/vanilla-data.sh', prepared)
+        self.assertIn('CXW_RUST_PREPARE_BINARY="$RUNNER_TEMP/built/cxw-rust-prepare" bash tools/ci/vanilla-data.sh', prepared)
         script = (ROOT / "tools/ci/vanilla-data.sh").read_text(encoding="utf-8")
         given = script.index('if [ -n "$preparer" ]; then')
-        self.assertLess(given, script.index("cargo build --release --locked -p horizon-prepare"))
+        self.assertLess(given, script.index("cargo build --release --locked -p cxw-rust-prepare"))
         self.assertIn('resource-export "$RUNNER_TEMP/prepare.log" "$preparer"', script)
 
     def test_only_the_slices_staged_results_are_uploaded(self):
@@ -373,7 +373,7 @@ class GameBuildDataTests(unittest.TestCase):
         self.assertIn("plan", self.game["jobs"]["smoke"]["needs"])
 
     def test_nothing_of_the_runs_own_reaches_the_releases_files(self):
-        # The callers' sign and publish jobs download every artifact named horizon-*: only the build legs' archives.
+        # The callers' sign and publish jobs download every artifact named cxw-rust-*: only the build legs' archives.
         uploads = {step["with"]["name"]: job for job in self.game["jobs"] for step in steps(self.game, job)
                    if step.get("uses", "").startswith("actions/upload-artifact@")}
         self.assertEqual({name: job for name, job in uploads.items() if not name.startswith("${{")},
@@ -402,7 +402,7 @@ class GameBuildDataTests(unittest.TestCase):
                 stub.chmod(0o755)
                 result = subprocess.run([BASH, "-c", run], capture_output=True, text=True, env={
                     **os.environ, "PATH": f"{folder}{os.pathsep}{os.environ['PATH']}", "REF": ref, "MAIN": main,
-                    "GITHUB_REPOSITORY": "horizon-rust/horizon"})
+                    "GITHUB_REPOSITORY": "cocoxwho-thedev/CxW-Rust-System"})
                 return result.returncode
 
         self.assertEqual(checked({main: "identical"}), 0)

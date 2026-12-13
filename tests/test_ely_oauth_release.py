@@ -49,10 +49,10 @@ class ReleaseConfigurationTests(unittest.TestCase):
                 return 200, dict(issuer=gate.ISSUER, code_challenge_methods_supported=["S256"], token_endpoint_auth_methods_supported=["none"])
             return 401, dict(error="invalid_client", error_description="reflected-private-value")
         with self.assertRaisesRegex(ValueError, "HTTP 401 invalid_client") as raised:
-            gate.check("elyhorizondesktop", service)
+            gate.check("elybydesktop", service)
         self.assertNotIn("reflected-private-value", str(raised.exception))
 
     def test_provider_outages_report_status_instead_of_suggesting_new_credentials(self):
         for status in (503, 504):
             with self.subTest(status=status), self.assertRaisesRegex(ValueError, f"HTTP {status}"):
-                gate.check("elyhorizondesktop", lambda *_: (status, {}))
+                gate.check("elybydesktop", lambda *_: (status, {}))

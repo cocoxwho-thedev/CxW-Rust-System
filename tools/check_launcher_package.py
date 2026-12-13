@@ -12,24 +12,24 @@ if __package__:
 else:
     import lab
 
-HOMES = ("HORIZON_HOME", "HORIZON_LAUNCHER_HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME",
-         "HORIZON_LAUNCHER_TRASH", "HORIZON_LAUNCHER_CLIPBOARD", "HORIZON_LAUNCHER_DESKTOP")
+HOMES = ("CXW_RUST_HOME", "CXW_RUST_LAUNCHER_HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME",
+         "CXW_RUST_LAUNCHER_TRASH", "CXW_RUST_LAUNCHER_CLIPBOARD", "CXW_RUST_LAUNCHER_DESKTOP")
 
 
 def check(launcher, client, client_id, appimage=False, run=subprocess.run):
     launcher, client = Path(launcher).resolve(), Path(client).resolve()
     if not client_id or not client_id.strip():
         raise ValueError("Expected public Client ID is missing")
-    with tempfile.TemporaryDirectory(prefix="elyhorizon-package-") as scratch:
+    with tempfile.TemporaryDirectory(prefix="cxw-rust-package-") as scratch:
         env = dict(os.environ)
         for key in list(env):
-            if key.startswith("HORIZON_"):
+            if key.startswith("CXW_RUST_"):
                 env.pop(key)
         for key in HOMES:
             directory = Path(scratch, key)
             directory.mkdir()
             env[key] = str(directory)
-        env = lab.game_env(env, HORIZON_TELEMETRY_URL="off")
+        env = lab.game_env(env, CXW_RUST_TELEMETRY_URL="off")
         prefix = [str(launcher)] + (["--appimage-extract-and-run"] if appimage else [])
         def call(args):
             result = run(args, cwd=scratch, env=env, capture_output=True, text=True, timeout=60, check=False)
@@ -46,9 +46,9 @@ def check(launcher, client, client_id, appimage=False, run=subprocess.run):
             accounts = json.loads(call(prefix + ["--json", "account", "list"]))
             if accounts.get("accounts") != [] or accounts.get("can_play") is not False:
                 raise ValueError("Fresh launcher home unexpectedly contains accounts or remembered authorization")
-        if not call(prefix + ["--version"]).startswith("horizon-launcher "):
+        if not call(prefix + ["--version"]).startswith("cxw-rust-launcher "):
             raise ValueError("Packaged launcher returned no version")
-        call([str(client), "--game-dir", env["HORIZON_HOME"], "--help"])
+        call([str(client), "--game-dir", env["CXW_RUST_HOME"], "--help"])
 
 
 def main():

@@ -37,7 +37,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
-horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+cxw-rust-mod-api = { path = ".cxw-rust-system/sdk/api/crates/cxw-rust-mod-api" }
 '''
 MANIFEST = '''id = "fnr_render_registry"
 name = "Native render registry canary"
@@ -48,7 +48,7 @@ capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "HEAD"
+cxw_rust = "HEAD"
 mixins = "MIXINS"
 
 '''
@@ -61,7 +61,7 @@ MIXIN = '''
 [[native.mixin]]
 id = "{writer}"
 kind = "HEAD"
-target = "horizon_client::game::mods::{writer}"
+target = "cxw_rust_client::game::mods::{writer}"
 helper = "src/mixins/{writer}.rs"
 '''
 PATCH = '''fn enter_{writer}() {{
@@ -86,7 +86,7 @@ const RGB: u32 = 0x12_AB34;
 #[derive(Default)]
 struct Mod(OnceLock<ColorResolver>);
 
-#[mod_api::horizon_mod]
+#[mod_api::cxw_rust_mod]
 impl Hooks for Mod {
     fn register_color_resolvers(
         &self,
@@ -181,7 +181,7 @@ def stage_mod(source):
         manifest += MIXIN.format(writer=writer)
         (fixture / "src" / "mixins" / f"{writer}.rs").write_text(
             PATCH.format(writer=writer), encoding="utf-8")
-    for name, contents in (("Cargo.toml", CARGO), ("horizon-mod.toml", manifest),
+    for name, contents in (("Cargo.toml", CARGO), ("cxw-rust-mod.toml", manifest),
                            ("src/lib.rs", RUST)):
         (fixture / name).write_text(contents, encoding="utf-8")
 
@@ -195,10 +195,10 @@ def check_install(engine):
     ):
         raise RuntimeError(f"not the installed engine route with {MOD}: {engine}")
     if sys.platform == "win32":
-        host = engine / "horizon_mod_host.dll"
+        host = engine / "cxw_rust_mod_host.dll"
         imports = lambda path: set(map(str.lower, check_imports.pe_imports(path.read_bytes())))
     elif sys.platform.startswith("linux"):
-        host = engine / "libhorizon_mod_host.so"
+        host = engine / "libcxw_rust_mod_host.so"
         imports = lambda path: set(check_imports.elf_needs(path.read_bytes())[1])
     else:
         return
@@ -277,17 +277,17 @@ def play(engine, work, resources):
     private = work / "control"
     private.mkdir(mode=0o700)
     control = private / "native-render.json"
-    executable = engine / ("horizon-client.exe" if sys.platform == "win32" else "horizon-client")
+    executable = engine / ("cxw-rust-client.exe" if sys.platform == "win32" else "cxw-rust-client")
     cmd = [str(executable), "--game-dir", str(work), "--resources", str(resources),
            "--control-socket", str(control), "--offscreen", "--no-pause",
            "--world", "RenderRegistry", "--seed", "5", "--creative",
            "--render-distance", "4", "--timeout-seconds", "720"]
     env = agent_control_e2e.game_env(os.environ.get("VSCREEN", "native-render-registry"), home=work)
-    env.update(HORIZON_LAUNCHER_HOME=str(work / "launcher"), XDG_DATA_HOME=str(work / "data"),
-               XDG_CONFIG_HOME=str(work / "config"), HORIZON_TEST_LOOPBACK="1",
-               HORIZON_LAUNCHER_TRASH=str(work / "trash"),
-               HORIZON_LAUNCHER_CLIPBOARD=str(work / "clipboard"),
-               HORIZON_LAUNCHER_DESKTOP=str(work / "desktop"), HORIZON_TELEMETRY_URL="off")
+    env.update(CXW_RUST_LAUNCHER_HOME=str(work / "launcher"), XDG_DATA_HOME=str(work / "data"),
+               XDG_CONFIG_HOME=str(work / "config"), CXW_RUST_TEST_LOOPBACK="1",
+               CXW_RUST_LAUNCHER_TRASH=str(work / "trash"),
+               CXW_RUST_LAUNCHER_CLIPBOARD=str(work / "clipboard"),
+               CXW_RUST_LAUNCHER_DESKTOP=str(work / "desktop"), CXW_RUST_TELEMETRY_URL="off")
     log = work / "client.log"
     print(f"Client log: {log}", flush=True)
     with log.open("wb") as output, subprocess.Popen(
@@ -309,13 +309,13 @@ def main():
         parser.add_argument(name, type=lambda path: Path(path).resolve())
     parser.add_argument("--target", required=True, help="exact SDK target for this machine")
     args = parser.parse_args()
-    if not (args.resources / "horizon-resources.json").is_file():
+    if not (args.resources / "cxw-rust-resources.json").is_file():
         parser.error("RESOURCES must be the private prepared client version folder")
     source = args.scratch / "source"
     build = args.scratch / "install"
     stage_mod(source)
     env = dict(os.environ, FNR_SIDE="client", FNR_MODS="render_registry", FNR_ROUTE="prebuilt",
-               FNR_MOD_ROOT=source.as_posix(), FNR_TARGET=args.target, HORIZON_TELEMETRY_URL="off")
+               FNR_MOD_ROOT=source.as_posix(), FNR_TARGET=args.target, CXW_RUST_TELEMETRY_URL="off")
     subprocess.run([
         "bash", "tools/ci/fn_replace_check.sh", args.launcher.as_posix(),
         args.sdk_base.as_posix(), build.as_posix(),

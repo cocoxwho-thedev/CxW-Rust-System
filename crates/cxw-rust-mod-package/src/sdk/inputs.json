@@ -1,0 +1,67 @@
+{
+  "routes": {
+    "package": {
+      "program": [
+        "cxw-rust-ctl",
+        "cxw-rust-prepare",
+        "cxw-rust-server",
+        "cxw-rust-wasm-std.wasm"
+      ],
+      "checkout": [
+        "exporters/manifest.json"
+      ]
+    },
+    "package-server": {
+      "program": [
+        "cxw-rust-prepare",
+        "cxw-rust-server",
+        "cxw-rust-wasm-std.wasm"
+      ],
+      "checkout": [
+        "exporters/manifest.json"
+      ]
+    },
+    "api": {
+      "sdk": [
+        "runtime",
+        "api"
+      ]
+    },
+    "engine": {
+      "sdk": [
+        "runtime",
+        "api",
+        "engine"
+      ]
+    }
+  },
+  "how": {
+    "cxw-rust-ctl": "cargo build PROFILE -p cxw-rust-client-lib --bin cxw-rust-ctl",
+    "cxw-rust-prepare": "cargo build PROFILE -p cxw-rust-prepare",
+    "cxw-rust-server": "cargo build PROFILE -p cxw-rust-server",
+    "cxw-rust-wasm-std.wasm": "cargo run --locked -p cargo-cxw-rust-mod -- wasm-std PROGRAM_FOLDER/cxw-rust-wasm-std.wasm",
+    "exporters/manifest.json": "cxw-rust-prepare compile-exporters --root CHECKOUT, then copy its server, client and manifest.json into CHECKOUT/exporters/",
+    "runtime": "the SDK release of the game's exact commit",
+    "api": "the SDK release of the game's exact commit",
+    "engine": "the SDK release of the game's exact commit"
+  },
+  "members": {
+    "runtime": [
+      "cxw-rust-prebuilt.json",
+      "bin/@program:cxw-rust-client",
+      "deps/@dylib:cxw_rust_mod_host",
+      "deps/@dylib:cxw_rust_mod_wasm",
+      "deps/@dylib:mod_api",
+      "deps/@dylib:mod_vocab",
+      "deps/@dylib:mod_points"
+    ],
+    "api": [
+      "native_mod_entry.rs.template",
+      "points.json",
+      "internals.json",
+      "loops.json",
+      "deps/@rmeta:mod_api",
+      "deps/@rmeta:mod_points"
+    ]
+  }
+}

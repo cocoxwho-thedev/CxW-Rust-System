@@ -1,27 +1,54 @@
 #!/usr/bin/env bash
+
 set -euo pipefail
 
+
+
 # package.sh LAUNCHER CLIENT VERSION OUTDIR
+
 here=$(cd "$(dirname "$0")" && pwd)
+
 root=$(cd "$here/../.." && pwd)
-app=io.github.kkerneldev.Elyhorizon
+
+app=com.cocoxwho.cxw-rust-launcher
+
 version=$3
+
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9]+([.-][A-Za-z0-9]+)*)?$ ]]
+
 out=$(mkdir -p "$4" && cd "$4" && pwd)
+
 work=$(mktemp -d)
+
 trap 'rm -rf "$work"' EXIT
 
+
+
 mkdir "$work/payload"
-install -m755 "$1" "$work/payload/horizon-launcher"
-install -m755 "$2" "$work/payload/horizon-client"
+
+install -m755 "$1" "$work/payload/cxw-rust-launcher"
+
+install -m755 "$2" "$work/payload/cxw-rust-system"
+
 cp "$root/LICENSE" "$root/THIRD_PARTY_NOTICES.md" "$root/docs/elyby-account.md" \
-  "$root/packaging/icons/hicolor/512x512/apps/horizon.png" \
+
+  "$root/packaging/icons/hicolor/512x512/apps/cxw_rust.png" \
+
   "$here/$app.desktop" "$here/$app.metainfo.xml" "$work/payload/"
+
 cp "$here/$app.yml" "$work/"
 
+
+
 cd "$work"
+
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
 flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse \
+
   --arch=x86_64 --default-branch=stable --repo=repo build "$app.yml"
+
 flatpak build-bundle --arch=x86_64 --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
-  repo "$out/Elyhorizon-$version-linux-x86_64.flatpak" "$app" stable
+
+  repo "$out/CxW-Rust-System-$version-linux-x86_64.flatpak" "$app" stable
+

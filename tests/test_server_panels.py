@@ -1,5 +1,5 @@
-"""The hosting panel setups for horizon-server (docs/hosting.md, "Hosting panels"), the Pterodactyl egg and the AMP
-template, name only things the server has: its HORIZON_* variables, its start script, its ready line and the `port`
+"""The hosting panel setups for cxw-rust-server (docs/hosting.md, "Hosting panels"), the Pterodactyl egg and the AMP
+template, name only things the server has: its CXW_RUST_* variables, its start script, its ready line and the `port`
 key of server.toml."""
 import json
 import re
@@ -14,25 +14,25 @@ SERVER = ROOT / "packaging/server"
 EGG = SERVER / "pterodactyl-egg.json"
 START = SERVER / "panel-start.sh"
 AMP = SERVER / "amp"
-INIT_RS = (ROOT / "crates/horizon-server/src/init.rs").read_text()
-CONFIG_RS = (ROOT / "crates/horizon-server-launch/src/config.rs").read_text()
-DEDICATED_RS = (next(ROOT.glob('crates/horizon-client/src/game/*/dedicated/mod.rs'))).read_text()
+INIT_RS = (ROOT / "crates/cxw-rust-server/src/init.rs").read_text()
+CONFIG_RS = (ROOT / "crates/cxw-rust-server-launch/src/config.rs").read_text()
+DEDICATED_RS = (next(ROOT.glob('crates/cxw-rust-client/src/game/*/dedicated/mod.rs'))).read_text()
 # The leave lines are logged by the shared leave path (native_hooks/player_leave.rs).
-LAN_RS = (ROOT / "crates/horizon-client/src/game/network/lan/mod.rs").read_text() + (
-    ROOT / "crates/horizon-client/src/game/native_hooks/player_leave.rs"
+LAN_RS = (ROOT / "crates/cxw-rust-client/src/game/network/lan/mod.rs").read_text() + (
+    ROOT / "crates/cxw-rust-client/src/game/native_hooks/player_leave.rs"
 ).read_text()
 
 # Read at install only, so init.rs does not know them.
-INSTALL_ONLY = {"HORIZON_VERSION"}
+INSTALL_ONLY = {"CXW_RUST_VERSION"}
 # The panel allocates the port: the start script passes SERVER_PORT, so no variable for it.
-PANEL_OWNED = {"HORIZON_PORT"}
+PANEL_OWNED = {"CXW_RUST_PORT"}
 
 
 def init_variables():
-    """The HORIZON_* names the answers read from the environment: every `var("HORIZON_X")` or `flag("HORIZON_X")` in
+    """The CXW_RUST_* names the answers read from the environment: every `var("CXW_RUST_X")` or `flag("CXW_RUST_X")` in
     `impl Answers`, whatever the functions there are called."""
     body = INIT_RS.split("impl Answers {", 1)[1].split("\n}\n", 1)[0]
-    return set(re.findall(r'(?:var|flag)\("(HORIZON_[A-Z]+)"\)', body))
+    return set(re.findall(r'(?:var|flag)\("(CXW_RUST_[A-Z]+)"\)', body))
 
 
 class EggTests(unittest.TestCase):
@@ -78,14 +78,14 @@ class EggTests(unittest.TestCase):
         self.assertEqual({v["env_variable"] for v in self.egg["variables"]} - INSTALL_ONLY, init_variables() - PANEL_OWNED)
 
     def test_the_eula_is_never_assumed(self):
-        eula = next(v for v in self.egg["variables"] if v["env_variable"] == "HORIZON_EULA")
+        eula = next(v for v in self.egg["variables"] if v["env_variable"] == "CXW_RUST_EULA")
         self.assertEqual(eula["default_value"], "false")
 
     def test_the_start_script_is_the_one_in_the_repository(self):
         script = self.egg["scripts"]["installation"]["script"]
         embedded = script.split("<<'START'\n", 1)[1].split("\nSTART\n", 1)[0] + "\n"
         self.assertEqual(embedded, START.read_text())
-        self.assertIn("horizon-start.sh", self.egg["startup"])
+        self.assertIn("cxw-rust-start.sh", self.egg["startup"])
 
     def test_the_ready_line_is_the_one_the_game_logs(self):
         done = json.loads(self.egg["config"]["startup"])["done"]
@@ -127,7 +127,7 @@ class EggTests(unittest.TestCase):
             def run(version):
                 log = tmp / "curl.log"
                 log.unlink(missing_ok=True)
-                env = {"PATH": f"{fake}:/usr/bin:/bin", "CURL_LOG": str(log), "HORIZON_INSTALL_DIR": str(tmp / "srv"), "HORIZON_VERSION": version}
+                env = {"PATH": f"{fake}:/usr/bin:/bin", "CURL_LOG": str(log), "CXW_RUST_INSTALL_DIR": str(tmp / "srv"), "CXW_RUST_VERSION": version}
                 done = subprocess.run([bash, str(tmp / "install.sh")], capture_output=True, text=True, env=env)
                 return done, log.read_text() if log.exists() else ""
 
@@ -141,7 +141,7 @@ class EggTests(unittest.TestCase):
                 self.assertIn("packaging/server/install.sh", asked, good)  # it got as far as fetching the installer
 
     def test_the_install_script_installs_what_install_sh_installs(self):
-        """The release install.sh puts in `<dir>/current` becomes ./horizon, without the installer's game-files link,
+        """The release install.sh puts in `<dir>/current` becomes ./cxw_rust, without the installer's game-files link,
         and the version asked for reaches install.sh."""
         bash = shutil.which("bash")
         if not bash:
@@ -155,8 +155,8 @@ class EggTests(unittest.TestCase):
             # The installer it fetches: lays a release out as install.sh does, named by the --version it was given.
             (tmp / "served.sh").write_text(
                 '#!/bin/sh\nwhile [ $# -gt 0 ]; do case "$1" in --version) v=$2 ;; --dir) d=$2 ;; esac; shift 2; done\n'
-                'mkdir -p "$d/releases/$v/.local" "$d/game-files"\nln -s "$d/game-files" "$d/releases/$v/.local/horizon-client"\n'
-                'printf "#!/bin/sh\\necho %s\\n" "$v" > "$d/releases/$v/horizon-server"\nchmod +x "$d/releases/$v/horizon-server"\n'
+                'mkdir -p "$d/releases/$v/.local" "$d/game-files"\nln -s "$d/game-files" "$d/releases/$v/.local/cxw-rust-system"\n'
+                'printf "#!/bin/sh\\necho %s\\n" "$v" > "$d/releases/$v/cxw-rust-server"\nchmod +x "$d/releases/$v/cxw-rust-server"\n'
                 'ln -s "$d/releases/$v" "$d/current"\n'
             )
             (fake / "curl").write_text('#!/bin/sh\nwhile [ $# -gt 1 ]; do [ "$1" = -o ] && out=$2; shift; done\ncp "$SERVED" "$out"\n')
@@ -164,22 +164,22 @@ class EggTests(unittest.TestCase):
             (fake / "openssl").write_text("#!/bin/sh\nexit 0\n")
             (fake / "openssl").chmod(0o755)
             server = tmp / "srv"
-            (server / "horizon").mkdir(parents=True)
-            (server / "horizon" / "stale").write_text("old program")
+            (server / "cxw_rust").mkdir(parents=True)
+            (server / "cxw_rust" / "stale").write_text("old program")
             (server / "server.toml").write_text("port = 1\n")
-            env = {"PATH": f"{fake}:/usr/bin:/bin", "SERVED": str(tmp / "served.sh"), "HORIZON_INSTALL_DIR": str(server),
-                   "HORIZON_VERSION": "nightly-2026-12-06-89abcde"}
+            env = {"PATH": f"{fake}:/usr/bin:/bin", "SERVED": str(tmp / "served.sh"), "CXW_RUST_INSTALL_DIR": str(server),
+                   "CXW_RUST_VERSION": "nightly-2026-12-06-89abcde"}
             done = subprocess.run([bash, str(tmp / "install.sh")], capture_output=True, text=True, env=env)
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-            program = subprocess.run([str(server / "horizon" / "horizon-server")], capture_output=True, text=True)
+            program = subprocess.run([str(server / "cxw_rust" / "cxw-rust-server")], capture_output=True, text=True)
             self.assertEqual(program.stdout.strip(), "nightly-2026-12-06-89abcde")
-            self.assertFalse((server / "horizon" / ".local").exists())
-            self.assertFalse((server / "horizon" / "stale").exists())
+            self.assertFalse((server / "cxw_rust" / ".local").exists())
+            self.assertFalse((server / "cxw_rust" / "stale").exists())
             self.assertEqual((server / "server.toml").read_text(), "port = 1\n")
-            self.assertTrue((server / "horizon-start.sh").is_file())
+            self.assertTrue((server / "cxw-rust-start.sh").is_file())
 
     def test_the_install_script_falls_back_to_a_second_host_for_the_installer(self):
-        """When dl.playhorizon.dev can't serve install.sh, the egg fetches it from GitHub and still installs."""
+        """When dl.cxw-rust.dev can't serve install.sh, the egg fetches it from GitHub and still installs."""
         bash = shutil.which("bash")
         if not bash:
             self.skipTest("no bash")
@@ -193,10 +193,10 @@ class EggTests(unittest.TestCase):
                 '#!/bin/sh\nwhile [ $# -gt 0 ]; do case "$1" in --dir) d=$2 ;; esac; shift 2; done\n'
                 'mkdir -p "$d/releases/x"\nln -s "$d/releases/x" "$d/current"\n'
             )
-            # dl.playhorizon.dev answers an error; any other host serves the installer. Every address asked is logged.
+            # dl.cxw-rust.dev answers an error; any other host serves the installer. Every address asked is logged.
             (fake / "curl").write_text(
                 '#!/bin/sh\nfor a; do url=$a; done\necho "$url" >> "$CURL_LOG"\n'
-                'case "$url" in https://dl.playhorizon.dev/*) exit 22 ;; esac\n'
+                'case "$url" in https://dl.cxw-rust.dev/*) exit 22 ;; esac\n'
                 'while [ $# -gt 1 ]; do [ "$1" = -o ] && out=$2; shift; done\ncp "$SERVED" "$out"\n'
             )
             (fake / "curl").chmod(0o755)
@@ -204,14 +204,14 @@ class EggTests(unittest.TestCase):
             (fake / "openssl").chmod(0o755)
             log = tmp / "curl.log"
             env = {"PATH": f"{fake}:/usr/bin:/bin", "SERVED": str(tmp / "served.sh"), "CURL_LOG": str(log),
-                   "HORIZON_INSTALL_DIR": str(tmp / "srv")}
+                   "CXW_RUST_INSTALL_DIR": str(tmp / "srv")}
             done = subprocess.run([bash, str(tmp / "install.sh")], capture_output=True, text=True, env=env)
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
             asked = log.read_text().split()
             self.assertEqual(len(asked), 2, asked)
-            self.assertTrue(asked[0].startswith("https://dl.playhorizon.dev/"), asked)
+            self.assertTrue(asked[0].startswith("https://dl.cxw-rust.dev/"), asked)
             self.assertTrue(asked[1].startswith("https://raw.githubusercontent.com/"), asked)
-            self.assertTrue((tmp / "srv" / "horizon").is_dir())
+            self.assertTrue((tmp / "srv" / "cxw_rust").is_dir())
 
 
 def read_kvp(path):
@@ -227,15 +227,15 @@ def read_kvp(path):
 class AmpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.kvp = read_kvp(AMP / "horizon.kvp")
+        cls.kvp = read_kvp(AMP / "cxw.kvp")
         cls.config = json.loads((AMP / "horizonconfig.json").read_text())
-        cls.updates = json.loads((AMP / "horizonupdates.json").read_text())
+        cls.updates = json.loads((AMP / "cxw-rust-updates.json").read_text())
         cls.ports = json.loads((AMP / "horizonports.json").read_text())
         cls.egg = json.loads(EGG.read_text())
 
     def test_every_file_the_template_names_is_there(self):
         kvp = self.kvp
-        self.assertEqual(kvp["Meta.ConfigRoot"], "horizon.kvp")
+        self.assertEqual(kvp["Meta.ConfigRoot"], "cxw.kvp")
         for key in ("Meta.ConfigManifest", "Meta.MetaConfigManifest"):
             self.assertTrue((AMP / kvp[key]).is_file(), kvp[key])
         for key in ("App.Ports", "App.UpdateSources"):
@@ -248,13 +248,13 @@ class AmpTests(unittest.TestCase):
         # Same names, defaults and kinds, so both panels set a server up the same way.
         settings = {s["FieldName"]: s for s in self.config}
         env = json.loads(self.kvp["App.EnvironmentVariables"])
-        passed = {name: re.fullmatch(r"\{\{(\w+)\}\}", value).group(1) for name, value in env.items() if name.startswith("HORIZON_")}
+        passed = {name: re.fullmatch(r"\{\{(\w+)\}\}", value).group(1) for name, value in env.items() if name.startswith("CXW_RUST_")}
         for name, field in passed.items():
             self.assertIn(field, settings, name)
-        # HORIZON_VERSION is read at install only: the install stage passes it.
+        # CXW_RUST_VERSION is read at install only: the install stage passes it.
         install = [f for f in settings if "{{%s}}" % f in json.dumps(self.updates)]
         self.assertEqual(len(install), 1)
-        fields = dict(passed, HORIZON_VERSION=install[0])
+        fields = dict(passed, CXW_RUST_VERSION=install[0])
         self.assertEqual(len(self.config), len(fields))
         for var in self.egg["variables"]:
             name = var["env_variable"]
@@ -275,10 +275,10 @@ class AmpTests(unittest.TestCase):
         script = created["UpdateSourceArgs"].rsplit("}", 1)[1]
         run = next(u for u in self.updates if u["UpdateSource"] == "Executable")
         self.assertIn(script, run["UpdateSourceArgs"])
-        self.assertIn("HORIZON_INSTALL_DIR='{{$FullBaseDir}}'", run["UpdateSourceArgs"])
-        # The install script writes horizon-start.sh (panel-start.sh) beside the program; AMP runs it.
-        self.assertIn('cat > "$DIR/horizon-start.sh"', created["UpdateSourceData"])
-        self.assertTrue(self.kvp["App.CommandLineArgs"].endswith("horizon-start.sh"))
+        self.assertIn("CXW_RUST_INSTALL_DIR='{{$FullBaseDir}}'", run["UpdateSourceArgs"])
+        # The install script writes cxw-rust-start.sh (panel-start.sh) beside the program; AMP runs it.
+        self.assertIn('cat > "$DIR/cxw-rust-start.sh"', created["UpdateSourceData"])
+        self.assertTrue(self.kvp["App.CommandLineArgs"].endswith("cxw-rust-start.sh"))
         self.assertEqual(self.kvp["App.ExitString"], "stop")
 
     def test_the_console_patterns_match_what_the_server_logs(self):

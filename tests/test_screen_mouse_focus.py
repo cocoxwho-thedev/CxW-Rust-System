@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 class ScreenMouseFocusTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("rustc"), "requires Rust")
     def test_cancel_precedes_widget_focus(self):
-        game = (ROOT / "crates/horizon-client/src/game.rs").read_text()
+        game = (ROOT / "crates/cxw-rust-client/src/game.rs").read_text()
         start = game.index("// ScreenEvent.MouseButtonPressed.Pre")
         end = game.index("            match event {", start)
-        focus = (next(ROOT.glob('crates/horizon-client/src/game/*/pad_menu/keys.rs'))).read_text()
+        focus = (next(ROOT.glob('crates/cxw-rust-client/src/game/*/pad_menu/keys.rs'))).read_text()
         focus = focus.replace("pub(in crate::game) fn", "fn")
         fixture = r"""
 #![allow(dead_code)]
@@ -95,7 +95,7 @@ fn cancellation_leaves_focus_and_widgets_unchanged() {
 
     @unittest.skipUnless(shutil.which("rustc"), "requires Rust")
     def test_accepted_press_focus(self):
-        source = (next(ROOT.glob('crates/horizon-client/src/game/*/pad_menu/keys.rs'))).read_text()
+        source = (next(ROOT.glob('crates/cxw-rust-client/src/game/*/pad_menu/keys.rs'))).read_text()
         source = source.replace("pub(in crate::game) fn", "fn")
         fixture = r"""
 #[derive(Clone, Copy, PartialEq)]

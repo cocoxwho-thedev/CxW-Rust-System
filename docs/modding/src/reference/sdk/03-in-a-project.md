@@ -1,18 +1,18 @@
 # In a mod project
 
-A code mod's project names the mod API by the path where `cargo horizon-mod` keeps the pinned build's SDK:
+A code mod's project names the mod API by the path where `cargo cxw-rust-mod` keeps the pinned build's SDK:
 
 ```toml
 [dependencies]
-horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+cxw-rust-mod-api = { path = ".cxw-rust-system/sdk/api/crates/cxw-rust-mod-api" }
 ```
 
-`horizon-internals` is named the same way, by `.horizon/sdk/api/crates/<package>`. The
-SDK carries no `horizon-internals` crate yet: a mod that names game internals builds through the launcher, which
+`cxw-rust-internals` is named the same way, by `.cxw-rust-system/sdk/api/crates/<package>`. The
+SDK carries no `cxw-rust-internals` crate yet: a mod that names game internals builds through the launcher, which
 puts the mod's own generated facade in its place, and not with a plain `cargo check`. Features
 (`features = ["testing"]` on a dev-dependency) are kept.
 
-`cargo horizon-mod new` writes that path, and it is the only form the launcher takes: when it builds a mod, it
+`cargo cxw-rust-mod new` writes that path, and it is the only form the launcher takes: when it builds a mod, it
 refuses every other form under `E_SDK_SOURCE`, with the line to write instead:
 
 | Written | Why it is refused |
@@ -26,10 +26,10 @@ refuses every other form under `E_SDK_SOURCE`, with the line to write instead:
 
 The build a mod is made for is its pin, always a full commit sha in the file:
 
-- a native mod: `[native] horizon` in `horizon-mod.toml`;
-- a wasm mod: `sdk` under `[package.metadata.horizon]` in `Cargo.toml`.
+- a native mod: `[native] cxw_rust` in `cxw-rust-mod.toml`;
+- a wasm mod: `sdk` under `[package.metadata.cxw_rust]` in `Cargo.toml`.
 
-`cargo horizon-mod new` writes the current Nightly's build, or `--horizon`'s. `cargo horizon-mod update` moves either
+`cargo cxw-rust-mod new` writes the current Nightly's build, or `--cxw_rust`'s. `cargo cxw-rust-mod update` moves either
 pin. Wherever a build is given, these forms are accepted:
 
 | Written | Means |
@@ -42,37 +42,37 @@ pin. Wherever a build is given, these forms are accepted:
 A Nightly name is read from `<base>/<name>/sdk.json`. A Nightly whose build has no SDK says so, and asks for a build
 that has one.
 
-## `.horizon/sdk/`
+## `.cxw-rust-system/sdk/`
 
 In a code mod, `new`, `build`, `build --wasm`, `check`, `hooks`, `fits` and `update` fetch the pinned build's SDK
-into `.horizon/sdk/` when the folder is missing or holds another build, after the [checks](01-release.md#how-a-download-is-checked).
+into `.cxw-rust-system/sdk/` when the folder is missing or holds another build, after the [checks](01-release.md#how-a-download-is-checked).
 It holds `sdk.json`, `surface.json`, the unpacked API source under `api/`, and `build`, a file naming the build. That
 file is written last, so a fetch that stopped partway is fetched again by the next command. A folder already there is
-used only while it still checks under Horizon's signed lists as they are now: its `sdk.json` as a download's is, and
+used only while it still checks under CxW Rust System's signed lists as they are now: its `sdk.json` as a download's is, and
 its `surface.json` against that `sdk.json`. Otherwise it is fetched again. Offline, a kept SDK works while the current
 releases list pins it or a release key of the current roles signed it: the roles built into the tool, or newer ones
 fetched since. Any other is fetched again once you are online.
 
 `fits` and `update` fetch no SDK for a mod made for exactly one build: its manifest says so before one is needed. Any of these commands makes a fresh clone of a mod work, `check` included, since it fetches before Cargo
-reads the path. An editor needs that first command too: until it runs, `horizon-mod-api`'s path does not exist.
+reads the path. An editor needs that first command too: until it runs, `cxw-rust-mod-api`'s path does not exist.
 
 `sdk diff`, `fits` and `update` read other builds' small files (`sdk.json` and `surface.json`) into
-`.horizon/cache/<build id>/`, with the same checks.
+`.cxw-rust-system/cache/<build id>/`, with the same checks.
 
-`.horizon/` is in the template's `.gitignore`, and the package walker skips it: it is never packed, copied by the
+`.cxw-rust-system/` is in the template's `.gitignore`, and the package walker skips it: it is never packed, copied by the
 launcher or sent to a registry.
 
 ## Mirrors and offline use
 
-`HORIZON_SDK_BASE` replaces the releases' base for the SDK fetches of the tool and the launcher alike:
+`CXW_RUST_SDK_BASE` replaces the releases' base for the SDK fetches of the tool and the launcher alike:
 
 - a URL: a mirror with the same layout, `<base>/sdk-<build id>/<file>`;
 - anything else: a folder holding `sdk-<build id>/` folders, and `nightly/` or `nightly-<date>/` folders with their
   `sdk.json` for Nightly names. The launcher also reads game releases' folders there, for their build ids.
 
-Every SDK base is checked the same way, against Horizon's signature. An override reads only the releases list
+Every SDK base is checked the same way, against CxW Rust System's signature. An override reads only the releases list
 already stored, so a new download through it needs one: on a fresh machine, run one command without
-`HORIZON_SDK_BASE` first, and the tool says so when that is what is missing. With the override set, that base is
+`CXW_RUST_SDK_BASE` first, and the tool says so when that is what is missing. With the override set, that base is
 the only host: when it answers that an old build's release or build data isn't there (a 404, or a folder without
 it), `update` moves past that build's catalog without comparing, even when the base is a mistyped URL whose server
 answers 404 for everything. The reason it prints names the base's answer. The launcher's own copies are
@@ -80,8 +80,8 @@ described in [Cache and disk](../../how-to/native-mods/10-cache-and-disk.md).
 
 The internals commands (`internals add`, and `update` on a mod with an `internals` list) read `internals.json`
 from the pinned build's signed SDK, through the
-same fetch and `HORIZON_SDK_BASE`: its `build-data.tar.xz` is unpacked once into
-`.horizon/cache/<build id>/build-data-<archive>/`, named by the archive's full SHA-256, so two archives never share
+same fetch and `CXW_RUST_SDK_BASE`: its `build-data.tar.xz` is unpacked once into
+`.cxw-rust-system/cache/<build id>/build-data-<archive>/`, named by the archive's full SHA-256, so two archives never share
 one. Inside it, `.archive.sha256` names that archive too: the folder is downloaded and unpacked under names of the
 command's own, stamped, and then put in place whole. Build data from other archives stays until you delete it. A
 new download needs a current releases list, as for any SDK file. It is used only while that is the archive the

@@ -1,0 +1,2 @@
+# cocoxwho-thedev/cxw-rust-system#17845: these mod-API tests read the prepared 26.3 data.
+cxw-rust-client game::native_teams::tests::teams_are_kept_in_the_worlds_scoreboard lib daily resources

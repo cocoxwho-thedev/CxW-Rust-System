@@ -1,0 +1,2 @@
+# cocoxwho-thedev/cxw-rust-system#17888: these tests read the prepared 26.3 data.
+cxw-rust-client game::native_player_data::tests::advancements_are_read_and_replaced_whole lib daily resources

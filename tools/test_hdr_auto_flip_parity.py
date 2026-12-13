@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """HDR Auto follows the display without meshing the world again (#12989): Auto on -> off -> on.
 
-One game runs offscreen on the float frame (HORIZON_HDR_OUTPUT=pq) with HDR on Auto, under
-HORIZON_STILL=1. No HDR display is needed: HORIZON_HDR_DISPLAY names a file that says what the system reports for the
+One game runs offscreen on the float frame (CXW_RUST_HDR_OUTPUT=pq) with HDR on Auto, under
+CXW_RUST_STILL=1. No HDR display is needed: CXW_RUST_HDR_DISPLAY names a file that says what the system reports for the
 display, `on` or `off`, which the game reads every two seconds as it reads the system. The file starts at `on`, turns
 `off`, then `on` again, and the scenes are shot in each state. A second game starts with the file at `off`. A third
-flips as the first under the example pack (golden_hour) with flat draws on (HORIZON_FLAT_DRAWS=1).
+flips as the first under the example pack (golden_hour) with flat draws on (CXW_RUST_FLAT_DRAWS=1).
 
 It fails unless:
 - HDR output follows the file: the shots have their -hdr.png while it says `on`, and none while it says `off`;
 - the renderer was made again for each frame (the 8-bit one, then the float one), so the flips were real;
-- no section was meshed again by either flip (`meshed_sections` of horizon-ctl status), and as many stay resident;
+- no section was meshed again by either flip (`meshed_sections` of cxw-rust-ctl status), and as many stay resident;
 - the pictures after on -> off -> on are the first ones, pixel for pixel, the -hdr.png too;
 - the pictures while `off` are those of the game that started at `off`;
 - under the pack, the same, but against no game started at `off`; the game logs a successful pack installation,
   and the pack's pictures differ from the first game's.
 
-Horizon's own feature: there is no vanilla oracle, and the pictures compared are all this build's.
+CxW Rust System's own feature: there is no vanilla oracle, and the pictures compared are all this build's.
 
   test_hdr_auto_flip_parity.py [--bin-dir DIR] [--resources DIR] [-j N]
 """
@@ -37,7 +37,7 @@ except ImportError:
 
 RUN = lab.LOCAL / 'hdr-auto-flip'
 SCENES = ['day_water', 'night_lights']
-ENV = {'HORIZON_HDR_OUTPUT': 'pq'}
+ENV = {'CXW_RUST_HDR_OUTPUT': 'pq'}
 MADE_AGAIN = 'the renderer was made again for the frame'
 PACK = 'golden_hour'
 
@@ -73,15 +73,15 @@ def session(name, bin_dir, out, env_base, args, flips, pack=None):
     folder = RUN / 'games' / name
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
-    (folder / 'horizon-graphics.txt').write_text(identity.GRAPHICS + 'hdr:auto\n')
+    (folder / 'cxw-rust-graphics.txt').write_text(identity.GRAPHICS + 'hdr:auto\n')
     (folder / 'options.txt').write_text('chatVisibility:2\ntutorialStep:none\npauseOnLostFocus:false\n')
     display = folder / 'display.txt'
     display.write_text(flips[0])
     extra = {}
     if pack:
-        shutil.copytree(lab.ROOT / 'crates/horizon-shader-api/packs' / pack, folder / 'shaderpacks' / pack)
-        extra = {'HORIZON_SHADER_PACK': pack, 'HORIZON_FLAT_DRAWS': '1'}
-    env = lab.game_env(env_base, HORIZON_STILL='1', HORIZON_HDR_DISPLAY=display, **ENV, **extra)
+        shutil.copytree(lab.ROOT / 'crates/cxw-rust-shader-api/packs' / pack, folder / 'shaderpacks' / pack)
+        extra = {'CXW_RUST_SHADER_PACK': pack, 'CXW_RUST_FLAT_DRAWS': '1'}
+    env = lab.game_env(env_base, CXW_RUST_STILL='1', CXW_RUST_HDR_DISPLAY=display, **ENV, **extra)
     game = identity.Game(bin_dir, folder, env, args)
     counts = []
     try:
@@ -145,7 +145,7 @@ def pack_ran(out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--bin-dir', help='prebuilt horizon-client and horizon-ctl (default: build them)')
+    parser.add_argument('--bin-dir', help='prebuilt cxw-rust-client and cxw-rust-ctl (default: build them)')
     parser.add_argument('--resources', default=str(lab.RESOURCES), help='the prepared resources the game reads')
     parser.add_argument('-j', '--jobs', type=int, help='cargo build jobs')
     args = parser.parse_args()

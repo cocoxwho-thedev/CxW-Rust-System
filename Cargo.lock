@@ -712,18 +712,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "cargo-horizon-mod"
+name = "cargo-cxw-rust-mod"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
+ "cxw-rust-addresses",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-source",
+ "cxw-rust-mod-surface",
+ "cxw-rust-mod-vocab",
+ "cxw-rust-port-pack",
+ "cxw-rust-release-sign",
  "dunce",
- "horizon-addresses",
- "horizon-mod-package",
- "horizon-mod-source",
- "horizon-mod-surface",
- "horizon-mod-vocab",
- "horizon-port-pack",
- "horizon-release-sign",
  "libc",
  "ring",
  "rustc-demangle",
@@ -1345,6 +1345,1139 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "cxw-rust-addresses"
+version = "0.1.0"
+
+[[package]]
+name = "cxw-rust-anticheat"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "cxw-rust-assets"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-core",
+ "flate2",
+ "log",
+ "miniz_oxide 0.8.9",
+ "png",
+ "serde",
+ "serde_json",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-bench"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-system",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-bots"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-protocol",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-chat-filter"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-server-files",
+ "serde",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
+name = "cxw-rust-chunk-codec"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-assets",
+ "cxw-rust-client-lib",
+ "cxw-rust-client-render",
+ "cxw-rust-core",
+ "cxw-rust-world",
+ "getrandom 0.3.4",
+ "lz4_flex",
+ "xxhash-rust",
+ "zrip",
+]
+
+[[package]]
+name = "cxw-rust-client"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "bytemuck",
+ "cap-fs-ext",
+ "cap-std",
+ "chrono",
+ "crc32fast",
+ "cxw-rust-anticheat",
+ "cxw-rust-assets",
+ "cxw-rust-bench",
+ "cxw-rust-chat-filter",
+ "cxw-rust-client-core",
+ "cxw-rust-client-gameplay",
+ "cxw-rust-client-input",
+ "cxw-rust-client-lib",
+ "cxw-rust-client-render",
+ "cxw-rust-command",
+ "cxw-rust-core",
+ "cxw-rust-cosmetics",
+ "cxw-rust-dualsense",
+ "cxw-rust-engine-slots",
+ "cxw-rust-friends",
+ "cxw-rust-game-discovery",
+ "cxw-rust-gameplay",
+ "cxw-rust-guest-stack",
+ "cxw-rust-hooks",
+ "cxw-rust-items",
+ "cxw-rust-java-properties",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-mod-vocab",
+ "cxw-rust-mod-wasm",
+ "cxw-rust-narrator",
+ "cxw-rust-optifine",
+ "cxw-rust-perf",
+ "cxw-rust-perf-format",
+ "cxw-rust-protocol",
+ "cxw-rust-server-files",
+ "cxw-rust-shader-api",
+ "cxw-rust-shaders",
+ "cxw-rust-system",
+ "cxw-rust-telemetry",
+ "cxw-rust-threads",
+ "cxw-rust-world",
+ "flate2",
+ "fs4",
+ "gilrs",
+ "glam",
+ "log",
+ "naga",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "png",
+ "pollster",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "socket2 0.5.10",
+ "tempfile",
+ "toml",
+ "ureq",
+ "wat",
+ "wgpu",
+ "winit",
+ "winresource",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-client-core"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-assets",
+ "cxw-rust-core",
+ "cxw-rust-world",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-client-gameplay"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client-lib",
+ "cxw-rust-core",
+ "cxw-rust-world",
+ "glam",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-client-input"
+version = "0.1.0"
+dependencies = [
+ "arboard",
+ "cxw-rust-client-core",
+ "cxw-rust-engine-slots",
+ "cxw-rust-hooks",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-theme",
+ "log",
+ "png",
+ "winit",
+]
+
+[[package]]
+name = "cxw-rust-client-lib"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "bytemuck",
+ "cap-fs-ext",
+ "cap-std",
+ "chrono",
+ "crc32fast",
+ "cxw-rust-anticheat",
+ "cxw-rust-assets",
+ "cxw-rust-bench",
+ "cxw-rust-client-core",
+ "cxw-rust-client-input",
+ "cxw-rust-client-render",
+ "cxw-rust-command",
+ "cxw-rust-core",
+ "cxw-rust-engine-slots",
+ "cxw-rust-game-discovery",
+ "cxw-rust-guest-stack",
+ "cxw-rust-hdr",
+ "cxw-rust-hooks",
+ "cxw-rust-items",
+ "cxw-rust-java-properties",
+ "cxw-rust-mcp",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-mod-vocab",
+ "cxw-rust-mod-wasm",
+ "cxw-rust-narrator",
+ "cxw-rust-optifine",
+ "cxw-rust-perf",
+ "cxw-rust-perf-format",
+ "cxw-rust-protocol",
+ "cxw-rust-server-files",
+ "cxw-rust-shader-api",
+ "cxw-rust-shaders",
+ "cxw-rust-telemetry",
+ "cxw-rust-theme",
+ "cxw-rust-threads",
+ "cxw-rust-world",
+ "dunce",
+ "flate2",
+ "fs4",
+ "getrandom 0.3.4",
+ "gilrs",
+ "glam",
+ "log",
+ "miniz_oxide 0.8.9",
+ "mio",
+ "naga",
+ "nix",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "open",
+ "png",
+ "pollster",
+ "rayon",
+ "rustix 1.1.6",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "shlex",
+ "smallvec",
+ "socket2 0.5.10",
+ "tempfile",
+ "unicode-bidi",
+ "ureq",
+ "wgpu",
+ "windows-sys 0.61.2",
+ "winit",
+ "xxhash-rust",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-client-render"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "base64 0.22.1",
+ "bytemuck",
+ "chrono",
+ "cpal",
+ "cxw-rust-assets",
+ "cxw-rust-client-core",
+ "cxw-rust-client-input",
+ "cxw-rust-command",
+ "cxw-rust-core",
+ "cxw-rust-engine-slots",
+ "cxw-rust-guest-stack",
+ "cxw-rust-hdr",
+ "cxw-rust-hooks",
+ "cxw-rust-items",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-mod-vocab",
+ "cxw-rust-narrator",
+ "cxw-rust-optifine",
+ "cxw-rust-perf",
+ "cxw-rust-perf-format",
+ "cxw-rust-polytone",
+ "cxw-rust-protocol",
+ "cxw-rust-shader-api",
+ "cxw-rust-shaders",
+ "cxw-rust-system",
+ "cxw-rust-theme",
+ "cxw-rust-threads",
+ "cxw-rust-world",
+ "flate2",
+ "glam",
+ "half",
+ "image-webp",
+ "log",
+ "lz4_flex",
+ "miniz_oxide 0.8.9",
+ "naga",
+ "png",
+ "pollster",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "smallvec",
+ "symphonia",
+ "tempfile",
+ "unicode-bidi",
+ "ureq",
+ "wgpu",
+ "winit",
+ "zip",
+ "zune-jpeg",
+]
+
+[[package]]
+name = "cxw-rust-command"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client-core",
+ "cxw-rust-core",
+ "cxw-rust-items",
+ "cxw-rust-protocol",
+ "cxw-rust-world",
+]
+
+[[package]]
+name = "cxw-rust-core"
+version = "0.1.0"
+dependencies = [
+ "libm",
+ "serde",
+ "serde_json",
+ "unicode_names2",
+]
+
+[[package]]
+name = "cxw-rust-cosmetics"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "cxw-rust-addresses",
+ "glam",
+ "png",
+ "serde",
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
+name = "cxw-rust-discord"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-platform",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-dualsense"
+version = "0.1.0"
+dependencies = [
+ "cpal",
+ "hidapi",
+ "log",
+ "windows 0.62.2",
+]
+
+[[package]]
+name = "cxw-rust-engine-slots"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-mod-vocab",
+]
+
+[[package]]
+name = "cxw-rust-friends"
+version = "0.1.0"
+dependencies = [
+ "chacha20poly1305",
+ "cxw-rust-addresses",
+ "cxw-rust-platform",
+ "getrandom 0.3.4",
+ "hkdf",
+ "if-addrs",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "socket2 0.6.5",
+ "spake2",
+]
+
+[[package]]
+name = "cxw-rust-game"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client",
+ "cxw-rust-core",
+ "cxw-rust-guest-stack",
+ "cxw-rust-mod-host",
+ "cxw-rust-mod-package",
+ "cxw-rust-protocol",
+ "cxw-rust-theme",
+ "serde_json",
+ "tempfile",
+ "winresource",
+]
+
+[[package]]
+name = "cxw-rust-game-discovery"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-mod-source",
+ "proc-macro2",
+ "quote",
+ "serde_json",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "cxw-rust-gameplay"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-assets",
+ "cxw-rust-client-core",
+ "cxw-rust-client-lib",
+ "cxw-rust-command",
+ "cxw-rust-core",
+ "cxw-rust-engine-slots",
+ "cxw-rust-items",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-mod-vocab",
+ "cxw-rust-protocol",
+ "cxw-rust-threads",
+ "cxw-rust-world",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-guest-stack"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "cxw-rust-hdr"
+version = "0.1.0"
+dependencies = [
+ "ash",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "wgpu",
+]
+
+[[package]]
+name = "cxw-rust-heartbeat"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-platform",
+ "cxw-rust-telemetry",
+ "log",
+]
+
+[[package]]
+name = "cxw-rust-hooks"
+version = "0.1.0"
+
+[[package]]
+name = "cxw-rust-hot-paths-game"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client",
+ "cxw-rust-guest-stack",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-host",
+ "cxw-rust-mod-package",
+]
+
+[[package]]
+name = "cxw-rust-internals"
+version = "0.1.0"
+
+[[package]]
+name = "cxw-rust-items"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client-core",
+ "cxw-rust-core",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-vocab",
+ "cxw-rust-world",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-java-properties"
+version = "0.1.0"
+
+[[package]]
+name = "cxw-rust-mcp"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-mod-api"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "cxw-rust-core",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-mod-vocab",
+ "glam",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-mod-api-gen"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-game-discovery",
+ "cxw-rust-mod-source",
+ "cxw-rust-mod-surface",
+ "heck",
+ "prettyplease",
+ "proc-macro2",
+ "quote",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "syn 2.0.119",
+ "tempfile",
+ "toml",
+ "wit-parser",
+]
+
+[[package]]
+name = "cxw-rust-mod-api-gen-tests"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client-core",
+ "cxw-rust-core",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-runtime",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-mod-api-macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "cxw-rust-mod-deps"
+version = "0.1.0"
+dependencies = [
+ "bson",
+ "gif",
+ "lapin",
+ "mongodb",
+ "mysql",
+ "postgres",
+ "quinn",
+ "redis",
+ "rusqlite",
+ "rusty-opus",
+ "snap",
+ "tungstenite",
+ "yaml-rust2",
+]
+
+[[package]]
+name = "cxw-rust-mod-dimension-game"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-host",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-wasm",
+ "log",
+ "tempfile",
+ "wat",
+]
+
+[[package]]
+name = "cxw-rust-mod-host"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client",
+ "cxw-rust-engine-slots",
+ "cxw-rust-guest-stack",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-points",
+ "cxw-rust-mod-render",
+ "cxw-rust-mod-wasm",
+ "libloading",
+ "log",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "cxw-rust-mod-package"
+version = "0.1.0"
+dependencies = [
+ "cap-fs-ext",
+ "cap-std",
+ "cxw-rust-core",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-surface",
+ "cxw-rust-mod-vocab",
+ "cxw-rust-shader-api",
+ "getrandom 0.4.3",
+ "libc",
+ "log",
+ "minisign-verify",
+ "os_pipe",
+ "png",
+ "rustix 1.1.6",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "socket2 0.6.5",
+ "subtle",
+ "tar",
+ "tempfile",
+ "toml",
+ "wasmparser 0.261.0",
+ "wat",
+ "windows-sys 0.61.2",
+ "xz4rust",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-mod-points"
+version = "0.1.0"
+
+[[package]]
+name = "cxw-rust-mod-render"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "cxw-rust-client-render",
+ "cxw-rust-engine-slots",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-api-macros",
+ "glam",
+ "wgpu",
+]
+
+[[package]]
+name = "cxw-rust-mod-runtime"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-core",
+]
+
+[[package]]
+name = "cxw-rust-mod-source"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-mod-surface",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+ "tempfile",
+ "toml",
+]
+
+[[package]]
+name = "cxw-rust-mod-surface"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "proc-macro2",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "cxw-rust-mod-vocab"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "cxw-rust-core",
+ "cxw-rust-items",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-runtime",
+ "glam",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-mod-wasm"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-client-core",
+ "cxw-rust-core",
+ "cxw-rust-guest-stack",
+ "cxw-rust-java-properties",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-api-macros",
+ "cxw-rust-mod-package",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-threads",
+ "cxw-rust-world",
+ "libc",
+ "log",
+ "rustix 1.1.6",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "wasmparser 0.261.0",
+ "wasmtime",
+ "wat",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "cxw-rust-mod-wasm-wire-loopback"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-core",
+ "cxw-rust-game-discovery",
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-world",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-modding-examples"
+version = "0.0.0"
+dependencies = [
+ "cxw-rust-mod-api",
+]
+
+[[package]]
+name = "cxw-rust-name-tag"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-hooks",
+ "cxw-rust-platform",
+]
+
+[[package]]
+name = "cxw-rust-narrator"
+version = "0.1.0"
+dependencies = [
+ "libloading",
+ "log",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "windows 0.62.2",
+]
+
+[[package]]
+name = "cxw-rust-official"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-addresses",
+ "cxw-rust-discord",
+ "cxw-rust-friends",
+ "cxw-rust-game",
+ "cxw-rust-heartbeat",
+ "cxw-rust-name-tag",
+ "cxw-rust-official-servers",
+ "cxw-rust-perf-share",
+ "cxw-rust-platform",
+ "cxw-rust-theme",
+ "log",
+ "winresource",
+]
+
+[[package]]
+name = "cxw-rust-official-servers"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-addresses",
+ "cxw-rust-platform",
+ "log",
+]
+
+[[package]]
+name = "cxw-rust-optifine"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-assets",
+ "cxw-rust-core",
+ "cxw-rust-system",
+ "log",
+ "regex",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-perf"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-bench",
+ "cxw-rust-perf-format",
+ "cxw-rust-perf-share",
+ "flate2",
+ "prost",
+ "regex",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-perf-format"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "prost",
+ "prost-build",
+ "prost-types",
+ "protox",
+]
+
+[[package]]
+name = "cxw-rust-perf-share"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-addresses",
+ "cxw-rust-platform",
+ "getrandom 0.3.4",
+ "log",
+ "open",
+ "serde",
+ "serde_json",
+ "ureq",
+ "url",
+]
+
+[[package]]
+name = "cxw-rust-platform"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-bench",
+ "cxw-rust-core",
+ "cxw-rust-guest-stack",
+ "cxw-rust-hooks",
+ "cxw-rust-java-properties",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-package",
+ "cxw-rust-perf-format",
+ "cxw-rust-prepare",
+ "cxw-rust-protocol",
+ "cxw-rust-server-files",
+ "cxw-rust-system",
+ "cxw-rust-world",
+]
+
+[[package]]
+name = "cxw-rust-polytone"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-port-pack"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-mod-api",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-package",
+ "serde",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "toml",
+ "ureq",
+ "url",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-port-pack-cli"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-addresses",
+ "cxw-rust-port-pack",
+]
+
+[[package]]
+name = "cxw-rust-prepare"
+version = "0.1.0"
+dependencies = [
+ "crc32fast",
+ "libc",
+ "regex",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-protocol"
+version = "0.1.0"
+dependencies = [
+ "aes",
+ "cxw-rust-core",
+ "cxw-rust-mod-runtime",
+ "cxw-rust-threads",
+ "cxw-rust-world",
+ "flate2",
+ "getrandom 0.3.4",
+ "idna",
+ "idna_adapter",
+ "ipconfig",
+ "log",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "socket2 0.5.10",
+]
+
+[[package]]
+name = "cxw-rust-relay"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-friends",
+ "getrandom 0.3.4",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-release-sign"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "libc",
+ "ring",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "cxw-rust-server"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "base64 0.22.1",
+ "chrono",
+ "cxw-rust-addresses",
+ "cxw-rust-anticheat",
+ "cxw-rust-mcp",
+ "cxw-rust-platform",
+ "cxw-rust-release-sign",
+ "cxw-rust-server-launch",
+ "getrandom 0.3.4",
+ "libc",
+ "p12-keystore",
+ "png",
+ "rcgen",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "toml",
+ "ureq",
+ "windows-sys 0.61.2",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-server-files"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "cxw-rust-core",
+ "cxw-rust-java-properties",
+ "cxw-rust-protocol",
+ "cxw-rust-world",
+ "getrandom 0.3.4",
+ "log",
+ "serde",
+ "serde_json",
+ "toml",
+ "ureq",
+ "url",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "cxw-rust-server-launch"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-anticheat",
+ "cxw-rust-core",
+ "cxw-rust-platform",
+ "cxw-rust-server-files",
+ "dunce",
+ "rustix 1.1.6",
+ "serde",
+ "toml",
+ "toml_edit",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "cxw-rust-shader-api"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "naga",
+ "png",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "toml",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-shaders"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-core",
+ "half",
+ "naga",
+ "png",
+ "zip",
+]
+
+[[package]]
+name = "cxw-rust-system"
+version = "0.1.0"
+
+[[package]]
+name = "cxw-rust-telemetry"
+version = "0.1.0"
+dependencies = [
+ "cxw-rust-addresses",
+ "cxw-rust-platform",
+ "getrandom 0.3.4",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
+name = "cxw-rust-theme"
+version = "0.1.0"
+
+[[package]]
+name = "cxw-rust-threads"
+version = "0.1.0"
+dependencies = [
+ "addr2line",
+ "cxw-rust-guest-stack",
+ "framehop",
+ "libc",
+ "libmimalloc-sys",
+ "memmap2",
+ "mimalloc",
+ "object 0.39.1",
+ "rustc-demangle",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "cxw-rust-world"
+version = "0.1.0"
+dependencies = [
+ "cap-fs-ext",
+ "cap-std",
+ "cxw-rust-assets",
+ "cxw-rust-core",
+ "cxw-rust-threads",
+ "flate2",
+ "indexmap",
+ "libm",
+ "log",
+ "lz4_flex",
+ "postcard",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "xxhash-rust",
 ]
 
 [[package]]
@@ -2274,1139 +3407,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
 dependencies = [
  "digest 0.11.3",
-]
-
-[[package]]
-name = "horizon-addresses"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-anticheat"
-version = "0.1.0"
-dependencies = [
- "serde",
- "toml",
-]
-
-[[package]]
-name = "horizon-assets"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "horizon-core",
- "log",
- "miniz_oxide 0.8.9",
- "png",
- "serde",
- "serde_json",
- "zip",
-]
-
-[[package]]
-name = "horizon-bench"
-version = "0.1.0"
-dependencies = [
- "horizon-system",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-bots"
-version = "0.1.0"
-dependencies = [
- "horizon-protocol",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-chat-filter"
-version = "0.1.0"
-dependencies = [
- "horizon-server-files",
- "serde",
- "serde_json",
- "toml",
-]
-
-[[package]]
-name = "horizon-chunk-codec"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "horizon-assets",
- "horizon-client-lib",
- "horizon-client-render",
- "horizon-core",
- "horizon-world",
- "lz4_flex",
- "xxhash-rust",
- "zrip",
-]
-
-[[package]]
-name = "horizon-client"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "bytemuck",
- "cap-fs-ext",
- "cap-std",
- "chrono",
- "crc32fast",
- "flate2",
- "fs4",
- "gilrs",
- "glam",
- "horizon-anticheat",
- "horizon-assets",
- "horizon-bench",
- "horizon-chat-filter",
- "horizon-client-core",
- "horizon-client-gameplay",
- "horizon-client-input",
- "horizon-client-lib",
- "horizon-client-render",
- "horizon-command",
- "horizon-core",
- "horizon-cosmetics",
- "horizon-dualsense",
- "horizon-engine-slots",
- "horizon-friends",
- "horizon-game-discovery",
- "horizon-gameplay",
- "horizon-guest-stack",
- "horizon-hooks",
- "horizon-items",
- "horizon-java-properties",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-mod-wasm",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-system",
- "horizon-telemetry",
- "horizon-threads",
- "horizon-world",
- "log",
- "naga",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "png",
- "pollster",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "socket2 0.5.10",
- "tempfile",
- "toml",
- "ureq",
- "wat",
- "wgpu",
- "winit",
- "winresource",
- "zip",
-]
-
-[[package]]
-name = "horizon-client-core"
-version = "0.1.0"
-dependencies = [
- "horizon-assets",
- "horizon-core",
- "horizon-world",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-client-gameplay"
-version = "0.1.0"
-dependencies = [
- "glam",
- "horizon-client-lib",
- "horizon-core",
- "horizon-world",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-client-input"
-version = "0.1.0"
-dependencies = [
- "arboard",
- "horizon-client-core",
- "horizon-engine-slots",
- "horizon-hooks",
- "horizon-mod-api-macros",
- "horizon-theme",
- "log",
- "png",
- "winit",
-]
-
-[[package]]
-name = "horizon-client-lib"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "bytemuck",
- "cap-fs-ext",
- "cap-std",
- "chrono",
- "crc32fast",
- "dunce",
- "flate2",
- "fs4",
- "getrandom 0.3.4",
- "gilrs",
- "glam",
- "horizon-anticheat",
- "horizon-assets",
- "horizon-bench",
- "horizon-client-core",
- "horizon-client-input",
- "horizon-client-render",
- "horizon-command",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-game-discovery",
- "horizon-guest-stack",
- "horizon-hdr",
- "horizon-hooks",
- "horizon-items",
- "horizon-java-properties",
- "horizon-mcp",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-mod-wasm",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-telemetry",
- "horizon-theme",
- "horizon-threads",
- "horizon-world",
- "log",
- "miniz_oxide 0.8.9",
- "mio",
- "naga",
- "nix",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "open",
- "png",
- "pollster",
- "rayon",
- "rustix 1.1.6",
- "same-file",
- "serde",
- "serde_json",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "shlex",
- "smallvec",
- "socket2 0.5.10",
- "tempfile",
- "unicode-bidi",
- "ureq",
- "wgpu",
- "windows-sys 0.61.2",
- "winit",
- "xxhash-rust",
- "zip",
-]
-
-[[package]]
-name = "horizon-client-render"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "base64 0.22.1",
- "bytemuck",
- "chrono",
- "cpal",
- "flate2",
- "glam",
- "half",
- "horizon-assets",
- "horizon-client-core",
- "horizon-client-input",
- "horizon-command",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-guest-stack",
- "horizon-hdr",
- "horizon-hooks",
- "horizon-items",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-polytone",
- "horizon-protocol",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-system",
- "horizon-theme",
- "horizon-threads",
- "horizon-world",
- "image-webp",
- "log",
- "lz4_flex",
- "miniz_oxide 0.8.9",
- "naga",
- "png",
- "pollster",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "smallvec",
- "symphonia",
- "tempfile",
- "unicode-bidi",
- "ureq",
- "wgpu",
- "winit",
- "zip",
- "zune-jpeg",
-]
-
-[[package]]
-name = "horizon-command"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-items",
- "horizon-protocol",
- "horizon-world",
-]
-
-[[package]]
-name = "horizon-core"
-version = "0.1.0"
-dependencies = [
- "libm",
- "serde",
- "serde_json",
- "unicode_names2",
-]
-
-[[package]]
-name = "horizon-cosmetics"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "glam",
- "horizon-addresses",
- "png",
- "serde",
- "serde_json",
- "ureq",
-]
-
-[[package]]
-name = "horizon-discord"
-version = "0.1.0"
-dependencies = [
- "horizon-platform",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-dualsense"
-version = "0.1.0"
-dependencies = [
- "cpal",
- "hidapi",
- "log",
- "windows 0.62.2",
-]
-
-[[package]]
-name = "horizon-engine-slots"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-vocab",
-]
-
-[[package]]
-name = "horizon-friends"
-version = "0.1.0"
-dependencies = [
- "chacha20poly1305",
- "getrandom 0.3.4",
- "hkdf",
- "horizon-addresses",
- "horizon-platform",
- "if-addrs",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "socket2 0.6.5",
- "spake2",
-]
-
-[[package]]
-name = "horizon-game"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-mod-host",
- "horizon-mod-package",
- "horizon-protocol",
- "horizon-theme",
- "serde_json",
- "tempfile",
- "winresource",
-]
-
-[[package]]
-name = "horizon-game-discovery"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-source",
- "proc-macro2",
- "quote",
- "serde_json",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "horizon-gameplay"
-version = "0.1.0"
-dependencies = [
- "horizon-assets",
- "horizon-client-core",
- "horizon-client-lib",
- "horizon-command",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-items",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-protocol",
- "horizon-threads",
- "horizon-world",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-guest-stack"
-version = "0.1.0"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "horizon-hdr"
-version = "0.1.0"
-dependencies = [
- "ash",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "wgpu",
-]
-
-[[package]]
-name = "horizon-heartbeat"
-version = "0.1.0"
-dependencies = [
- "horizon-platform",
- "horizon-telemetry",
- "log",
-]
-
-[[package]]
-name = "horizon-hooks"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-hot-paths-game"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-guest-stack",
- "horizon-mod-api",
- "horizon-mod-host",
- "horizon-mod-package",
-]
-
-[[package]]
-name = "horizon-internals"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-items"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-mod-package",
- "horizon-mod-vocab",
- "horizon-world",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-java-properties"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-mcp"
-version = "0.1.0"
-dependencies = [
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-api"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "glam",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-api-gen"
-version = "0.1.0"
-dependencies = [
- "heck",
- "horizon-game-discovery",
- "horizon-mod-source",
- "horizon-mod-surface",
- "prettyplease",
- "proc-macro2",
- "quote",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syn 2.0.119",
- "tempfile",
- "toml",
- "wit-parser",
-]
-
-[[package]]
-name = "horizon-mod-api-gen-tests"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-api-macros"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "horizon-mod-deps"
-version = "0.1.0"
-dependencies = [
- "bson",
- "gif",
- "lapin",
- "mongodb",
- "mysql",
- "postgres",
- "quinn",
- "redis",
- "rusqlite",
- "rusty-opus",
- "snap",
- "tungstenite",
- "yaml-rust2",
-]
-
-[[package]]
-name = "horizon-mod-dimension-game"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-mod-api",
- "horizon-mod-host",
- "horizon-mod-package",
- "horizon-mod-wasm",
- "log",
- "tempfile",
- "wat",
-]
-
-[[package]]
-name = "horizon-mod-host"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-engine-slots",
- "horizon-guest-stack",
- "horizon-mod-api",
- "horizon-mod-package",
- "horizon-mod-points",
- "horizon-mod-render",
- "horizon-mod-wasm",
- "libloading",
- "log",
- "serde",
- "serde_json",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "horizon-mod-package"
-version = "0.1.0"
-dependencies = [
- "cap-fs-ext",
- "cap-std",
- "getrandom 0.4.3",
- "horizon-core",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-surface",
- "horizon-mod-vocab",
- "horizon-shader-api",
- "libc",
- "log",
- "minisign-verify",
- "os_pipe",
- "png",
- "rustix 1.1.6",
- "semver",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "socket2 0.6.5",
- "subtle",
- "tar",
- "tempfile",
- "toml",
- "wasmparser 0.261.0",
- "wat",
- "windows-sys 0.61.2",
- "xz4rust",
- "zip",
-]
-
-[[package]]
-name = "horizon-mod-points"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-mod-render"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "glam",
- "horizon-client-render",
- "horizon-engine-slots",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "wgpu",
-]
-
-[[package]]
-name = "horizon-mod-runtime"
-version = "0.1.0"
-dependencies = [
- "horizon-core",
-]
-
-[[package]]
-name = "horizon-mod-source"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-surface",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
- "tempfile",
- "toml",
-]
-
-[[package]]
-name = "horizon-mod-surface"
-version = "0.1.0"
-dependencies = [
- "libc",
- "proc-macro2",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "horizon-mod-vocab"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "glam",
- "horizon-core",
- "horizon-items",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-wasm"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-java-properties",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-threads",
- "horizon-world",
- "libc",
- "log",
- "rustix 1.1.6",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "wasmparser 0.261.0",
- "wasmtime",
- "wat",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-mod-wasm-wire-loopback"
-version = "0.1.0"
-dependencies = [
- "horizon-core",
- "horizon-game-discovery",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-runtime",
- "horizon-world",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-modding-examples"
-version = "0.0.0"
-dependencies = [
- "horizon-mod-api",
-]
-
-[[package]]
-name = "horizon-name-tag"
-version = "0.1.0"
-dependencies = [
- "horizon-hooks",
- "horizon-platform",
-]
-
-[[package]]
-name = "horizon-narrator"
-version = "0.1.0"
-dependencies = [
- "libloading",
- "log",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "windows 0.62.2",
-]
-
-[[package]]
-name = "horizon-official"
-version = "0.1.0"
-dependencies = [
- "horizon-addresses",
- "horizon-discord",
- "horizon-friends",
- "horizon-game",
- "horizon-heartbeat",
- "horizon-name-tag",
- "horizon-official-servers",
- "horizon-perf-share",
- "horizon-platform",
- "horizon-theme",
- "log",
- "winresource",
-]
-
-[[package]]
-name = "horizon-official-servers"
-version = "0.1.0"
-dependencies = [
- "horizon-addresses",
- "horizon-platform",
- "log",
-]
-
-[[package]]
-name = "horizon-optifine"
-version = "0.1.0"
-dependencies = [
- "horizon-assets",
- "horizon-core",
- "horizon-system",
- "log",
- "regex",
- "zip",
-]
-
-[[package]]
-name = "horizon-perf"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "horizon-bench",
- "horizon-perf-format",
- "horizon-perf-share",
- "prost",
- "regex",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-perf-format"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "prost",
- "prost-build",
- "prost-types",
- "protox",
-]
-
-[[package]]
-name = "horizon-perf-share"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "horizon-addresses",
- "horizon-platform",
- "log",
- "open",
- "serde",
- "serde_json",
- "ureq",
- "url",
-]
-
-[[package]]
-name = "horizon-platform"
-version = "0.1.0"
-dependencies = [
- "horizon-bench",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-hooks",
- "horizon-java-properties",
- "horizon-mod-api-gen",
- "horizon-mod-package",
- "horizon-perf-format",
- "horizon-prepare",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-system",
- "horizon-world",
-]
-
-[[package]]
-name = "horizon-polytone"
-version = "0.1.0"
-dependencies = [
- "log",
- "regex",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-port-pack"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-package",
- "serde",
- "serde_json",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "toml",
- "ureq",
- "url",
- "zip",
-]
-
-[[package]]
-name = "horizon-port-pack-cli"
-version = "0.1.0"
-dependencies = [
- "horizon-addresses",
- "horizon-port-pack",
-]
-
-[[package]]
-name = "horizon-prepare"
-version = "0.1.0"
-dependencies = [
- "crc32fast",
- "libc",
- "regex",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "zip",
-]
-
-[[package]]
-name = "horizon-protocol"
-version = "0.1.0"
-dependencies = [
- "aes",
- "flate2",
- "getrandom 0.3.4",
- "horizon-core",
- "horizon-mod-runtime",
- "horizon-threads",
- "horizon-world",
- "idna",
- "idna_adapter",
- "ipconfig",
- "log",
- "serde_json",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "socket2 0.5.10",
-]
-
-[[package]]
-name = "horizon-relay"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "horizon-friends",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-release-sign"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "libc",
- "ring",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-server"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "base64 0.22.1",
- "chrono",
- "getrandom 0.3.4",
- "horizon-addresses",
- "horizon-anticheat",
- "horizon-mcp",
- "horizon-platform",
- "horizon-release-sign",
- "horizon-server-launch",
- "libc",
- "p12-keystore",
- "png",
- "rcgen",
- "rustls",
- "serde",
- "serde_json",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "toml",
- "ureq",
- "windows-sys 0.61.2",
- "zip",
-]
-
-[[package]]
-name = "horizon-server-files"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "getrandom 0.3.4",
- "horizon-core",
- "horizon-java-properties",
- "horizon-protocol",
- "horizon-world",
- "log",
- "serde",
- "toml",
- "serde_json",
- "ureq",
- "url",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-server-launch"
-version = "0.1.0"
-dependencies = [
- "dunce",
- "horizon-anticheat",
- "horizon-core",
- "horizon-platform",
- "horizon-server-files",
- "rustix 1.1.6",
- "serde",
- "toml",
- "toml_edit",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-shader-api"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "naga",
- "png",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "toml",
- "zip",
-]
-
-[[package]]
-name = "horizon-shaders"
-version = "0.1.0"
-dependencies = [
- "half",
- "horizon-core",
- "naga",
- "png",
- "zip",
-]
-
-[[package]]
-name = "horizon-system"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-telemetry"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "horizon-addresses",
- "horizon-platform",
- "ruzstd",
- "serde",
- "serde_json",
- "ureq",
-]
-
-[[package]]
-name = "horizon-theme"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-threads"
-version = "0.1.0"
-dependencies = [
- "addr2line",
- "framehop",
- "horizon-guest-stack",
- "libc",
- "libmimalloc-sys",
- "memmap2",
- "mimalloc",
- "object 0.39.1",
- "rustc-demangle",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-world"
-version = "0.1.0"
-dependencies = [
- "cap-fs-ext",
- "cap-std",
- "flate2",
- "horizon-assets",
- "horizon-core",
- "horizon-threads",
- "indexmap",
- "libm",
- "log",
- "lz4_flex",
- "postcard",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "xxhash-rust",
 ]
 
 [[package]]
@@ -8479,10 +8479,10 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 name = "xtask"
 version = "0.1.0"
 dependencies = [
- "horizon-addresses",
- "horizon-mod-api-gen",
- "horizon-mod-package",
- "horizon-theme",
+ "cxw-rust-addresses",
+ "cxw-rust-mod-api-gen",
+ "cxw-rust-mod-package",
+ "cxw-rust-theme",
 ]
 
 [[package]]

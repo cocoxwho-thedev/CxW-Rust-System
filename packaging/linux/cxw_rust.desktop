@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CxW Rust System
+Comment=Minecraft: Java Edition 26.3, rewritten in Rust
+Exec=cxw-rust-system
+Icon=cxw_rust
+Terminal=false
+Categories=Game;
+StartupWMClass=cxw_rust
+NoDisplay=true

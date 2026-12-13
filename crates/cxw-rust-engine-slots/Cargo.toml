@@ -1,0 +1,12 @@
+[package]
+name = "cxw-rust-engine-slots"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+mod_vocab = { package = "cxw-rust-mod-vocab", path = "../cxw-rust-mod-vocab" }

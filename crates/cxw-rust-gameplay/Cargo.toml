@@ -1,0 +1,33 @@
+[package]
+name = "cxw-rust-gameplay"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Vanilla's logical side: the gameplay the server jar holds, common code included"
+
+[dependencies]
+cxw-rust-assets = { path = "../cxw-rust-assets" }
+cxw-rust-client-core = { path = "../cxw-rust-client-core" }
+cxw-rust-client-lib = { path = "../cxw-rust-client-lib", default-features = false }
+cxw-rust-command = { path = "../cxw-rust-command" }
+cxw-rust-core = { path = "../cxw-rust-core" }
+cxw-rust-engine-slots = { path = "../cxw-rust-engine-slots" }
+cxw-rust-items = { path = "../cxw-rust-items" }
+cxw-rust-mod-package = { path = "../cxw-rust-mod-package", default-features = false }
+cxw-rust-mod-runtime = { path = "../cxw-rust-mod-runtime" }
+cxw-rust-protocol = { path = "../cxw-rust-protocol" }
+cxw-rust-threads = { path = "../cxw-rust-threads" }
+cxw-rust-world = { path = "../cxw-rust-world" }
+log = "0.4"
+mod_api = { package = "cxw-rust-mod-vocab", path = "../cxw-rust-mod-vocab" }
+serde_json = { version = "1.0.151", features = ["raw_value"] }
+
+[features]
+# Source retention only, as in cxw-rust-client: the helper-thread profiling hooks.
+upstream-parallel-mobs = []
+# Counters cxw-rust-client's tests read (`api_values::damage`, `api_values::loot_values`, `boats::TYPE_BUILDS`); never in a game build.
+test-support = []
+
+[lints]
+workspace = true

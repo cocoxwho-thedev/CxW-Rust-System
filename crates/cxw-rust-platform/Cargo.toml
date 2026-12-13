@@ -1,0 +1,45 @@
+[package]
+name = "cxw-rust-platform"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The platform's public API: what the CxW Rust System layer and mods may use of the engine (docs/layers.md#platform)"
+
+[features]
+# Each part of the engine a CxW Rust System crate may reach, so a crate builds only the engine it uses.
+# level.dat, servers.dat and region files: NBT, compression, region read and write.
+world = ["dep:cxw-rust-world"]
+# A server's address after its SRV record, the offline-mode UUID of a name, and servers.dat.
+protocol = ["world", "dep:cxw-rust-protocol"]
+# Preparing the game's files from the player's own Minecraft install.
+prepare = ["dep:cxw-rust-prepare"]
+# A server's own files: server.properties, the op, white and ban lists, the user cache.
+server-files = ["dep:cxw-rust-server-files", "dep:cxw-rust-java-properties"]
+
+mod-build = ["dep:cxw-rust-mod-api-gen"]
+
+# Mod files exposed to the launcher and registry without exposing engine dependencies.
+mod-package = ["dep:cxw-rust-mod-package"]
+mod-index = ["mod-package", "cxw-rust-mod-package/index"]
+mod-prebuilt = ["mod-package", "cxw-rust-mod-package/prebuilt"]
+mod-runtime-process = ["mod-package", "cxw-rust-mod-package/runtime-process"]
+
+[dependencies]
+cxw-rust-guest-stack = { path = "../cxw-rust-guest-stack" }
+cxw-rust-mod-api-gen = { path = "../cxw-rust-mod-api-gen", optional = true }
+cxw-rust-mod-package = { path = "../cxw-rust-mod-package", default-features = false, optional = true }
+cxw-rust-core = { path = "../cxw-rust-core" }
+cxw-rust-system = { path = "../cxw-rust-system" }
+cxw-rust-bench = { path = "../cxw-rust-bench" }
+cxw-rust-perf-format = { path = "../cxw-rust-perf-format" }
+cxw-rust-world = { path = "../cxw-rust-world", optional = true }
+cxw-rust-protocol = { path = "../cxw-rust-protocol", optional = true }
+cxw-rust-prepare = { path = "../cxw-rust-prepare", optional = true }
+cxw-rust-server-files = { path = "../cxw-rust-server-files", optional = true }
+cxw-rust-java-properties = { path = "../cxw-rust-java-properties", optional = true }
+# The game's extension points, re-exported as `hooks`.
+cxw-rust-hooks = { path = "../cxw-rust-hooks" }
+
+[lints]
+workspace = true

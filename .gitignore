@@ -14,7 +14,7 @@
 /run/
 /logs/
 /dist/
-/mods/horizon/build/
+/mods/cxw-rust-system/build/
 /saves/
 /backups/
 /tools/logs/
@@ -23,17 +23,17 @@
 /options.txt
 /command_history.txt
 /debug-profile.json
-/horizon.txt
-/horizon-graphics.txt
-/horizon-controller.txt
-/horizon-extras.txt
-/horizon-player.txt
+/cxw_rust.txt
+/cxw-rust-graphics.txt
+/cxw-rust-controller.txt
+/cxw-rust-extras.txt
+/cxw-rust-player.txt
 /servers.dat
 /screenshots/
-/.horizon-cache/
+/.cxw-rust-cache/
 # The same cache real-Game tests write, from the crate's own directory.
-/crates/horizon-client/.horizon-cache/
-/crates/horizon-client/horizon-player.txt
+/crates/cxw-rust-client/.cxw-rust-cache/
+/crates/cxw-rust-client/cxw-rust-player.txt
 /crash-reports/
 /debug/
 

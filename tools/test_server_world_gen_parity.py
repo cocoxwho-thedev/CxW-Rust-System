@@ -7,7 +7,7 @@ preset: `flat`, `minecraft:normal`, or a name it can't find, which it warns abou
 lakes and features; a layer that doesn't parse is left out and logged, and settings without layers fall back
 to the preset's classic ones) and `generate-structures`.
 
-Each case starts vanilla's server and Horizon's (`horizon-client --dedicated --nogui`) in a new folder, waits
+Each case starts vanilla's server and CxW Rust System's (`cxw-rust-client --dedicated --nogui`) in a new folder, waits
 for `Done` and stops them. Compared exactly: the world's `data/minecraft/world_gen_settings.dat`, tag types
 included, and the warnings and errors logged while the world's settings are read (the `Worker-Main` lines;
 the worker's number is left out). In a world without structures (`generate-structures=false`), also what
@@ -20,7 +20,7 @@ and MinecraftServer.setInitialSpawn places the spawn bonus chest; compared is ho
 the saved chunks hold (where it stands comes from the level's unseeded random). On a world that already exists the
 flag does nothing: that case starts the server once without it, then again with it.
 
-Horizon generates the normal, flat, amplified, large-biome and single-biome presets:
+CxW Rust System generates the normal, flat, amplified, large-biome and single-biome presets:
 `debug_all_block_states` isn't tested.
 """
 import json
@@ -164,25 +164,25 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     report = build / 'report.json'
     report.unlink(missing_ok=True)
-    subprocess.run(fast_bins.command('horizon-client'), cwd=lab.ROOT,
+    subprocess.run(fast_bins.command('cxw-rust-client'), cwd=lab.ROOT,
                    check=True, capture_output=True)
     metadata = json.loads(subprocess.check_output(['cargo', 'metadata', '--no-deps', '--format-version', '1'],
                                                   cwd=lab.ROOT, text=True))
-    binary = Path(metadata['target_directory']) / 'fast' / ('horizon-client.exe' if os.name == 'nt' else 'horizon-client')
+    binary = Path(metadata['target_directory']) / 'fast' / ('cxw-rust-client.exe' if os.name == 'nt' else 'cxw-rust-client')
     dependencies = os.pathsep.join(map(str, [jars['server'], *libraries]))
     vanilla_server = ['java', '-Xmx2g', '-Duser.timezone=UTC', '-cp', dependencies, 'net.minecraft.server.Main',
                       'nogui']
-    horizon_server = [binary, '--resources', lab.RESOURCES, '--dedicated', '--nogui']
-    vanilla, horizon = [], []
+    cxw_rust_server = [binary, '--resources', lab.RESOURCES, '--dedicated', '--nogui']
+    vanilla, cxw_rust = [], []
     for case in CASES:
         vanilla += run_case('vanilla', vanilla_server, build, case)
-        horizon += run_case('horizon', horizon_server, build, case)
+        cxw_rust += run_case('cxw_rust', cxw_rust_server, build, case)
     (build / 'vanilla.txt').write_text('\n'.join(vanilla) + '\n', encoding='utf-8')
-    (build / 'horizon.txt').write_text('\n'.join(horizon) + '\n', encoding='utf-8')
-    if vanilla != horizon:
+    (build / 'cxw_rust.txt').write_text('\n'.join(cxw_rust) + '\n', encoding='utf-8')
+    if vanilla != cxw_rust:
         import difflib
-        diff = '\n'.join(difflib.unified_diff(vanilla, horizon, 'vanilla', 'horizon', n=2, lineterm=''))
-        raise AssertionError(f'world settings differ (see {build}/vanilla.txt and horizon.txt):\n' + diff[:6000])
+        diff = '\n'.join(difflib.unified_diff(vanilla, cxw_rust, 'vanilla', 'cxw_rust', n=2, lineterm=''))
+        raise AssertionError(f'world settings differ (see {build}/vanilla.txt and cxw_rust.txt):\n' + diff[:6000])
     if not any('minecraft:flat' in l for l in vanilla) or not any(l.startswith('ERROR: ') for l in vanilla):
         raise AssertionError(f'vanilla made no flat world or logged no error (see {build})')
     if 'spawn bonus chests: 0' not in vanilla or 'spawn bonus chests: 1' not in vanilla:
@@ -190,7 +190,7 @@ def main():
     lab.write_json(report, dict(
         schema=1, minecraft=lock['minecraft']['version'], platform=platform.platform(),
         java=subprocess.check_output(['java', '--version'], text=True).splitlines()[0],
-        cases=list(CASES), lines=len(vanilla), output_sha256=lab.digest(build / 'horizon.txt', 'sha256'),
+        cases=list(CASES), lines=len(vanilla), output_sha256=lab.digest(build / 'cxw_rust.txt', 'sha256'),
         scope='a new dedicated-server world: level-type (flat, normal, amplified, large_biomes, '
               'single_biome_surface, unknown), a flat world\'s generator-settings, generate-structures, '
               '--bonusChest on a new (hardcore) world and on one that exists, as world_gen_settings.dat and the '

@@ -1,14 +1,14 @@
 {
-  "DISPLAY_NAME": "Horizon Launcher",
-  "WINDOW_TITLE": "Horizon Launcher",
-  "DESKTOP_ENTRY": "horizon-launcher.desktop",
-  "EXECUTABLE": "horizon-launcher",
-  "WINDOWS_EXECUTABLE": "horizon-launcher.exe",
-  "APP_ID": "horizon-launcher",
-  "KEYCHAIN_SERVICE": "dev.playhorizon.launcher",
-  "LOCATION_FOLDER": "horizon-launcher-location",
-  "LAUNCHER_FOLDER": "horizon-launcher",
-  "GAME_FOLDER": "horizon",
-  "UNINSTALL_KEY": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\HorizonLauncher",
-  "INSTALL_KEY": "Software\\Horizon\\Launcher"
+  "DISPLAY_NAME": "CxW Rust System Launcher",
+  "WINDOW_TITLE": "CxW Rust System Launcher",
+  "DESKTOP_ENTRY": "cxw-rust-launcher.desktop",
+  "EXECUTABLE": "cxw-rust-launcher",
+  "WINDOWS_EXECUTABLE": "cxw-rust-launcher.exe",
+  "APP_ID": "cxw-rust-launcher",
+  "KEYCHAIN_SERVICE": "dev.cxw-rust.launcher",
+  "LOCATION_FOLDER": "cxw-rust-launcher-location",
+  "LAUNCHER_FOLDER": "cxw-rust-launcher",
+  "GAME_FOLDER": "cxw_rust",
+  "UNINSTALL_KEY": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\CxwRustSystemLauncher",
+  "INSTALL_KEY": "Software\\CxW Rust System\\Launcher"
 }

@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Horizon
+Name=CxW Rust System
 Comment=Minecraft: Java Edition 26.3, rewritten in Rust
-Exec=horizon-client
-Icon=horizon
+Exec=cxw-rust-client
+Icon=cxw_rust
 Terminal=false
 Categories=Game;
-StartupWMClass=horizon
+StartupWMClass=cxw_rust
 NoDisplay=true

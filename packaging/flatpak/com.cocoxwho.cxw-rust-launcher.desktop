@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CxW Rust System
+GenericName=Game launcher
+Comment=Install and play CxW Rust System with Ely.by support
+Exec=cxw-rust-launcher
+Icon=com.cocoxwho.cxw-rust-launcher
+Terminal=false
+Categories=Game;
+StartupWMClass=cxw-rust-launcher
