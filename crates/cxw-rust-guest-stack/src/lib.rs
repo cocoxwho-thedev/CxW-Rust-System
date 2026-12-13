@@ -88,7 +88,7 @@ pub fn run_main<R>(body: impl FnOnce() -> R) -> R {
 
 /// Whether RLIMIT_STACK's hard limit is finite and below what the guest needs
 /// (so neither setrlimit nor re-exec can ever reach it without privileges).
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 fn linux_hard_limit_too_low() -> bool {
     let mut limit = libc::rlimit {
         rlim_cur: 0,
