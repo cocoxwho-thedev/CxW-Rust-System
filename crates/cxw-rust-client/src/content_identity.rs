@@ -29,7 +29,7 @@ pub const MISMATCH: &str =
     "Content registry mismatch: install the same content mods as the server.";
 
 /// Registries that a vanilla client cannot validate before reading their IDs.
-pub(crate) fn requires_horizon() -> bool {
+pub(crate) fn requires_cxw_rust_system() -> bool {
     cxw_rust_protocol::item::custom::entries().next().is_some()
         || !mod_api::__private::custom_stat_declarations().is_empty()
 }

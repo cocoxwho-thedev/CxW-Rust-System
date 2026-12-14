@@ -1629,7 +1629,7 @@ capabilities = ["registries"]
     #[test]
     fn native_unknown_fields_are_refused_at_the_owning_boundary() {
         let pin = "a".repeat(40);
-        let base = format!("{EXAMPLE}[native]\ngame='26.3'\nhorizon='{pin}'\nmixins='{pin}'\n");
+        let base = format!("{EXAMPLE}[native]\ngame='26.3'\ncxw_rust='{pin}'\nmixins='{pin}'\n");
         let mut accepted = Vec::new();
         for field in [
             "injection=[]",
@@ -1657,7 +1657,7 @@ capabilities = ["registries"]
     #[test]
     fn internal_kinds_distinguish_members_and_round_trip() {
         let base = format!(
-            "{EXAMPLE}[native]\ngame='26.3'\nhorizon='{}'\nmixins='{}'\n",
+            "{EXAMPLE}[native]\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'\n",
             "a".repeat(40),
             "b".repeat(40)
         );
@@ -2138,7 +2138,7 @@ issues = \"http://example.org/issues\"
             "{EXAMPLE}[wasm]\nsha512='{:x}'\ntoolchain='1.99.1'\n",
             Sha512::digest(module)
         );
-        let foreign = "[native]\ngame='26.3'\nhorizon='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\nmixins='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'\n[[native.injection]]\nid='non_raw'\ntarget='game::tick'\nkind='HEAD'\nhelper='src/count.rs'\n";
+        let foreign = "[native]\ngame='26.3'\ncxw_rust='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'\nmixins='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'\n[[native.injection]]\nid='non_raw'\ntarget='game::tick'\nkind='HEAD'\nhelper='src/count.rs'\n";
         let missing_raw = foreign.replace("helper='src/count.rs'\n", "");
         assert!(
             Manifest::parse(&format!("{base}{missing_raw}"))

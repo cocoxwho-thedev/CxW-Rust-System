@@ -306,7 +306,7 @@ pub enum Verdict {
 
 /// The server's rules for a guest's request: CxW Rust System clients only, operator level 4, one capture at a time, and only its owner stops it.
 pub fn judge(brand: &str, permission: u8, request: &Request, held: Held) -> Verdict {
-    if !is_horizon(brand) {
+    if !is_cxw_rust_system(brand) {
         return Verdict::Ignore;
     }
     if permission < OPERATOR_LEVEL {
@@ -320,7 +320,7 @@ pub fn judge(brand: &str, permission: u8, request: &Request, held: Held) -> Verd
 }
 
 /// Whether a server calls itself CxW Rust System.
-pub fn is_horizon(brand: &str) -> bool {
+pub fn is_cxw_rust_system(brand: &str) -> bool {
     brand == CXW_RUST_BRAND
 }
 
@@ -435,7 +435,7 @@ impl Link {
 
     /// Whether a start is allowed against a server of `brand`; the link waits for the answer.
     pub fn ask(&mut self, brand: &str, now: Instant) -> std::result::Result<(), Unsent> {
-        if !is_horizon(brand) {
+        if !is_cxw_rust_system(brand) {
             return Err(Unsent::NotCxwRust);
         }
         if !self.is_idle() {

@@ -102,7 +102,7 @@ mod tests {
 
     fn native() -> String {
         format!(
-            "[native]\ngame='26.3'\nhorizon='{0}'\nmixins='{0}'\n",
+            "[native]\ngame='26.3'\ncxw_rust='{0}'\nmixins='{0}'\n",
             "a".repeat(40)
         )
     }

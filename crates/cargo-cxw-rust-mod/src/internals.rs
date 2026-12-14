@@ -590,7 +590,7 @@ mod tests {
     #[test]
     fn sync_replaces_declarations_and_preserves_retained_formatting_for_both_array_forms() {
         let header = format!(
-            "# Mod\nid='example'\nname='Example'\nversion='0.1.0'\napi='0.2'\ncapabilities=['registries']\n[native] # settings\ngame='26.3'\nhorizon='{}'\nmixins='{}'\n",
+            "# Mod\nid='example'\nname='Example'\nversion='0.1.0'\napi='0.2'\ncapabilities=['registries']\n[native] # settings\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'\n",
             "a".repeat(40),
             "b".repeat(40)
         );

@@ -37,9 +37,9 @@ SOURCES = [
     'crates/cxw-rust-client/src/game/entities/boats/mod.rs',
     'crates/cxw-rust-client/src/game/network/remote_objects.rs',
     'crates/cxw-rust-client/src/game/items/hand.rs',
-    'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaBoatRiderOracle.java',
-    'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java',
-    'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaVehicleContainerOracle.java',
+    'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaBoatRiderOracle.java',
+    'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java',
+    'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaVehicleContainerOracle.java',
     'tools/test_boat_rider_parity.py',
 ]
 
@@ -85,7 +85,7 @@ def main():
     classes = work / 'classes'
     classes.mkdir(exist_ok=True)
     sources = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
-    package = sources / 'dev/horizonlab/parity'
+    package = sources / 'dev/cxwrustlab/parity'
     dependencies = os.pathsep.join(map(str, [jars['client'], *baking.client_libraries()]))
 
     def run(command, name):

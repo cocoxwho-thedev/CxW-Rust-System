@@ -3380,7 +3380,7 @@ api = \"0.2\"
     /// alone, held to the headroom. In SDR CxW Rust System's is a clip at white. An HDR output switched
     /// to scRGB and back to HDR10 (`Hdr::retargeted`) maps it once all the same.
     #[test]
-    fn a_pack_is_tone_mapped_once_by_its_own_curve_or_horizons() {
+    fn a_pack_is_tone_mapped_once_by_its_own_curve_or_cxw_rust_systems() {
         let _gpu = crate::gfx::test_gpu::lock();
         let Some((device, queue)) = device(true) else {
             return;

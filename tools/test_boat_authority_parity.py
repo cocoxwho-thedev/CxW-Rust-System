@@ -112,7 +112,7 @@ def main():
         'crates/cxw-rust-client/src/game/network/remote_vehicles.rs',
         'crates/cxw-rust-client/src/game/network/lan_vehicles.rs',
         'crates/cxw-rust-client/src/game/entities/boat_authority_fixture.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaBoatAuthorityOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaBoatAuthorityOracle.java',
         'tools/test_boat_authority_parity.py')]
     source_hashes = base.source_hashes(source_paths)
     work = lab.LOCAL / 'boat-authority-parity'
@@ -123,7 +123,7 @@ def main():
     classes = work / 'classes'
     classes.mkdir(exist_ok=True)
     sources = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
-    package = sources / 'dev/horizonlab/parity'
+    package = sources / 'dev/cxwrustlab/parity'
     dependencies = os.pathsep.join(map(str, [jars['client'], *baking.client_libraries()]))
 
     def run(command, name):

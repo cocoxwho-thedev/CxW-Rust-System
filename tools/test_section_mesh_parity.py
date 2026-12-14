@@ -478,7 +478,7 @@ def main():
     BUILD.mkdir(parents=True, exist_ok=True)
     report_path = BUILD / 'report.json'
     report_path.unlink(missing_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSectionMeshOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSectionMeshOracle.java'
     helpers = [oracle.with_name(n + '.java') for n in ['VanillaCuboidModelOracle', 'VanillaHeightmapOracle']]
     sources = [Path(__file__), lab.ROOT / 'tools/lab.py', lab.ROOT / 'tools/test_rust_parity.py', oracle, *helpers,
                lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock', lab.ROOT / 'crates/cxw-rust-client/examples/probe/section_mesh_fixture.rs']

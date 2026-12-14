@@ -2701,7 +2701,7 @@ mod tests {
     }
 
     #[test]
-    fn configuration_keeps_mod_lists_private_until_the_server_identifies_as_horizon() {
+    fn configuration_keeps_mod_lists_private_until_the_server_identifies_as_cxw_rust_system() {
         for (server_brand, expected_mods) in [
             ("vanilla", false),
             ("vanilla (Velocity)", false),

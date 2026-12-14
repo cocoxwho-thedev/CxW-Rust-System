@@ -210,7 +210,7 @@ impl RadialAction {
     }
     /// One of CxW Rust System's own, not a vanilla key mapping.
     #[cfg(test)]
-    fn is_horizons(self) -> bool {
+    fn is_cxw_rust_system(self) -> bool {
         self.id().starts_with(CXW_RUST_SYSTEM)
     }
     /// Its short caption for a slot: a slot is narrow, and the binds list's names are long.

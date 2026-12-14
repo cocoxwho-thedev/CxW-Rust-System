@@ -72,7 +72,7 @@ def main():
     report.unlink(missing_ok=True)
     sources = [lab.ROOT / p for p in [
         'tools/test_entity_particles_parity.py', 'tools/oracle_harness.py', 'tools/test_rust_parity.py', 'tools/lab.py',
-        f'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/{oracle}.java', 'Cargo.toml', 'Cargo.lock',
+        f'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/{oracle}.java', 'Cargo.toml', 'Cargo.lock',
         'crates/cxw-rust-client/Cargo.toml', 'crates/cxw-rust-client-render/src/particles.rs',
         f'crates/cxw-rust-client/examples/probe/{probe}.rs', 'crates/cxw-rust-core/src/random.rs']]
     tested = base.source_hashes(sources)

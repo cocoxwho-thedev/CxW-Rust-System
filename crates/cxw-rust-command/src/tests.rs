@@ -1936,7 +1936,7 @@ fn profiler_commands_parse_and_complete_for_a_player_without_operator_permission
 }
 
 #[test]
-fn a_servers_own_profiler_keeps_its_node_and_is_not_horizons() {
+fn a_servers_own_profiler_keeps_its_node_and_is_not_cxw_rust_system() {
     let mut server = vanilla::game_dispatcher().clone();
     let node = server.literal(0, "profiler");
     server.executes(node, "server:profiler");

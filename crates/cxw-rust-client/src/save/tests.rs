@@ -2122,7 +2122,7 @@ fn session_lock_and_javas_file_lock_exclude_each_other() {
 /// the OFD lock: an older and a newer build still exclude each other, in either order.
 #[cfg(target_os = "linux")]
 #[test]
-fn session_lock_and_an_older_horizons_flock_exclude_each_other() {
+fn session_lock_and_an_older_cxw_rust_systems_flock_exclude_each_other() {
     let dir = std::env::temp_dir().join(format!("cxw-rust-lock-flock-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let older = std::fs::OpenOptions::new()
@@ -4429,7 +4429,7 @@ fn low_disk_space_is_under_64_mib_usable() {
 }
 
 #[test]
-fn mod_attachments_save_in_horizons_namespace_only_when_some() {
+fn mod_attachments_save_in_cxw_rust_system_namespace_only_when_some() {
     use cxw_rust_mod_runtime::attachments::Attachments;
     let root = std::env::temp_dir().join(format!("cxw-rust-attach-{}", std::process::id()));
     let _ = fs::remove_dir_all(&root);

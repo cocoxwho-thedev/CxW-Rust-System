@@ -45,7 +45,7 @@ def main():
     report_path=build/"report.json";report_path.unlink(missing_ok=True)
     if args.prepare:lab.prepare()
     lock,jars,libraries=base.verify_artifacts()
-    oracle=lab.ROOT/"mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaScatteredOreOracle.java"
+    oracle=lab.ROOT/"mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaScatteredOreOracle.java"
     helper=oracle.with_name("VanillaBlockStateCodecOracle.java")
     tag_helper=oracle.with_name("VanillaHeightmapOracle.java")
     tags=worldgen.tag_resources(jars['server'])

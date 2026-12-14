@@ -333,7 +333,7 @@ fn attachment_sync_follows_the_negotiated_route() {
                 })
                 .unwrap()
                 .unwrap();
-            let mut cxw_rust = peer(port, "SyncHorizon", true);
+            let mut cxw_rust = peer(port, "SyncCxwRustSystem", true);
             let mut vanilla = peer(port, "SyncVanilla", false);
             // A joining CxW Rust System peer is sent the level's whole value, then each commit in
             // order; a rolled-back edit sends nothing, and the authority keeps the old value.
@@ -378,7 +378,7 @@ fn attachment_sync_follows_the_negotiated_route() {
                         .hub
                         .guests
                         .iter()
-                        .find(|g| g.name == "SyncHorizon")
+                        .find(|g| g.name == "SyncCxwRustSystem")
                         .unwrap()
                         .sender
                         .clone();

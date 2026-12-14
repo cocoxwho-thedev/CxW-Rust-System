@@ -12,12 +12,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Minecraft.class)
 public abstract class TickHookMixin {
     @Inject(method = "tick", at = @At("HEAD"))
-    private void horizonBenchTickStart(CallbackInfo callback) {
+    private void cxwRustBenchTickStart(CallbackInfo callback) {
         VanillaBench.tick(true);
     }
 
     @Inject(method = "tick", at = @At("RETURN"))
-    private void horizonBenchTickEnd(CallbackInfo callback) {
+    private void cxwRustBenchTickEnd(CallbackInfo callback) {
         VanillaBench.tick(false);
     }
 }

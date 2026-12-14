@@ -333,7 +333,7 @@ impl GuestList {
         let (mut outputs, mut views) = (outputs.into_iter(), views.iter_mut());
         let mut viewers = Vec::with_capacity(self.rows.len());
         for g in self.rows.iter_mut() {
-            let (spectator, cxw_rust) = (g.spectator(), g.is_horizon());
+            let (spectator, cxw_rust) = (g.spectator(), g.is_cxw_rust_system());
             let (chunks, sources, tracker, out, gone, moved) = if visible(g) {
                 let Some((out, gone)) = outputs.next() else {
                     continue;

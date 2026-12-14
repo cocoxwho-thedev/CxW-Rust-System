@@ -1026,7 +1026,7 @@ pub struct Viewer<'a> {
     /// Its player's permission level: players a native mod hid from lower
     /// levels are not tracked by it.
     pub permission: u8,
-    /// Its client is CxW Rust System's (`Guest::is_horizon`): it may be sent a native
+    /// Its client is CxW Rust System's (`Guest::is_cxw_rust_system`): it may be sent a native
     /// mod's particle.
     pub cxw_rust: bool,
     /// It accepted a move since the last tick (ChunkMap.move): every pair

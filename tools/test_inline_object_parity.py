@@ -36,7 +36,7 @@ def main():
         'tools/test_inline_object_parity.py',
         'crates/cxw-rust-client-render/src/hud.rs',
         'crates/cxw-rust-client/examples/probe/inline_object_fixture.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaInlineObjectOracle.java')]
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaInlineObjectOracle.java')]
     tested = base.source_hashes(sources)
     inputs, count = make_input(build)
     classes, dependencies, _ = harness.compile_oracle(

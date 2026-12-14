@@ -657,7 +657,7 @@ def run_vanilla(batch, args, work):
     command = [str(java), '-Xmx2G', *pb.LAUNCHER_JVM, *pb.runtime.conditional_client_jvm_options(manifest),
                *pb.manifest_jvm_flags(manifest), '--enable-native-access=ALL-UNNAMED',
                f'-Djava.library.path={natives}', f'-Dorg.lwjgl.system.SharedLibraryExtractPath={natives}',
-               f'-Dhorizon.bench.script={script}', f'-Dhorizon.bench.out={events}', '-Dfabric.log.disableAnsi=true',
+               f'-Dcxw.bench.script={script}', f'-Dcxw.bench.out={events}', '-Dfabric.log.disableAnsi=true',
                '-cp', os.pathsep.join(map(str, jars + fabric)), 'net.fabricmc.loader.impl.launch.knot.KnotClient',
                '--username', pb.BENCH_PLAYER, '--uuid', '00000000000000000000000000000000', '--accessToken', '0',
                '--offlineDeveloperMode', '--version', pb.lab.VERSION, '--gameDir', str(game_dir),
@@ -734,7 +734,7 @@ def click(ctl, event):
     ctl.command('gamemode spectator')
 
 
-def run_horizon(batch, args, work):
+def run_cxw_rust_system(batch, args, work):
     ctl_path = ROOT / 'target' / args.profile / ('cxw-rust-ctl.exe' if os.name == 'nt' else 'cxw-rust-ctl')
     sock = work / 'cxw_rust.sock'
     game_dir = work / 'cxw-rust-game'
@@ -880,7 +880,7 @@ def main():
                     print(f'    {pos}: placed {want}, found {got}', file=sys.stderr)
                 raise SystemExit(f'build: {len(missing)} of the build\'s blocks did not place in vanilla (above); '
                                  'a comparison of the rest would hide them')
-        cxw_rust.update(run_horizon(batch, args, work))
+        cxw_rust.update(run_cxw_rust_system(batch, args, work))
     different = 0
     for _, m in machines:
         name = m['name']

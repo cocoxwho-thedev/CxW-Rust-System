@@ -217,7 +217,7 @@ def main():
     if args.prepare:
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaCommandExecOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaCommandExecOracle.java'
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
     dependency_path = os.pathsep.join(map(str, libraries))
@@ -578,21 +578,21 @@ def main():
     install_world_fixtures(vanilla_dir / 'universe/harness')
     java_options = ['-DMC_DEBUG_ENABLED=true', '-DMC_DEBUG_DEV_COMMANDS=true'] if args.raid_village_fixture else []
     if args.merchant_gate_fixture:
-        java_options.append('-Dhorizon.merchantFixture=true')
+        java_options.append('-Dcxw.merchantFixture=true')
     if args.merchant_crafted_fixture:
-        java_options.append('-Dhorizon.merchantCraftedFixture=true')
+        java_options.append('-Dcxw.merchantCraftedFixture=true')
     if args.orb_water_fixture:
         (build / 'orb-water-reference.json').unlink(missing_ok=True)
         direct_input = build / 'orb-water-inputs.json'
         direct_input.write_text(json.dumps(arithmetic_inputs()), encoding='utf-8')
-        java_options = ['-Dhorizon.orbWaterArithmetic=' + str(direct_input)]
+        java_options = ['-Dcxw.orbWaterArithmetic=' + str(direct_input)]
     if args.merchant_restock_fixture:
-        java_options += ['-Dhorizon.merchantFixture=true']
+        java_options += ['-Dcxw.merchantFixture=true']
     if args.function_admission_fixture:
-        java_options.append('-Dhorizon.functionAdmissionFixture=true')
+        java_options.append('-Dcxw.functionAdmissionFixture=true')
     if synced:
         java_options.append(seed_agent.java_option(build, lock['minecraft']['java_major']))
-    run(['java', '-Xmx3G', '-Duser.timezone=UTC', *(['-Dhorizon.loadedFixture=true'] if args.loaded_fixture else []), *java_options, '-cp', os.pathsep.join([str(classes), str(jars['server']), dependency_path]),
+    run(['java', '-Xmx3G', '-Duser.timezone=UTC', *(['-Dcxw.loadedFixture=true'] if args.loaded_fixture else []), *java_options, '-cp', os.pathsep.join([str(classes), str(jars['server']), dependency_path]),
          'dev.cxwrustlab.parity.VanillaCommandExecOracle', vanilla_dir / 'universe', script_path, build / 'vanilla.jsonl', SEED], 'java', cwd=vanilla_dir)
 
     if any(op['op'] == 'raid_state' for op in script):

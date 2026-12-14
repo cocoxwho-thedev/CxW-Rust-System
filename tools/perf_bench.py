@@ -611,7 +611,7 @@ def scene_commands(args, control, start, pitch):
         control("tp {} {} {}".format(*start))
 
 
-def run_horizon(args, distance):
+def run_cxw_rust_system(args, distance):
     game_dir = WORK / "cxw_rust"
     shutil.rmtree(game_dir, ignore_errors=True)
     options = write_options(game_dir, distance)
@@ -850,8 +850,8 @@ def run_vanilla(args, distance):
                *runtime.conditional_client_jvm_options(manifest), *manifest_jvm_flags(manifest),
                "--enable-native-access=ALL-UNNAMED",
                f"-Djava.library.path={natives}", f"-Dorg.lwjgl.system.SharedLibraryExtractPath={natives}",
-               f"-Dhorizon.bench.script={script}", f"-Dhorizon.bench.out={events}",
-               *([f"-Dhorizon.bench.trace={TRACE}"] if TRACE else []),
+               f"-Dcxw.bench.script={script}", f"-Dcxw.bench.out={events}",
+               *([f"-Dcxw.bench.trace={TRACE}"] if TRACE else []),
                "-Dfabric.log.disableAnsi=true",
                "-cp", os.pathsep.join(map(str, game_jars + fabric)),
                "net.fabricmc.loader.impl.launch.knot.KnotClient",
@@ -967,7 +967,7 @@ def run_neoforge(args, distance):
     java = Path(os.environ["JAVA_HOME"]) / "bin/java" if os.environ.get("JAVA_HOME") else "java"
     _, command = neoforge_oracle.client_command(
         java, args.heap, game_dir, natives, assets,
-        jvm=[*LAUNCHER_JVM, f"-Dhorizon.bench.script={script}", f"-Dhorizon.bench.out={events}"],
+        jvm=[*LAUNCHER_JVM, f"-Dcxw.bench.script={script}", f"-Dcxw.bench.out={events}"],
         game=["--width", str(args.width), "--height", str(args.height)])
     natives.mkdir(parents=True, exist_ok=True)
     extract_natives(neoforge_oracle.client()[3], natives)
@@ -1228,7 +1228,7 @@ def main():
         return
     args.label = args.label or f"{args.game}-{platform.node().split('.')[0]}"
     WORK.mkdir(parents=True, exist_ok=True)
-    run = {"cxw_rust": run_horizon, "neoforge": run_neoforge}.get(args.game, run_vanilla)
+    run = {"cxw_rust": run_cxw_rust_system, "neoforge": run_neoforge}.get(args.game, run_vanilla)
     label = args.label
     for args.width, args.height in parse_sizes(args.sizes):
         args.label = size_label(label, args.width, args.height)

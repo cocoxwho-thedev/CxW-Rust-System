@@ -73,7 +73,7 @@ cxw-rust-client-lib mobs::allay::allay_liked_player_tests::a_given_item_makes_th
 cxw-rust-client-lib mobs::allay::allay_liked_player_tests::a_loaded_finite_liked_player_saves_its_own_time_to_live lib daily resources
 cxw-rust-client-lib mobs::allay::allay_liked_player_tests::never_expiring_readded_and_replaced_liked_players lib daily resources
 cxw-rust-client-lib mobs::aquatic::countdown_tests::mob_tick_keeps_glow_squid_countdowns_with_no_ai lib daily resources
-cxw-rust-client-lib mobs::cem::tests::names_reach_horizons_models lib daily resources
+cxw-rust-client-lib mobs::cem::tests::names_reach_cxw_rust_system_models lib daily resources
 cxw-rust-client-lib mobs::creaking::gaze_disguise_tests::gaze_disguise_replaced_tag lib daily resources
 cxw-rust-client-lib mobs::creaking::gaze_disguise_tests::gaze_disguise_shipped_tag lib daily resources
 cxw-rust-client-lib mobs::creaking::tests::activation_target_hook_cancels_and_redirects_without_suppressing_side_effects lib daily resources

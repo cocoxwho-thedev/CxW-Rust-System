@@ -72,8 +72,8 @@ fn outputs(dir: &Path) -> Result<Value, String> {
         if path.extension().is_some_and(|e| e == "class") {
             let name = relative_display(&path, dir)?.replace('\\', "/");
             // javac's sourcepath contains our sources only; enforce that at packaging too.
-            if !name.starts_with("server/dev/horizonlab/parity/")
-                && !name.starts_with("client/dev/horizonlab/parity/")
+            if !name.starts_with("server/dev/cxwrustlab/parity/")
+                && !name.starts_with("client/dev/cxwrustlab/parity/")
             {
                 return Err(format!("Non-CxW Rust System class in exporter bundle: {name}"));
             }
@@ -206,7 +206,7 @@ mod tests {
         assert_ne!(key(&root).unwrap(), original);
         write(&root.join("research-lock.json"), b"pins").unwrap();
         let bundle = root.join("exporters");
-        let class = bundle.join("server/dev/horizonlab/parity/Helper.class");
+        let class = bundle.join("server/dev/cxwrustlab/parity/Helper.class");
         mkdir(class.parent().unwrap()).unwrap();
         write(&class, b"compiled").unwrap();
         write_json(

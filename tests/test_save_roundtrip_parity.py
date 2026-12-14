@@ -118,7 +118,7 @@ class SaveRoundtripDatFileSetTests(unittest.TestCase):
                          [('data/cxw_rust_only.dat', 'missing from vanilla', 'present')])
         self.assertEqual(self.rows(report, 'data/shared.dat'), [])
 
-    def test_vanilla_only_dat_file_is_still_reported_as_missing_from_horizon(self):
+    def test_vanilla_only_dat_file_is_still_reported_as_missing_from_cxw_rust_system(self):
         vanilla, h = self.make_worlds(
             {'level.dat': compound(), 'data/vanilla_only.dat': compound(integer('x', 1))},
             {'level.dat': compound()})

@@ -100,7 +100,7 @@ impl Entry {
             id: "cxw_rust".into(),
             name: "CxW Rust System".into(),
             version: cxw_rust_core::release::VERSION.into(),
-            authors: "Ludovic Marie and the CxW Rust System contributors".into(),
+            authors: "Ludovic Marie and the Horizon contributors".into(),
             license: "MIT".into(),
             description: crate::lang::get("cxw.mods.screen.cxw_rust.description"),
             ..Self::default()

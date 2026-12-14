@@ -48,7 +48,7 @@ def main():
     report.unlink(missing_ok=True)
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaServerAddressOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaServerAddressOracle.java'
     sources = [oracle, lab.ROOT / 'crates/cxw-rust-protocol/src/servers.rs',
                lab.ROOT / 'crates/cxw-rust-protocol/examples/server_address_parse_probe.rs',
                lab.ROOT / 'tools/test_server_address_parity.py']

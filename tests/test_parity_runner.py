@@ -1560,7 +1560,7 @@ class OracleReuseTests(unittest.TestCase):
         (build / "inputs.txt").write_text("cases")
         plain = self.own_folder(build, [build / "inputs.txt"])
         (plain / "server.txt").write_text("cases")
-        with mock.patch.dict(os.environ, {"JAVA_TOOL_OPTIONS": "-Dhorizon.prepare.reuse=true"}):
+        with mock.patch.dict(os.environ, {"JAVA_TOOL_OPTIONS": "-Dcxw.prepare.reuse=true"}):
             reusing = self.own_folder(build, [build / "inputs.txt"])
         self.assertNotEqual(reusing, plain)
         self.assertEqual(sorted(path.name for path in reusing.iterdir()), ["inputs.txt"])

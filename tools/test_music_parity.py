@@ -165,7 +165,7 @@ def main():
     lines = fixtures()
     matched, report = h.run_harness(
         'music', 'VanillaMusicOracle', 'music_fixture', ''.join(l + '\n' for l in lines),
-        extra_sources=[h.lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSoundRig.java',
+        extra_sources=[h.lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSoundRig.java',
                        h.lab.ROOT / 'crates/cxw-rust-client/src/music.rs',
                        h.lab.ROOT / 'crates/cxw-rust-client/examples/probe/audio_common/mod.rs'],
         java_args=[h.RESOURCES], rust_args=[h.RESOURCES],

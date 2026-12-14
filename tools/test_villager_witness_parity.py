@@ -25,7 +25,7 @@ def main(argv=None):
     build = lab.LOCAL / 'villager-witness-parity'
     classes = build / 'classes'
     classes.mkdir(parents=True, exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaVillagerWitnessOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaVillagerWitnessOracle.java'
     sources = [Path(__file__), oracle,
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/villager.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/villager_brain.rs',

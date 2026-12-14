@@ -60,7 +60,7 @@ def main():
                  lab.ROOT / "crates/cxw-rust-client/src/game/network/remote/input.rs",
                  lab.ROOT / "crates/cxw-rust-client/src/game/network/remote/use_prediction.rs",
                  lab.ROOT / "crates/cxw-rust-client/src/game/items/hand.rs",
-                 lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java"])
+                 lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java"])
 
 
 if __name__ == "__main__":

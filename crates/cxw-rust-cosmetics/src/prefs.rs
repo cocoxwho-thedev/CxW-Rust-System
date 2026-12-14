@@ -24,10 +24,14 @@ const OLD_AURAS: &str = "cosmeticsAuras";
 /// Show my cosmetics: `true` (the default) or `false`.
 pub const MINE: &str = "cosmeticsMine";
 /// CxW Rust System's mark by other CxW Rust System players' names: `true` (the default) or `false`. The game's.
-pub const MARKS: &str = "horizonMarks";
+pub const MARKS: &str = "cxwRustMarks";
+/// `MARKS`'s name before the CxW Rust System rename; still read, dropped on save.
+pub const LEGACY_MARKS: &str = "horizonMarks";
 /// Show me as a CxW Rust System player: `true` (the default) or `false`. The game's; the launcher reads it
 /// to draw your name tag as others see it.
-pub const LISTED: &str = "horizonListed";
+pub const LISTED: &str = "cxwRustListed";
+/// `LISTED`'s name before the CxW Rust System rename; still read, dropped on save.
+pub const LEGACY_LISTED: &str = "horizonListed";
 /// What the service confirmed, a `<uuid hex>:<true|false>` line per account.
 pub const CONFIRMED: &str = "cosmetics-visible.txt";
 /// Whether the account owns a cosmetic, as the service last said: a `<uuid hex>:<true|false>`
@@ -155,7 +159,7 @@ pub fn listed(home: &Path) -> bool {
     fs::read_to_string(home.join(FILE)).map_or(true, |t| {
         !t.lines()
             .filter_map(|l| l.split_once(':'))
-            .any(|(k, v)| k.trim() == LISTED && v.trim() == "false")
+            .any(|(k, v)| (k.trim() == LISTED || k.trim() == LEGACY_LISTED) && v.trim() == "false")
     })
 }
 
@@ -306,6 +310,19 @@ mod tests {
             (Some(false), Some(false))
         );
         assert_eq!(confirmed(&home, &alex), Some(false));
+        let _ = fs::remove_dir_all(&home);
+    }
+
+    #[test]
+    fn listed_reads_the_pre_rename_key_too() {
+        let home = std::env::temp_dir().join(format!("cosmetics-listed-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&home);
+        fs::create_dir_all(&home).unwrap();
+        assert!(listed(&home));
+        fs::write(home.join(FILE), "horizonListed:false\n").unwrap();
+        assert!(!listed(&home));
+        fs::write(home.join(FILE), "cxwRustListed:false\n").unwrap();
+        assert!(!listed(&home));
         let _ = fs::remove_dir_all(&home);
     }
 }

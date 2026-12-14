@@ -98,7 +98,7 @@ def main():
         'crates/cxw-rust-client/src/game/mobs/dragon.rs',
         'crates/cxw-rust-client/src/game/items/special_attack_fixture.rs',
         'crates/cxw-rust-client/src/game/interface/dispense_fixture.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaDispenserOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaDispenserOracle.java',
         'tools/test_special_attack_parity.py')]
     source_hashes = base.source_hashes(source_paths)
     work = args.work.resolve()
@@ -121,7 +121,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='special-attack-') as scratch:
         subprocess.run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none', '-nowarn',
                         '-sourcepath', str(sources), '-cp', dependencies, '-d', str(classes),
-                        str(sources / 'dev/horizonlab/parity/VanillaDispenserOracle.java')],
+                        str(sources / 'dev/cxwrustlab/parity/VanillaDispenserOracle.java')],
                        cwd=scratch, check=True)
         subprocess.run(['java', '-Xmx1G', '-cp', str(classes) + os.pathsep + dependencies,
                         'dev.cxwrustlab.parity.VanillaDispenserOracle', str(args.resources.resolve()),

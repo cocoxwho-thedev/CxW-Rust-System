@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Minecraft.class)
 public abstract class FrameHookMixin {
     @Inject(method = "runTick", at = @At("HEAD"))
-    private void horizonBenchFrame(boolean advanceGameTime, CallbackInfo callback) {
+    private void cxwRustBenchFrame(boolean advanceGameTime, CallbackInfo callback) {
         VanillaBench.frame((Minecraft) (Object) this);
     }
 }

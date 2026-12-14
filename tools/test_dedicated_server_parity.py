@@ -101,7 +101,7 @@ PROPERTIES = {
     'simulation-distance': '1',
     'spawn-protection': '0',
     'max-players': '5',
-    'motd': '\\u00a7aHorizon \\u00a7rparity \\u00e9t\\u00e9',
+    'motd': '\\u00a7aCxW Rust System \\u00a7rparity \\u00e9t\\u00e9',
     'pause-when-empty-seconds': '-1',
 }
 
@@ -392,7 +392,7 @@ def run_side(label, command, directory, client):
             + ['file ' + l for l in server_files(directory)])
 
 
-def comparable_horizon(lines):
+def comparable_cxw_rust_system(lines):
     """Keep the raw transcript intact; allow only the dedicated join's config advertisements."""
     brand = 'config minecraft:custom_payload BrandPayload[brand={}]'
     if brand.format('cxw_rust') not in lines:
@@ -473,7 +473,7 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     report = build / 'report.json'
     report.unlink(missing_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaProtocolClient.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaProtocolClient.java'
     classes = build / 'classes'
     shutil.rmtree(classes, ignore_errors=True)
     classes.mkdir()
@@ -537,7 +537,7 @@ def main():
         (build / f'{label}.txt').write_text('\n'.join(results[label]) + '\n', encoding='utf-8')
     client_checks = cxw_rust_client_joins(vanilla_server, binary, world, build, results['vanilla'])
     vanilla = results['vanilla']
-    cxw_rust, errors_brand = comparable_horizon(results['cxw_rust'])
+    cxw_rust, errors_brand = comparable_cxw_rust_system(results['cxw_rust'])
     errors = [l for l in vanilla + cxw_rust if l.startswith('error')] + [l for l in client_checks if not l.endswith(': ok')] + errors_brand
     for line in client_checks:
         print(line)

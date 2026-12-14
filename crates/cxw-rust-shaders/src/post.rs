@@ -3715,7 +3715,7 @@ blend.composite1.colortex3 = ONE ONE ONE ONE
     }
 
     #[test]
-    fn horizons_test_pack_loads() {
+    fn cxw_rust_system_test_pack_loads() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/packs/post-test");
         let pack = Pack::open(&dir).unwrap();
         let macros = Macros::standard();

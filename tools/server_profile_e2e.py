@@ -88,7 +88,7 @@ def join(bins, resources, port):
     return work, ctl
 
 
-def check_horizon(bins, resources, scratch, out):
+def check_cxw_rust_system(bins, resources, scratch, out):
     """Operator level 4 gets a capture in the server's reports/, a deopped player is refused, the log names the player."""
     port = lab.free_port()
     folder = scratch / 'cxw_rust'
@@ -206,7 +206,7 @@ def check_vanilla(bins, resources, scratch, out):
         if "isn't running CxW Rust System" not in why:
             raise Failed(f'a vanilla server: {why}')
         codes, marks = client_capture(bins, ctl, work, 2)
-        if codes != ['WARNING_CODE_SERVER_NOT_HORIZON'] or marks:
+        if codes != ['WARNING_CODE_SERVER_NOT_CXW_RUST'] or marks:
             raise Failed(f'a bare capture on a vanilla server holds warnings {codes} and marks {marks}')
         print(f'vanilla: refused with {why!r}, the client file warns {codes}')
     finally:
@@ -232,7 +232,7 @@ def main():
     resources = lab.RESOURCES
     with lab.temp_folder('server-profile-e2e-') as scratch:
         try:
-            check_horizon(bins, resources, Path(scratch), out)
+            check_cxw_rust_system(bins, resources, Path(scratch), out)
             check_vanilla(bins, resources, Path(scratch), out)
         except (Failed, RuntimeError) as e:
             sys.exit(f'server_profile_e2e failed (logs in {out}): {e}')

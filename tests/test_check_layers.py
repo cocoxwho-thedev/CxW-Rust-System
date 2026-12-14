@@ -77,13 +77,13 @@ class CheckLayersTests(unittest.TestCase):
         problems, notes = run(package("mod-api", "core"), package("launcher", "mod-api", "cosmetics"))
         self.assertEqual((problems, notes), ([], []))
 
-    def test_engine_may_not_depend_on_platform_or_horizon(self):
+    def test_engine_may_not_depend_on_platform_or_cxw_rust_system(self):
         problems, _ = run(package("game", "mod-api", "cosmetics"))
         self.assertEqual(len(problems), 2)
         self.assertTrue(any("game -> mod-api: engine may not depend on platform" in p for p in problems))
         self.assertTrue(all("docs/layers.md#engine" in p for p in problems))
 
-    def test_platform_may_not_depend_on_horizon(self):
+    def test_platform_may_not_depend_on_cxw_rust_system(self):
         problems, _ = run(package("mod-api", "cosmetics"))
         self.assertIn("docs/layers.md#platform", problems[0])
 

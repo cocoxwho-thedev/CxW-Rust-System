@@ -1840,7 +1840,7 @@ mod tests {
     /// renamed to.
     #[test]
     #[ignore = "daily"]
-    fn names_reach_horizons_models() {
+    fn names_reach_cxw_rust_system_models() {
         let root = std::env::var_os("CXW_RUST_TEST_RESOURCES").expect("CXW_RUST_TEST_RESOURCES");
         let types: HashMap<String, Arc<MobType>> = super::super::MobTypes::load(Path::new(&root))
             .unwrap()

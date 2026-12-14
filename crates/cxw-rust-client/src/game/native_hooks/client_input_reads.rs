@@ -77,11 +77,11 @@ const CXW_RUST_TITLE: &str = "cxw.keybinds.owner.cxw-rust-system";
 fn build_all_keybinds(settings: &crate::game::Settings) -> Vec<mod_api::RegisteredKeyBind> {
     let mut out = Vec::new();
     for (name, default_key, category) in keybinds::all_mappings() {
-        let is_horizon = keybinds::CXW_RUST_MAPPINGS.iter().any(|(n, _, _)| n == name);
+        let is_cxw_rust_system = keybinds::CXW_RUST_MAPPINGS.iter().any(|(n, _, _)| n == name);
         let cat_key = format!("key.category.minecraft.{category}");
         out.push({
             let mut b = mod_api::RegisteredKeyBind::default();
-            b.owner_title = cxw_rust_client::lang::get(if is_horizon {
+            b.owner_title = cxw_rust_client::lang::get(if is_cxw_rust_system {
                 CXW_RUST_TITLE
             } else {
                 MINECRAFT_TITLE

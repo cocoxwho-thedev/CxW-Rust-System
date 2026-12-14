@@ -2215,7 +2215,7 @@ bind_key.hotbar.2:north
     fn lines_this_game_doesnt_read_survive_a_save() {
         // A newer CxW Rust System's setting, an action this game doesn't have, a button it doesn't know.
         let text =
-            "bindLayout:2\nhapticStrength:0.4\nbind_horizon:dash:south\nbind_key.jump:paddle1\n";
+            "bindLayout:2\nhapticStrength:0.4\nbind_cxw_rust:dash:south\nbind_key.jump:paddle1\n";
         let s = PadSettings::parse(text);
         assert_eq!(
             s.binding("key.jump"),
@@ -2225,7 +2225,7 @@ bind_key.hotbar.2:north
         let saved = s.serialize();
         for line in [
             "hapticStrength:0.4\n",
-            "bind_horizon:dash:south\n",
+            "bind_cxw_rust:dash:south\n",
             "bind_key.jump:paddle1\n",
         ] {
             assert!(saved.contains(line), "{line} lost from\n{saved}");

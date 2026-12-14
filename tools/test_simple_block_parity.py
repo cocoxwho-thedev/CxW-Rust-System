@@ -91,7 +91,7 @@ def run(corpus, build_name, source_file, scope):
     label=build_name.removeprefix('rust-').removesuffix('-parity')
     build=lab.LOCAL/build_name;build.mkdir(parents=True,exist_ok=True);report_path=build/'report.json';report_path.unlink(missing_ok=True)
     if args.prepare:lab.prepare()
-    lock,jars,libraries=base.verify_artifacts();oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSimpleBlockOracle.java'
+    lock,jars,libraries=base.verify_artifacts();oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSimpleBlockOracle.java'
     helpers=[oracle.with_name(name+'.java') for name in ['VanillaPlacementOracle','VanillaBlockSurvivalOracle','VanillaBlockPropertiesOracle','VanillaBlockSupportOracle','VanillaBlockStateCodecOracle','VanillaCollisionOracle','VanillaHeightmapOracle']]
     sources=[oracle,*helpers,Path(__file__),Path(source_file),*[lab.ROOT/'tools'/name for name in ['test_block_survival_parity.py','test_worldgen_parity.py','test_rust_parity.py','lab.py']],lab.ROOT/'Cargo.toml',lab.ROOT/'Cargo.lock',lab.ROOT/'crates/cxw-rust-core/Cargo.toml',lab.ROOT/'crates/cxw-rust-world/Cargo.toml',*sorted((lab.ROOT/'crates/cxw-rust-core/src').rglob('*.rs')),*sorted((lab.ROOT/'crates/cxw-rust-world/src').rglob('*.rs')),lab.ROOT/'crates/cxw-rust-world/examples/probe/simple_block_fixture.rs']
     tested_sources=base.source_hashes(sources);classes=build/'classes';classes.mkdir(exist_ok=True)

@@ -36,12 +36,12 @@ def main():
     report = build / 'report.json'
     report.unlink(missing_ok=True)
     oracle_root = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
-    oracle = oracle_root / 'dev/horizonlab/parity/VanillaHelmetDamageOracle.java'
+    oracle = oracle_root / 'dev/cxwrustlab/parity/VanillaHelmetDamageOracle.java'
     fixtures = lab.ROOT / 'tests/fixtures/helmet_damage.json'
     sources = [Path(__file__), lab.ROOT / 'tools/lab.py', lab.ROOT / 'tools/test_rust_parity.py',
                lab.ROOT / 'tools/integration_env.py', oracle, fixtures,
-               oracle_root / 'dev/horizonlab/parity/ParityData.java',
-               oracle_root / 'dev/horizonlab/parity/VanillaBlockUpdateOracle.java',
+               oracle_root / 'dev/cxwrustlab/parity/ParityData.java',
+               oracle_root / 'dev/cxwrustlab/parity/VanillaBlockUpdateOracle.java',
                lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock']
     for entry in PARITY_RUST_SCOPE:
         path = lab.ROOT / entry

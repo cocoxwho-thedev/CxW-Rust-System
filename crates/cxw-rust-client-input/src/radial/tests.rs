@@ -583,17 +583,20 @@ fn every_action_reaches_the_game_and_has_one_id_in_its_namespace() {
         );
         assert_eq!(RadialAction::from_id(action.id()), Some(action));
         // Vanilla's by their key mapping, CxW Rust System's own in its namespace.
-        if !action.is_horizons() {
+        if !action.is_cxw_rust_system() {
             assert_eq!(action.id(), action.action(), "{action:?}");
             assert!(action.id().starts_with("key."), "{action:?}");
         }
     }
     use RadialAction as A;
-    let horizons: Vec<_> = RadialAction::ALL
+    let cxw_rust_system_actions: Vec<_> = RadialAction::ALL
         .into_iter()
-        .filter(|action| action.is_horizons())
+        .filter(|action| action.is_cxw_rust_system())
         .collect();
-    assert_eq!(horizons, [A::Emote, A::HotbarPrevious, A::HotbarNext]);
+    assert_eq!(
+        cxw_rust_system_actions,
+        [A::Emote, A::HotbarPrevious, A::HotbarNext]
+    );
     // Held actions, the opener itself and anything else aren't slot actions.
     for id in [
         "key.attack",

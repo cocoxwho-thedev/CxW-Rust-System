@@ -42,7 +42,7 @@ except ImportError:
     import lab, test_rust_parity as base, test_model_baking_parity as baking
     from hud_parity_cases import KINDS
 
-PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
 
 
 def cases(count, kinds):

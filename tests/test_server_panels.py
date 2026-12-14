@@ -227,15 +227,15 @@ def read_kvp(path):
 class AmpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.kvp = read_kvp(AMP / "cxw.kvp")
-        cls.config = json.loads((AMP / "horizonconfig.json").read_text())
+        cls.kvp = read_kvp(AMP / "cxw_rust.kvp")
+        cls.config = json.loads((AMP / "cxwconfig.json").read_text())
         cls.updates = json.loads((AMP / "cxw-rust-updates.json").read_text())
-        cls.ports = json.loads((AMP / "horizonports.json").read_text())
+        cls.ports = json.loads((AMP / "cxwports.json").read_text())
         cls.egg = json.loads(EGG.read_text())
 
     def test_every_file_the_template_names_is_there(self):
         kvp = self.kvp
-        self.assertEqual(kvp["Meta.ConfigRoot"], "cxw.kvp")
+        self.assertEqual(kvp["Meta.ConfigRoot"], "cxw_rust.kvp")
         for key in ("Meta.ConfigManifest", "Meta.MetaConfigManifest"):
             self.assertTrue((AMP / kvp[key]).is_file(), kvp[key])
         for key in ("App.Ports", "App.UpdateSources"):

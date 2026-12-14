@@ -54,7 +54,7 @@ def main():
     report_path=build/'report.json';report_path.unlink(missing_ok=True)
     if args.prepare:lab.prepare()
     lock,jars,libraries=base.verify_artifacts()
-    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaRuleTestOracle.java'
+    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaRuleTestOracle.java'
     helpers=[oracle.with_name('VanillaBlockStateCodecOracle.java'),oracle.with_name('VanillaHeightmapOracle.java')]
     tags=worldgen.tag_resources(jars['server'])
     if not tags or tags!=worldgen.tag_resources(jars['client']):raise ValueError('client/server tags differ')

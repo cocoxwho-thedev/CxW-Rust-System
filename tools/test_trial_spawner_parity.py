@@ -193,7 +193,7 @@ def main():
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
     resources = lab.RESOURCES
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaNaturalSpawnOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaNaturalSpawnOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'crates/cxw-rust-client/examples/probe/natural_spawn_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/trial_spawner.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/spawner.rs',

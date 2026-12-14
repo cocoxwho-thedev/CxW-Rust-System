@@ -24,7 +24,7 @@ def main():
     lock, jars, libraries = base.verify_artifacts()
     build = lab.ROOT / '.local/redstone-persistence-parity'
     build.mkdir(parents=True, exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaRedstonePersistenceOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaRedstonePersistenceOracle.java'
     dependencies = os.pathsep.join(map(str, [jars['server'], *libraries]))
     subprocess.run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none',
                     '-cp', dependencies, '-d', str(build), str(oracle),

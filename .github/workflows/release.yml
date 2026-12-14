@@ -5,52 +5,118 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Minecraft version to build (must match research-lock.json on the ref you run from)"
+        required: true
+        default: "26.3"
+        type: choice
+        options:
+          - "26.3"
+          - "26.4"
+          - "1.21.11"
+      platform:
+        description: "Operating system(s) to build"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - "all"
+          - "windows"
+          - "linux"
+          - "macos"
+      create_release:
+        description: "Create a GitHub Release from this run (requires release_tag)"
+        required: true
+        default: false
+        type: boolean
+      release_tag:
+        description: "Tag for the GitHub Release when create_release is on (e.g. v2.23.13.8)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: windows-latest
-            platform: windows
-            arch: x64
-            binary: cxw-rust-system.exe
-            prepare: cxw-rust-prepare.exe
-          - runner: windows-11-vs2026-arm
-            platform: windows
-            arch: arm64
-            binary: cxw-rust-system.exe
-            prepare: cxw-rust-prepare.exe
-          - runner: ubuntu-24.04
-            platform: linux
-            arch: x86_64
-            binary: cxw-rust-system
-            prepare: cxw-rust-prepare
-          - runner: ubuntu-24.04-arm
-            platform: linux
-            arch: arm64
-            binary: cxw-rust-system
-            prepare: cxw-rust-prepare
-          - runner: macos-15-intel
-            platform: macos
-            arch: x86_64
-            binary: cxw-rust-system
-            prepare: cxw-rust-prepare
-          - runner: macos-15
-            platform: macos
-            arch: arm64
-            binary: cxw-rust-system
-            prepare: cxw-rust-prepare
-    runs-on: ${{ matrix.runner }}
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
+      - name: Resolve version and platform matrix
+        id: plan
+        shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+          REQUESTED_PLATFORM: ${{ inputs.platform }}
+          CREATE_RELEASE: ${{ inputs.create_release }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          lock_version=$(python3 -c "import json; print(json.load(open('research-lock.json'))['minecraft']['version'])")
+          version="${REQUESTED_VERSION:-$lock_version}"
+          if [ "$version" != "$lock_version" ]; then
+            echo "::error::Minecraft $version is not pinned on this ref (research-lock.json pins $lock_version). Run from the port/$version or mc-$version branch after its pin bump merges, or choose $lock_version."
+            exit 1
+          fi
+          if [ "$CREATE_RELEASE" = "true" ] && [ -z "$RELEASE_TAG" ]; then
+            echo "::error::create_release is on but release_tag is empty."
+            exit 1
+          fi
+          export CXW_GAME_VERSION="$version"
+          python3 - <<'PY'
+          import json, os
+          platform = os.environ.get("REQUESTED_PLATFORM") or "all"
+          entries = [
+              {"runner": "windows-latest", "platform": "windows", "arch": "x64",
+               "binary": "cxw-rust-system.exe", "prepare": "cxw-rust-prepare.exe"},
+              {"runner": "windows-11-vs2026-arm", "platform": "windows", "arch": "arm64",
+               "binary": "cxw-rust-system.exe", "prepare": "cxw-rust-prepare.exe"},
+              {"runner": "ubuntu-24.04", "platform": "linux", "arch": "x86_64",
+               "binary": "cxw-rust-system", "prepare": "cxw-rust-prepare"},
+              {"runner": "ubuntu-24.04-arm", "platform": "linux", "arch": "arm64",
+               "binary": "cxw-rust-system", "prepare": "cxw-rust-prepare"},
+              {"runner": "macos-15-intel", "platform": "macos", "arch": "x86_64",
+               "binary": "cxw-rust-system", "prepare": "cxw-rust-prepare"},
+              {"runner": "macos-15", "platform": "macos", "arch": "arm64",
+               "binary": "cxw-rust-system", "prepare": "cxw-rust-prepare"},
+          ]
+          if platform != "all":
+              entries = [e for e in entries if e["platform"] == platform]
+          if not entries:
+              raise SystemExit(f"::error::unknown platform {platform!r}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write("version<<EOF\n" + os.environ["CXW_GAME_VERSION"] + "\nEOF\n")
+              fh.write("matrix<<EOF\n" + json.dumps({"include": entries}) + "\nEOF\n")
+          PY
+
+  build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    env:
+      CXW_GAME_VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev
       - name: Set up Rust toolchain
         uses: actions-rust-lang/setup-rust-toolchain@v2
+      - name: Verify pinned game version
+        shell: bash
+        run: |
+          python3 -c "import json,os,sys; lock=json.load(open('research-lock.json'))['minecraft']['version']; want=os.environ['CXW_GAME_VERSION']; print(f'game version: {lock}'); sys.exit(0 if lock==want else f'::error::research-lock pins {lock}, workflow asked for {want}')"
       - name: Build CxW Rust System client and prepare tool
         shell: bash
         run: |
@@ -61,32 +127,38 @@ jobs:
       - name: Package standalone build
         shell: bash
         run: |
-          staging="release-package/CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}"
+          staging="release-package/CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}-mc${CXW_GAME_VERSION}"
           mkdir -p "$staging"
           cp "target/release/${{ matrix.binary }}" "$staging/"
           cp "target/release/${{ matrix.prepare }}" "$staging/"
           cp research-lock.json LICENSE NOTICE README.md "$staging/"
           cp -a mods "$staging/mods"
           cp packaging/icons/cxw_rust_system.png "$staging/" 2>/dev/null || true
+          printf 'CxW Rust System\nMinecraft version: %s\nRef: %s\nCommit: %s\nPlatform: %s\nArchitecture: %s\n' \
+            "$CXW_GAME_VERSION" "$GITHUB_REF_NAME" "$GITHUB_SHA" "${{ matrix.platform }}" "${{ matrix.arch }}" > "$staging/VERSION.txt"
           mkdir -p release-assets
+          asset="CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}-mc${CXW_GAME_VERSION}.zip"
           if [ "${{ matrix.platform }}" = "windows" ]; then
-            (cd release-package && pwsh -NoProfile -Command "Compress-Archive -LiteralPath 'CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}' -DestinationPath '../release-assets/CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}.zip' -CompressionLevel Optimal")
+            (cd release-package && pwsh -NoProfile -Command "Compress-Archive -LiteralPath 'CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}-mc${CXW_GAME_VERSION}' -DestinationPath '../release-assets/${asset}' -CompressionLevel Optimal")
           else
-            (cd release-package && zip -qr "../release-assets/CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}.zip" "CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}")
+            (cd release-package && zip -qr "../release-assets/${asset}" "CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}-mc${CXW_GAME_VERSION}")
           fi
           ls -la release-assets
       - name: Upload build artifact
         uses: actions/upload-artifact@v5
         with:
-          name: CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}
+          name: CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}-mc${{ needs.plan.outputs.version }}
           path: release-assets/*
           if-no-files-found: error
           compression-level: 0
 
   release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [plan, build]
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.create_release)
     runs-on: ubuntu-latest
+    env:
+      GAME_VERSION: ${{ needs.plan.outputs.version }}
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
     steps:
       - name: Download all builds
         uses: actions/download-artifact@v5
@@ -99,11 +171,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          test -n "$RELEASE_TAG"
           mapfile -t files < <(find release-assets -maxdepth 1 -type f -printf '%f\n' | sort)
           test "${#files[@]}" -gt 0
           (cd release-assets && sha256sum "${files[@]}" > SHA256SUMS.txt)
-          gh release create "${GITHUB_REF_NAME}" release-assets/* \
+          gh release create "${RELEASE_TAG}" release-assets/* \
             --repo "${GITHUB_REPOSITORY}" \
             --target "${GITHUB_SHA}" \
-            --title "CxW Rust System ${GITHUB_REF_NAME}" \
+            --title "CxW Rust System ${RELEASE_TAG} (Minecraft ${GAME_VERSION})" \
             --generate-notes

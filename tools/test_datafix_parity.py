@@ -95,7 +95,7 @@ def run_vanilla(classpath, world, out, target=None):
         raise SystemExit(f'the vanilla oracle failed on {world.name} ({how}); the end of {log}:\n{tail}')
 
 
-def run_horizon(binary, world, out, target=None):
+def run_cxw_rust_system(binary, world, out, target=None):
     shutil.rmtree(out, ignore_errors=True)
     log = out.parent / (out.name + '.log')
     with log.open('w') as f:
@@ -239,7 +239,7 @@ def main():
         run_vanilla(classpath, world, RUN / f'{tag}-vanilla', band)
         if binary is None:
             continue
-        run_horizon(binary, world, RUN / f'{tag}-cxw_rust', band)
+        run_cxw_rust_system(binary, world, RUN / f'{tag}-cxw_rust', band)
         failures = summarize(compare(RUN / f'{tag}-vanilla', RUN / f'{tag}-cxw_rust'))
         print(f'  {version}: {"ok" if not failures else f"{failures} differences"}')
         total += failures

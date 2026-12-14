@@ -225,6 +225,15 @@ A pull request still runs its own parity job when it changes a harness script, a
 decided, which builds, signs and publishes it. It starts after every green `checks` or `parity-main` run of a push to
 main, every 10 minutes (so a batch waiting for merges to settle goes out without another merge), and by hand.
 
+In this repository, `.github/workflows/release.yml` is also runnable by hand (Actions → Build and Release
+CxW Rust System → Run workflow): pick the Minecraft version (`26.3`, `26.4` or `1.21.11`) and platform
+(`all`, `windows`, `linux` or `macos`). The `plan` job fails the run unless the picked version is the one
+`research-lock.json` pins on the ref being built — so `26.4` runs from its port branch and `1.21.11` from
+its own, never relabelled. Assets are `CxW-Rust-System-<os>-<arch>-mc<version>.zip` with `SHA256SUMS.txt`;
+a GitHub Release is created only for a `v*` tag push or when `create_release` is set with a `release_tag`.
+The zip carries the game and `cxw-rust-prepare` binaries for that OS plus `research-lock.json`; players
+prepare game files from their own official launcher copy.
+
 The Nightly is built and published by `nightly build` alone, with the mod SDK of its commit ([Mod SDK](#mod-sdk)).
 
 ```mermaid
@@ -381,7 +390,7 @@ commits) since the commit the published Nightly was built on:
 
 - A pull request counts when it changed what players run: `crates/` (not `examples/`, `tests/`, `benches/`),
   `xtask/`, `packaging/`, `Cargo.toml`, `Cargo.lock`, `research-lock.json`, or an exporter `cxw-rust-prepare`
-  compiles (the `mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/*.java` files its sources name). Markdown never
+  compiles (the `mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/*.java` files its sources name). Markdown never
   counts.
 - It goes in batches, so players get a few Nightlies a day rather than one per merge: once 5 pull requests count
   and the newest of them merged at least 5 minutes ago (a wave of merges becomes one Nightly), or once the oldest has

@@ -22,7 +22,7 @@ def main():
     paths = ['crates/cxw-rust-client/src/entity_nbt.rs',
              'crates/cxw-rust-client/src/game/mobs/creatures/mod.rs',
              'crates/cxw-rust-client/examples/probe/conversion_tags_fixture.rs',
-             'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaConversionTagsOracle.java',
+             'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaConversionTagsOracle.java',
              'tools/test_conversion_tags_parity.py']
     sources = [lab.ROOT / p for p in paths]
     hashes = base.source_hashes(sources)

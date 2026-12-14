@@ -66,7 +66,7 @@ fn send_native_nearby(
     }) {
         // A vanilla client cannot decode a native mod's particle id; see
         // `Particle::cxw_rust_only`.
-        if cxw_rust_only && !guest.is_horizon() {
+        if cxw_rust_only && !guest.is_cxw_rust_system() {
             continue;
         }
         guest.sender.send(packet.clone());
@@ -225,7 +225,7 @@ pub(super) fn send_hub_level_particles(
         randomization: 0,
     });
     for g in hub.guests.iter().filter(|g| hub.here(g)) {
-        if cxw_rust_only && !g.is_horizon() {
+        if cxw_rust_only && !g.is_cxw_rust_system() {
             continue;
         }
         // ServerLevel compares the player's block centre, strictly within 32.

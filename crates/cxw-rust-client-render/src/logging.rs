@@ -791,7 +791,7 @@ mod tests {
             floods: Mutex::new(Floods::default()),
         };
         for (target, level, message) in [
-            ("meridian_horizon::save", log::Level::Warn, "save failed"),
+            ("meridian_test::save", log::Level::Warn, "save failed"),
             ("meridian_core::map", log::Level::Info, "map opened"),
             ("wgpu_core::device", log::Level::Error, "device lost"),
             ("meridian_core::map", log::Level::Debug, "debug detail"),
@@ -811,7 +811,7 @@ mod tests {
         let text = fs::read_to_string(dir.join("latest.log")).unwrap();
         fs::remove_dir_all(&dir).unwrap();
         assert!(
-            text.contains("[meridian_horizon::save] save failed"),
+            text.contains("[meridian_test::save] save failed"),
             "{text}"
         );
         assert!(text.contains("[meridian_core::map] map opened"), "{text}");

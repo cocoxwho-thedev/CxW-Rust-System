@@ -1192,7 +1192,7 @@
   "cxw.perf.open_failed": "Could not open the profile: %s. %s",
   "cxw.perf.not_found": "No saved profile named %s.",
   "cxw.perf.error": "Profiler: %s",
-  "cxw.perf.not_horizon": "this server isn't running CxW Rust System",
+  "cxw.perf.not_cxw_rust_system": "this server isn't running CxW Rust System",
   "cxw.perf.denied": "a server profile needs operator level 4",
   "cxw.perf.already_running": "the server is already running a profile",
   "cxw.perf.not_running": "no server profile of yours is running",

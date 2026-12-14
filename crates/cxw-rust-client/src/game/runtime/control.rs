@@ -2144,7 +2144,7 @@ mod tests {
     }
 
     #[test]
-    fn a_shader_packs_passes_sit_beside_horizons_own_and_only_while_timed() {
+    fn a_shader_packs_passes_sit_beside_cxw_rust_systems_own_and_only_while_timed() {
         let times = |names: &[(&str, f32)]| -> Vec<(String, f32)> {
             names.iter().map(|&(n, ms)| (n.to_owned(), ms)).collect()
         };

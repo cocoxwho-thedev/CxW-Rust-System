@@ -37,7 +37,7 @@ def main():
         'crates/cxw-rust-client/src/mobs.rs',
         'crates/cxw-rust-client/examples/probe/main.rs',
         'crates/cxw-rust-client/examples/probe/allay_interaction_fixture.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaAllayInteractionStateOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaAllayInteractionStateOracle.java',
     ]
     sources = [lab.ROOT / p for p in paths]
     hashes = h.base.source_hashes(sources)

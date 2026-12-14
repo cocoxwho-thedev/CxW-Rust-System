@@ -118,7 +118,7 @@ def main():
     for label, lines in (('vanilla', vanilla), ('cxw_rust', cxw_rust)):
         (build / f'{label}.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     if vanilla != cxw_rust:
-        raise AssertionError('differs from vanilla:\nvanilla:\n' + '\n'.join(vanilla) + '\nhorizon:\n' + '\n'.join(cxw_rust))
+        raise AssertionError('differs from vanilla:\nvanilla:\n' + '\n'.join(vanilla) + '\ncxw_rust:\n' + '\n'.join(cxw_rust))
     print(f'mob shot join tick: {len(vanilla)} lines identical')
 
 

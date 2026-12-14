@@ -30,8 +30,8 @@ class GeometryRunnerTests(unittest.TestCase):
         # Turned on from the environment (JDK_JAVA_OPTIONS=@file, whose content the oracle folder's digest can't see),
         # `generate` would exit 0 without inputs.txt and leave the last run's corpus to be compared.
         command = collision.oracle_command("classes", "generate", Path("folder"))
-        self.assertIn("-Dhorizon.prepare.reuse=false", command)
-        self.assertLess(command.index("-Dhorizon.prepare.reuse=false"), command.index("dev.cxwrustlab.parity.VanillaCollisionOracle"))
+        self.assertIn("-Dcxw.prepare.reuse=false", command)
+        self.assertLess(command.index("-Dcxw.prepare.reuse=false"), command.index("dev.cxwrustlab.parity.VanillaCollisionOracle"))
 
     def test_geometry_inputs_are_repeatable_and_include_ieee_boundaries(self):
         commands = list(geometry.corpus())

@@ -39,7 +39,7 @@ def main():
         'crates/cxw-rust-protocol/src/buf.rs',
         'crates/cxw-rust-client/examples/probe/main.rs',
         'crates/cxw-rust-client/examples/probe/late_entity_pair_fixture.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaLateEntityPairOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaLateEntityPairOracle.java',
     ]
     sources = [lab.ROOT / p for p in paths]
     hashes = h.base.source_hashes(sources)

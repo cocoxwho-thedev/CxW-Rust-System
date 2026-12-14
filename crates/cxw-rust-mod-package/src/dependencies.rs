@@ -154,7 +154,7 @@ fn parse(owner: &str, value: Option<&toml::Value>) -> Result<Vec<Dependency>, Er
         return Ok(Vec::new());
     };
     let manifest = format!(
-        "id='test'\nname='Test'\nversion='1'\napi='0.2'\ncapabilities=['registries']\n{}\n[native]\ngame='26.3'\nhorizon='{}'\nmixins='{}'\n",
+        "id='test'\nname='Test'\nversion='1'\napi='0.2'\ncapabilities=['registries']\n{}\n[native]\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'\n",
         toml::to_string(&toml::Table::from_iter([(
             "dependencies".into(),
             value.clone()
@@ -986,7 +986,7 @@ mod tests {
         let code = manifest(
             "other",
             &format!(
-                "[native]\ngame='26.3'\nhorizon='{}'\nmixins='{}'",
+                "[native]\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'",
                 "a".repeat(40),
                 "b".repeat(40)
             ),
