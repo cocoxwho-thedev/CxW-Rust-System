@@ -242,7 +242,7 @@ def main():
     lock, jars, libraries = base.verify_artifacts()
     build = lab.LOCAL / NAME
     build.mkdir(parents=True, exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/KnockbackClient.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/KnockbackClient.java'
     classes = build / 'classes'
     shutil.rmtree(classes, ignore_errors=True)
     classes.mkdir()
@@ -271,7 +271,7 @@ def main():
             raise AssertionError(f'{case}: vanilla recorded no health or failed: {want}')
         if want != got:
             differ.append(f'{case}:\n' + '\n'.join(difflib.unified_diff(want, got, 'vanilla', 'cxw_rust', n=1, lineterm=''))
-                          + f'\nvanilla {vanilla_details.get(case)}\nhorizon {cxw_rust_details.get(case)}')
+                          + f'\nvanilla {vanilla_details.get(case)}\ncxw_rust {cxw_rust_details.get(case)}')
     if differ:
         raise AssertionError(f'{len(differ)} cases differ:\n' + '\n'.join(differ)[:8000])
     print(f'bed explosion: {len(CASES)} of {len(CASES)} cases identical')

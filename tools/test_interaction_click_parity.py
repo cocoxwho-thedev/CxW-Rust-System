@@ -49,7 +49,7 @@ def main():
         'crates/cxw-rust-client/src/game/items/item_actions.rs',
         'crates/cxw-rust-client/src/game/items/interactions.rs',
         'crates/cxw-rust-client/src/game/items/interaction_click_parity_tests.rs',
-        f'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/{ORACLE}.java')]
+        f'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/{ORACLE}.java')]
     hashes = base.source_hashes(sources)
     classes, dependencies, _ = harness.compile_oracle(
         build, ORACLE, jars, baking.client_libraries(), lock['minecraft']['java_major'])

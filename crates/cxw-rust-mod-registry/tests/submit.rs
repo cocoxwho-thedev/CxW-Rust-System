@@ -354,7 +354,7 @@ impl Client {
         form: &Value,
         file: Option<&[u8]>,
     ) -> (StatusCode, Value) {
-        let boundary = "XhorizonX";
+        let boundary = "XcxwRustX";
         let mut body = format!(
             "--{boundary}\r\nContent-Disposition: form-data; name=\"entry\"\r\n\r\n{form}\r\n"
         )

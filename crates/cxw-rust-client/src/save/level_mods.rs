@@ -86,7 +86,7 @@ pub(super) fn write(data: &mut Tag) {
     if let Some(mods) = loaded() {
         write_list(data, &mods);
     }
-    write_horizon(data, had_saved_list);
+    write_cxw_rust_system(data, had_saved_list);
 }
 
 /// `write` with the list given. An empty list is omitted so unmodded saves do not
@@ -256,7 +256,7 @@ pub fn cxw_rust_records(root: &Tag) -> CxwRustRecords {
 /// content mods and block namespaces once startup said them (left as they are before), and this
 /// build's commit (removed when the build does not know it, so the marker never names an
 /// earlier build than the last one to save).
-fn write_horizon(root: &mut Tag, had_saved_list: bool) {
+fn write_cxw_rust_system(root: &mut Tag, had_saved_list: bool) {
     write_with_preserved(
         root,
         content_mods().as_deref(),

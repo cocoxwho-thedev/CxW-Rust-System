@@ -298,7 +298,7 @@ class PackingTests(unittest.TestCase):
 
     def test_a_folder_that_only_starts_like_a_local_one_is_no_path_to_it(self):
         files = self.files()
-        files["crates/core/src/lib.rs"] = b'// see /home/dev/cxw-rust-site and /home/dev/horizons\n'
+        files["crates/core/src/lib.rs"] = b'// see /home/dev/cxw-rust-site and /home/dev/cxw-rust-systems\n'
         self.assertEqual(len(self.check(files)), len(files))
         for named in (b'"/home/dev/cxw_rust"', b"/home/dev/cxw_rust/crates/x.rs", b"/home/dev/cxw_rust\n"):
             with self.subTest(named):

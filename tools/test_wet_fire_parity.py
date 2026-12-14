@@ -55,7 +55,7 @@ def main():
     classes = build / "classes"
     classes.mkdir(exist_ok=True)
     dependencies = os.pathsep.join(map(str, [jars["server"], *libraries]))
-    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaWetFireOracle.java"
+    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaWetFireOracle.java"
     sources = [Path(__file__), source, lab.ROOT / "crates/cxw-rust-client/src/mobs/ai.rs",
                lab.ROOT / "crates/cxw-rust-client/src/mobs/wet_fire_tests.rs"]
     hashes = base.source_hashes(sources)

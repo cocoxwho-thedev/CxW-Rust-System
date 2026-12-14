@@ -113,7 +113,7 @@ def main():
         cases += list(contact_cases(facts))
     inputs = build / 'cases.jsonl'
     inputs.write_text(''.join(json.dumps(c) + '\n' for c in cases), encoding='utf-8')
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaFallingBlockOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaFallingBlockOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'tools/test_rust_parity.py', lab.ROOT / 'tools/lab.py',
                lab.ROOT / 'tools/block_update_harness.py', lab.ROOT / 'tools/test_dispenser_parity.py',
                lab.ROOT / 'crates/cxw-rust-client/examples/probe/falling_block_fixture.rs',

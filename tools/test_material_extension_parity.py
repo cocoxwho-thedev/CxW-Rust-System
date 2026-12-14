@@ -59,7 +59,7 @@ def main():
     biomes=biome.biome_resources(jars['server'])
     if not biomes or biomes!=biome.biome_resources(jars['client']):raise ValueError('reference biome resources differ')
     for name,data in [('noises',noises),('biomes',biomes)]:(build/(name+'.json')).write_text(json.dumps(data,separators=(',',':')),encoding='utf-8')
-    folder=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity';oracles=[folder/(name+'.java') for name in ['VanillaMaterialExtensionOracle','VanillaBiomeTemperatureOracle']]
+    folder=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity';oracles=[folder/(name+'.java') for name in ['VanillaMaterialExtensionOracle','VanillaBiomeTemperatureOracle']]
     sources=[*oracles,Path(__file__),*[lab.ROOT/'tools'/name for name in ['test_biome_temperature_parity.py','test_worldgen_parity.py','test_rust_parity.py','lab.py']],lab.ROOT/'Cargo.toml',lab.ROOT/'Cargo.lock',lab.ROOT/'crates/cxw-rust-core/Cargo.toml',lab.ROOT/'crates/cxw-rust-world/Cargo.toml',*sorted((lab.ROOT/'crates/cxw-rust-core/src').rglob('*.rs')),*sorted((lab.ROOT/'crates/cxw-rust-world/src').rglob('*.rs')),lab.ROOT/'crates/cxw-rust-world/examples/probe/material_extension_fixture.rs']
     tested_sources=base.source_hashes(sources);fixtures=list(corpus(biomes));inputs=build/'inputs.txt';inputs.write_text(''.join(json.dumps(f,separators=(',',':'))+'\n' for f in fixtures),encoding='utf-8')
     fixture_paths=[inputs,build/'noises.json',build/'biomes.json'];tested_fixtures=base.source_hashes(fixture_paths);classes=build/'classes';classes.mkdir(exist_ok=True)

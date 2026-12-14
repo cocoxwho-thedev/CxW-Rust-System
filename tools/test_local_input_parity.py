@@ -34,7 +34,7 @@ def main():
     lock,jars,_=base.verify_artifacts();libraries=baking.client_libraries()
     build=lab.LOCAL/'rust-local-input';build.mkdir(exist_ok=True)
     report=build/'report.json';report.unlink(missing_ok=True)
-    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaLocalInputOracle.java'
+    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaLocalInputOracle.java'
     sources=[Path(__file__),lab.ROOT/'tools/test_rust_parity.py',lab.ROOT/'tools/test_model_baking_parity.py',lab.ROOT/'tools/lab.py',oracle,lab.ROOT/'Cargo.toml',lab.ROOT/'Cargo.lock',lab.ROOT/'crates/cxw-rust-client/Cargo.toml',lab.ROOT/'crates/cxw-rust-client-input/src/input.rs',lab.ROOT/'crates/cxw-rust-client/src/lib.rs',lab.ROOT/'crates/cxw-rust-client/examples/probe/input_probe.rs']
     tested=base.source_hashes(sources)
     def run(command,name):

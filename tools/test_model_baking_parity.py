@@ -74,7 +74,7 @@ def main():
     lock, jars, libraries = base.verify_artifacts()
     build = lab.LOCAL / 'rust-model-baking-parity'; build.mkdir(parents=True, exist_ok=True)
     report_path = build / 'report.json'; report_path.unlink(missing_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaModelBakingOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaModelBakingOracle.java'
     helper = oracle.with_name('VanillaCuboidModelOracle.java')
     crate = lab.ROOT / 'crates/cxw-rust-assets'
     sources = [oracle, helper, Path(__file__), lab.ROOT / 'tools/test_cuboid_model_parity.py', lab.ROOT / 'tools/test_model_resolution_parity.py',

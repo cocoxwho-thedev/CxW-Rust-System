@@ -52,9 +52,9 @@ def main():
         'crates/cxw-rust-client/src/game/entities/explosion.rs',
         'crates/cxw-rust-client/src/game.rs',
         'crates/cxw-rust-client/src/game/modding/native_entity_refs.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaVehicleContainerOracle.java',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaExplosionItemsOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaVehicleContainerOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaExplosionItemsOracle.java',
         'tools/test_explosion_items_parity.py')]
     source_hashes = base.source_hashes(source_paths)
     try:
@@ -68,7 +68,7 @@ def main():
         classes = work / 'classes'
         classes.mkdir(exist_ok=True)
         sources = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
-        package = sources / 'dev/horizonlab/parity'
+        package = sources / 'dev/cxwrustlab/parity'
         dependencies = os.pathsep.join(map(str, [jars['client'], *baking.client_libraries()]))
 
         def run(command, name):

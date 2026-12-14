@@ -69,7 +69,7 @@ def main():
     inputs = build / 'cases.jsonl'
     inputs.write_text(f'#resources {resources}\n' + ''.join(json.dumps(c) + '\n' for c in all_cases),
                       encoding='utf-8')
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaEnchantDurabilityOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaEnchantDurabilityOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'tools/test_rust_parity.py', lab.ROOT / 'tools/lab.py',
                lab.ROOT / 'crates/cxw-rust-client/examples/probe/enchant_durability_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-items/src/enchant.rs',

@@ -190,11 +190,11 @@ def main():
         classes = out/'classes'
         classes.mkdir()
         cp = os.pathsep.join(map(str, [jars['server'], *libraries]))
-        oracle = lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaCommandExecOracle.java'
+        oracle = lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaCommandExecOracle.java'
         run(['javac', '--release', lock['minecraft']['java_major'], '-proc:none', '-cp', cp, '-d', classes, oracle], 'javac')
         vanilla = out/'vanilla'
         vanilla.mkdir()
-        run(['java', '-XX:ActiveProcessorCount=2', '-Xmx3G', '-Dhorizon.parity.flat=true', '-Duser.timezone=UTC', '-cp', str(classes)+os.pathsep+cp,
+        run(['java', '-XX:ActiveProcessorCount=2', '-Xmx3G', '-Dcxw.parity.flat=true', '-Duser.timezone=UTC', '-cp', str(classes)+os.pathsep+cp,
              'dev.cxwrustlab.parity.VanillaCommandExecOracle', vanilla/'universe', script, out/'java.jsonl', 1], 'java', cwd=vanilla)
         shutil.copyfile(vanilla/'universe/harness/data/minecraft/world_gen_settings.dat', out/'world_gen_settings.dat')
     java = [json.loads(line) for line in (out/'java.jsonl').read_text().splitlines()]

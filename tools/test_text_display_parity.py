@@ -28,7 +28,7 @@ def main():
     fixtures.write_text(''.join(json.dumps(c, ensure_ascii=False) + '\n' for c in cases))
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
-    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaTextDisplayOracle.java'
+    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaTextDisplayOracle.java'
     sources = [Path(__file__).resolve(), source,
         lab.ROOT / 'crates/cxw-rust-client/src/text_display.rs',
         lab.ROOT / 'crates/cxw-rust-protocol/src/entity_data.rs', lab.ROOT / 'Cargo.lock']

@@ -72,7 +72,7 @@
             startupWMClass = "cxw-rust-launcher";
           };
 
-          horizonLauncher = pkgs.buildFHSEnv {
+          cxwRustLauncher = pkgs.buildFHSEnv {
             inherit pname version;
 
             targetPkgs = pkgs: with pkgs; [
@@ -143,8 +143,8 @@
             };
           };
         in {
-          cxw-rust-launcher = horizonLauncher;
-          default = horizonLauncher;
+          cxw-rust-launcher = cxwRustLauncher;
+          default = cxwRustLauncher;
         })
       );
 

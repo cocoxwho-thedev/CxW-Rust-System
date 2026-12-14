@@ -47,7 +47,7 @@ impl Fixture {
         String::from_utf8(output.stderr).unwrap()
     }
     fn manifest(&self) {
-        fs::write(self.0.join("cxw-rust-mod.toml"), format!("id='example'\nname='Test'\nversion='1.0.0'\napi='0.2'\ncapabilities=['registries']\n[native]\ngame='26.3'\nhorizon='{}'\nmixins='{}'\n", "a".repeat(40), "b".repeat(40))).unwrap();
+        fs::write(self.0.join("cxw-rust-mod.toml"), format!("id='example'\nname='Test'\nversion='1.0.0'\napi='0.2'\ncapabilities=['registries']\n[native]\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'\n", "a".repeat(40), "b".repeat(40))).unwrap();
     }
 }
 impl Drop for Fixture {

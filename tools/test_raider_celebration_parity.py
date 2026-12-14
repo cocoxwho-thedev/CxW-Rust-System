@@ -39,7 +39,7 @@ def main():
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/raider.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/lan/entity.rs',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaRaiderCelebrationOracle.java']
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaRaiderCelebrationOracle.java']
     hashes = base.source_hashes(sources)
     rows = list(cases())
     inputs = build / 'inputs.txt'

@@ -20,7 +20,7 @@ def main():
     cp = os.pathsep.join(map(str, [jars['client'], jars['server'], *libraries]))
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaTextDisplayTransformOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaTextDisplayTransformOracle.java'
     sources = [oracle, lab.ROOT/'crates/cxw-rust-client/src/text_display.rs',
         lab.ROOT/'crates/cxw-rust-client/src/game/entities/text_displays.rs']
     tested = base.source_hashes(sources)

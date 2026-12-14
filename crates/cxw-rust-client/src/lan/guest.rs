@@ -1227,7 +1227,7 @@ impl Guest {
     }
     /// Its client's `minecraft:brand` is CxW Rust System's: it reads the protocol's
     /// extensions, such as a native mod's particle (`Particle::cxw_rust_only`).
-    pub fn is_horizon(&self) -> bool {
+    pub fn is_cxw_rust_system(&self) -> bool {
         self.brand == "cxw_rust"
     }
     /// `updateFallFlying` ends the glide (`glide_end_unsent`: its end reaches the client a tick later).

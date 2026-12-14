@@ -93,7 +93,7 @@ def main():
     if args.prepare:
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaEffectSyncOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaEffectSyncOracle.java'
     helper = oracle.with_name('VanillaEffectParticlesOracle.java')
     sources = [oracle, helper, Path(__file__),
                lab.ROOT / 'tools/test_rust_parity.py', lab.ROOT / 'tools/lab.py',

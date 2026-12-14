@@ -244,7 +244,7 @@ def main():
     classes.mkdir(exist_ok=True)
     deps = os.pathsep.join(map(str, [jars['server'], *libraries]))
     java_root = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
-    oracle = java_root / 'dev/horizonlab/parity/VanillaRedstoneCatalogOracle.java'
+    oracle = java_root / 'dev/cxwrustlab/parity/VanillaRedstoneCatalogOracle.java'
     started = time.time()
     run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none', '-nowarn', '-sourcepath', str(java_root),
               '-cp', deps, '-d', str(classes), str(oracle)], args.full)

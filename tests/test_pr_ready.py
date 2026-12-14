@@ -616,7 +616,7 @@ class PrReadyTests(unittest.TestCase):
 
     def test_scope_warns_on_size_and_mixed_areas(self):
         self.assertEqual(pr_ready.scope_warnings({"crates/cxw-rust-client/src/game.rs", "tools/test_food_parity.py",
-                                                  "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/X.java",
+                                                  "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/X.java",
                                                   "docs/native-client.md"}, 120), [])
         self.assertEqual(pr_ready.scope_warnings({"crates/cxw-rust-theme/src/lib.rs", "launcher/src/theme.rs"}, 10), [])
         warnings = pr_ready.scope_warnings({"crates/cxw-rust-client/src/game.rs", "launcher/src/main.rs",
@@ -770,7 +770,7 @@ class PrReadyTests(unittest.TestCase):
         code = {"crates/cxw-rust-world/src/food.rs"}
         self.assertFalse(pr_ready.runs_parity(code))
         for path in ("tools/test_food_parity.py", "tools/parity.py", "tools/lab.py", "tools/parity_hosts.json",
-                     "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaFoodOracle.java",
+                     "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaFoodOracle.java",
                      "crates/cxw-rust-world/examples/food_probe.rs", "crates/cxw-rust-client/src/game/sculk_fixture.rs",
                      ".github/workflows/parity-main.yml"):
             with self.subTest(path=path):

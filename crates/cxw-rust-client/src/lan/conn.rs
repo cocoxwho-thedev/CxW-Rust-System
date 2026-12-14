@@ -2088,7 +2088,7 @@ fn configure(
     // Custom component and statistic IDs need CxW Rust System's registry check.
     // Operators may require CxW Rust System clients without either extension.
     if brand != "cxw_rust"
-        && (shared.config.cxw_rust_clients_only || crate::content_identity::requires_horizon())
+        && (shared.config.cxw_rust_clients_only || crate::content_identity::requires_cxw_rust_system())
     {
         let text = if shared.config.cxw_rust_clients_only {
             super::CXW_RUST_CLIENTS_ONLY_REASON

@@ -29,7 +29,7 @@ def main():
     if not (resources / 'movement-properties.nbt').is_file():
         raise RuntimeError('Prepared resources required: set CXW_RUST_TEST_RESOURCES')
     sources = [Path(__file__).resolve(),
-        lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSourceSilenceOracle.java',
+        lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSourceSilenceOracle.java',
         *[lab.ROOT / 'crates/cxw-rust-client/src' / p for p in (
             'game.rs', 'mobs.rs', 'mobs/hostile.rs', 'mobs/wither.rs', 'mobs/sulfur_cube.rs',
             'game/entities/explosion.rs', 'game/entities/tnt.rs', 'game/items/potions.rs', 'game/world/persist.rs',

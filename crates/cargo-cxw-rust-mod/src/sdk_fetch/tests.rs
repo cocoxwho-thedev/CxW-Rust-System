@@ -307,7 +307,7 @@ fn the_pin_is_the_native_tables_or_the_cargo_metadata() {
     let other = "89abcdef0123456789abcdef0123456789abcdef";
     write(
         MANIFEST,
-        &format!("{header}[native]\ngame='26.3'\nhorizon='{BUILD}'\nmixins='{BUILD}'\n"),
+        &format!("{header}[native]\ngame='26.3'\ncxw_rust='{BUILD}'\nmixins='{BUILD}'\n"),
     );
     fs::create_dir_all(project.path().join(DIR)).unwrap();
     repin(project.path(), other).unwrap();

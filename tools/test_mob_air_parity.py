@@ -44,7 +44,7 @@ def main():
                lab.ROOT / 'crates/cxw-rust-client/src/game/network/remote_mob_data.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/lan/entity.rs',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaMobAirOracle.java']
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaMobAirOracle.java']
     hashes = base.source_hashes(sources)
     rows = list(cases())
     inputs = build / 'inputs.txt'

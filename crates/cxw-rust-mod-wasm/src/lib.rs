@@ -1333,7 +1333,7 @@ mod mixed_install_tests {
         std::fs::write(
             library.join("cxw-rust-mod.toml"),
             format!(
-                "{}[native]\ngame='26.3'\nhorizon='{}'\nmixins='{}'\n",
+                "{}[native]\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'\n",
                 header("lib"),
                 "a".repeat(40),
                 "b".repeat(40)

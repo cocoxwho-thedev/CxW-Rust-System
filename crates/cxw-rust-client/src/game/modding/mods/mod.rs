@@ -3090,7 +3090,7 @@ mod tests {
             );
             if native {
                 text.push_str(&format!(
-                    "[native]\ngame='26.3'\nhorizon='{}'\nmixins='{}'\n",
+                    "[native]\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'\n",
                     "a".repeat(40),
                     "b".repeat(40)
                 ));

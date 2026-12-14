@@ -87,7 +87,7 @@ mod tests {
         fn package(&self, id: &str) -> PathBuf {
             let dir = self.0.join(NATIVE_DIR).join(id);
             fs::create_dir_all(dir.join("src")).unwrap();
-            fs::write(dir.join("cxw-rust-mod.toml"), format!("id='{id}'\nname='{id}'\nversion='1.2.3'\napi='0.2'\ncapabilities=['registries']\n[native]\ngame='26.3'\nhorizon='{}'\nmixins='{}'\n", "a".repeat(40), "b".repeat(40))).unwrap();
+            fs::write(dir.join("cxw-rust-mod.toml"), format!("id='{id}'\nname='{id}'\nversion='1.2.3'\napi='0.2'\ncapabilities=['registries']\n[native]\ngame='26.3'\ncxw_rust='{}'\nmixins='{}'\n", "a".repeat(40), "b".repeat(40))).unwrap();
             fs::write(
                 dir.join("Cargo.toml"),
                 "[package]\nname='different_crate'\nversion='9.9.9'\n",

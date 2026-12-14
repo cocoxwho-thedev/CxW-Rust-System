@@ -50,7 +50,7 @@ def main():
                lab.ROOT / 'crates/cxw-rust-client-render/Cargo.toml',
                *sorted((lab.ROOT / 'crates/cxw-rust-client-render/src').rglob('*')),
                *sorted((lab.ROOT / 'crates/cxw-rust-assets/src').rglob('*.rs'))]
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaGallerySelectionOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaGallerySelectionOracle.java'
     helper = oracle.with_name('VanillaCuboidModelOracle.java')
     heightmap = oracle.with_name('VanillaHeightmapOracle.java')
     sources += [oracle, helper, heightmap, lab.ROOT/'tools/test_model_baking_parity.py', lab.ROOT/'tools/test_rust_parity.py', lab.ROOT/'tools/lab.py', lab.ROOT/'tools/prepare_native_client.py']

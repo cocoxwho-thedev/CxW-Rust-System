@@ -276,7 +276,7 @@ mod tests {
     }
 
     #[test]
-    fn horizons_replies_keep_nested_translation_components() {
+    fn cxw_rust_system_replies_keep_nested_translation_components() {
         let reply = Reply::translated(
             "cxw.moderation.muted",
             &[

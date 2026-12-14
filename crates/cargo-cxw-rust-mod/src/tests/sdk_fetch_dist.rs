@@ -322,7 +322,7 @@ fn a_listed_sdk_file_must_be_the_one_the_list_pins() {
 /// On CxW Rust System's hosts only the signed releases list names a Nightly: with none, `nightly` is
 /// refused rather than read from an unsigned pointer.
 #[test]
-fn a_nightly_needs_the_signed_list_on_horizons_hosts() {
+fn a_nightly_needs_the_signed_list_on_cxw_rust_system_hosts() {
     let base = Base::Dist {
         bases: vec!["http://127.0.0.1:9/{tag}/{file}".into()],
         records: PathBuf::new(),
@@ -642,7 +642,7 @@ fn a_pinned_sdk_the_built_in_roles_dont_vouch_for_is_refused() {
         project.path().join(MANIFEST),
         format!(
             "id='example'\nname='Example'\nversion='0.1.0'\napi='0.2'\ncapabilities=['registries']\n\
-             [native]\ngame='26.3'\nhorizon='{BUILD}'\nmixins='{}'\n",
+             [native]\ngame='26.3'\ncxw_rust='{BUILD}'\nmixins='{}'\n",
             "b".repeat(40)
         ),
     )

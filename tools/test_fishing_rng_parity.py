@@ -30,7 +30,7 @@ def prepare_reference(work):
     for path in (reference, casts):
         path.unlink(missing_ok=True)
     env = lab.game_env(
-        JAVA_TOOL_OPTIONS=os.environ.get("JAVA_TOOL_OPTIONS", "") + " -Dhorizon.fishingReference=true",
+        JAVA_TOOL_OPTIONS=os.environ.get("JAVA_TOOL_OPTIONS", "") + " -Dcxw.fishingReference=true",
         CXW_RUST_HOME=work / "home",
         CXW_RUST_LAUNCHER_HOME=work / "launcher",
         XDG_DATA_HOME=work / "data",
@@ -104,7 +104,7 @@ def main():
     work = Path(tempfile.mkdtemp(prefix="fishing-rng-", dir=lab.LOCAL))
     java_options = os.environ.get("JAVA_TOOL_OPTIONS", "")
     env = lab.game_env(
-        JAVA_TOOL_OPTIONS=java_options + " -Dhorizon.fishingReference=true",
+        JAVA_TOOL_OPTIONS=java_options + " -Dcxw.fishingReference=true",
         CARGO_TARGET_DIR=str(lab.cargo_target()),
         CXW_RUST_FISHING_TICK_REFERENCE=str(work / "rust-fishing-ticks.json"),
         CXW_RUST_FISHING_BOBBING_REFERENCE=str(work / "rust-fishing-bobbing.json"),
@@ -152,7 +152,7 @@ def main():
     fallback_env.pop("CXW_RUST_FISHING_BOBBING_REFERENCE", None)
     fallback_env["CXW_RUST_FISHING_FALLBACK_REFERENCE"] = str(fallback / "rust-fishing-fallback.json")
     fallback_env["CXW_RUST_FISHING_FALLBACK_FIXTURE"] = "1"
-    fallback_env["JAVA_TOOL_OPTIONS"] = java_options + " -Dhorizon.fishingFallback=true"
+    fallback_env["JAVA_TOOL_OPTIONS"] = java_options + " -Dcxw.fishingFallback=true"
     subprocess.run([sys.executable, str(lab.ROOT / "tools/test_command_exec_parity.py"),
                     "--only", "scoreboard", "--allow-gaps", "--binary", str(binary), "--work-dir", str(fallback)],
                    cwd=lab.ROOT, env=fallback_env, check=True)

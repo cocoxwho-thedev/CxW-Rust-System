@@ -29,7 +29,7 @@ except ImportError:
     import test_rust_parity as base
     import test_model_baking_parity as baking
 
-PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
 RULES = ['always', 'never', 'pushOtherTeams', 'pushOwnTeam']
 VISIBILITY = ['always', 'never', 'hideForOtherTeams', 'hideForOwnTeam']
 

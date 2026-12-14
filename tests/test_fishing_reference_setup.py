@@ -18,7 +18,7 @@ class FishingReferenceSetupTests(unittest.TestCase):
                 self.assertIn("--reference-only", command)
                 self.assertEqual(command[command.index("--only") + 1], "scoreboard")
                 self.assertNotIn("cargo", command)
-                self.assertIn("-Dhorizon.fishingReference=true", kwargs["env"]["JAVA_TOOL_OPTIONS"])
+                self.assertIn("-Dcxw.fishingReference=true", kwargs["env"]["JAVA_TOOL_OPTIONS"])
                 for key in ("CXW_RUST_HOME", "CXW_RUST_LAUNCHER_HOME", "XDG_DATA_HOME", "XDG_CONFIG_HOME"):
                     self.assertTrue(Path(kwargs["env"][key]).is_relative_to(work))
                 for name in ("fishing-reference.json", "fishing-casts-reference.json"):

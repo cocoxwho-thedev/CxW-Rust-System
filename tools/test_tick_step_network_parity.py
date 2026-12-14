@@ -96,7 +96,7 @@ def main():
     lock, build, vanilla, cxw_rust, client = net.sides('tick-step-network-parity')
     sources = [lab.ROOT / 'crates/cxw-rust-client/src/clock.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/lan/hub.rs',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/LocatorBarClient.java',
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/LocatorBarClient.java',
                lab.ROOT / 'tools/test_locator_bar_parity.py',
                lab.ROOT / 'tools/test_dedicated_server_parity.py', lab.ROOT / __file__]
     hashes = base.source_hashes(sources)

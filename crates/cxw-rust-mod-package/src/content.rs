@@ -4044,7 +4044,7 @@ capabilities = ["registries"]
     }
 
     #[test]
-    fn adds_villager_work_blocks_but_nothing_else_of_horizon() {
+    fn adds_villager_work_blocks_but_nothing_else_of_cxw_rust_system() {
         let farmer = br#"{"values": ["ruby:ruby_block"]}"#;
         let files: &[(&str, &[u8])] = &[
             ("data/ruby/cxw_rust/block/ruby_block.json", BLOCK),
@@ -4076,10 +4076,10 @@ capabilities = ["registries"]
             assert!(e.contains(expected), "{name}: {e}");
         }
         // A mod can't take the game's namespace as its id to step past the fence.
-        let as_horizon = MANIFEST_TEXT.replacen("id = \"ruby\"", "id = \"cxw_rust\"", 1);
+        let as_cxw_rust_system = MANIFEST_TEXT.replacen("id = \"ruby\"", "id = \"cxw_rust\"", 1);
         let e = hmod(
             "cxw-rust-id",
-            &as_horizon,
+            &as_cxw_rust_system,
             &[("data/cxw_rust/recipe/stone.json", b"{}")],
         )
         .unwrap_err();

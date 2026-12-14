@@ -569,7 +569,7 @@ cxw-rust-ctl profile mark NAME
   profile (...)` and `CxW Rust System: NAME's server profile saved to PATH`. The client treats a server as CxW Rust System when its brand
   is `cxw_rust`: `cxw_rust:block_registry` is only sent when content mods are loaded, so it would miss ordinary CxW Rust System
   servers. `profile server start|stop` on such a server waits for those answers (10 s for the first); a bare `profile start`
-  also sends `Start` and a refusal becomes the warning `SERVER_NOT_HORIZON`, `SERVER_DENIED` or `SERVER_ALREADY_RUNNING` in
+  also sends `Start` and a refusal becomes the warning `SERVER_NOT_CXW_RUST`, `SERVER_DENIED` or `SERVER_ALREADY_RUNNING` in
   the client's file, and `Started` leaves the mark `server_started`. The server's file follows.
   For tests only, `cxw-rust-ctl lan op NAME LEVEL` sets a connected guest's operator level on a LAN host.
 - **As built:** `Finished` carries the size of the server's file, and that many bytes follow as `Chunk` replies of at most
@@ -601,7 +601,7 @@ cxw-rust-ctl profile mark NAME
 
 1. **Is it CxW Rust System?** A CxW Rust System server sends `cxw_rust:block_registry` during configuration
    (`crates/cxw-rust-client/src/lan/conn.rs:1331`), and the client records it (`net.rs:1121`). Without it,
-   `profile server` fails with `this server isn't running CxW Rust System` (translation key `cxw_rust.perf.not_horizon`), and
+   `profile server` fails with `this server isn't running CxW Rust System` (translation key `cxw.perf.not_cxw_rust_system`), and
    `profile` with no side captures the client only, with that warning.
 2. **Request.** The client sends `Start` options on a CxW Rust System-only custom payload channel, `cxw_rust:perf`.
 3. **Permission.** The server requires operator level 4, as vanilla's `/perf` does

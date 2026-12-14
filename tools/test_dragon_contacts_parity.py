@@ -41,7 +41,7 @@ def main():
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
     source = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
-    oracle = source / 'dev/horizonlab/parity'
+    oracle = source / 'dev/cxwrustlab/parity'
     def run(command, name, timeout=240, **kwargs):
         with (build / (name + '.log')).open('w') as log:
             subprocess.run(list(map(str, command)), stdout=log,

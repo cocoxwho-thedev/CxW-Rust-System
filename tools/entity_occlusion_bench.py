@@ -165,7 +165,7 @@ if __name__ == '__main__':
         before = len(RAW)
         SHOT_INDEX = 0
         print(f'=== {mode} (release/OpenGL, 2 s per scene) ===', flush=True)
-        result = bench.run_horizon(args, 8)
+        result = bench.run_cxw_rust_system(args, 8)
         mode_raw = [summary for run_mode, summary in RAW[before:] if run_mode == mode]
         mode_out = {}
         for name in SCENE_NAMES:

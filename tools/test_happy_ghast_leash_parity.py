@@ -23,7 +23,7 @@ except ImportError:
 def main():
     work = Path(tempfile.mkdtemp(prefix="happy-ghast-leash-", dir=lab.LOCAL))
     env = game_environment(os.environ, work)
-    env["JAVA_TOOL_OPTIONS"] = env.get("JAVA_TOOL_OPTIONS", "") + " -Dhorizon.happyGhastLeashReference=true"
+    env["JAVA_TOOL_OPTIONS"] = env.get("JAVA_TOOL_OPTIONS", "") + " -Dcxw.happyGhastLeashReference=true"
     subprocess.run([sys.executable, str(lab.ROOT / "tools/test_command_exec_parity.py"),
                     "--only", "scoreboard", "--reference-only", "--work-dir", str(work)],
                    cwd=lab.ROOT, env=env, check=True)

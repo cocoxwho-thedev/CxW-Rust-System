@@ -472,7 +472,7 @@ fn wgsl_array<T>(ty: &str, items: &[T], f: impl Fn(&T) -> String) -> String {
 /// above most of them; a face in full light and one shaded and dim, whose shading and light level
 /// a lifted texel leaves.
 #[test]
-fn the_look_packs_material_stage_draws_horizons_blocks() {
+fn the_look_packs_material_stage_draws_cxw_rust_system_blocks() {
     let _gpu = super::test_gpu::lock();
     let thresholds = [0, measured_threshold(), 200];
     let sprites: Vec<([u8; 3], u8)> = TEXELS
@@ -600,7 +600,7 @@ fn the_look_packs_material_stage_draws_horizons_blocks() {
 /// plain stone, is CxW Rust System's within `TOLERANCE`. Multiplying `shaded_tint` by `lightmap`, each
 /// smoothed apart, left it 6.6 steps of 255 off, midway along the edges from the dark corner.
 #[test]
-fn an_occluded_corner_beside_a_torch_is_horizons() {
+fn an_occluded_corner_beside_a_torch_is_cxw_rust_system() {
     let _gpu = super::test_gpu::lock();
     let rows = 16;
     let stone = giving_off(emitting(0xFF80_8080, 0), 0) >> 24;
@@ -823,7 +823,7 @@ fn lit_tint_is_the_colour_cxw_rust_smooths_over_a_face() {
 /// on: every tier, a texel past every tier's window, one inside and one before them, a whole
 /// layer and one fading out, a face toward the light and one shaded, in full light and dim.
 #[test]
-fn the_look_packs_entity_stage_draws_horizons_entities() {
+fn the_look_packs_entity_stage_draws_cxw_rust_system_entities() {
     let _gpu = super::test_gpu::lock();
     let mut cases = Vec::new();
     for texel in 0..TEXELS.len() as u32 {

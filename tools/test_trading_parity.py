@@ -197,7 +197,7 @@ def main():
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
     resources = lab.RESOURCES
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaTradingOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaTradingOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'crates/cxw-rust-client/examples/probe/trading_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/merchant.rs', lab.ROOT / 'crates/cxw-rust-client/src/menu.rs']
     tested = base.source_hashes([s for s in sources if s.exists()])

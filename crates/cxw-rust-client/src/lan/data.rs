@@ -664,7 +664,7 @@ impl SyncData {
         Self::merge_damage_tags(&mut tags, resources, overlay, &builtin, &dynamic)?;
         drop(tags_step);
         let content_identity = if resources.join(crate::content_identity::MARKER).exists()
-            || crate::content_identity::requires_horizon()
+            || crate::content_identity::requires_cxw_rust_system()
         {
             Some(
                 startup::time("sync.content_identity", || {

@@ -44,13 +44,15 @@ impl Default for Settings {
     }
 }
 
-const KEYS: [&str; 6] = [
+const KEYS: [&str; 8] = [
     prefs::MINE,
     prefs::OTHERS,
     prefs::HIDE_FX,
     SOLO,
     prefs::MARKS,
     prefs::LISTED,
+    prefs::LEGACY_MARKS,
+    prefs::LEGACY_LISTED,
 ];
 
 impl Settings {
@@ -67,8 +69,8 @@ impl Settings {
             prefs::OTHERS => self.others = Others::parse(value).or(self.others),
             prefs::HIDE_FX => self.hide_fx = flag(self.hide_fx),
             SOLO => self.solo = flag(self.solo),
-            prefs::MARKS => self.marks = flag(self.marks),
-            prefs::LISTED => self.listed = flag(self.listed),
+            prefs::MARKS | prefs::LEGACY_MARKS => self.marks = flag(self.marks),
+            prefs::LISTED | prefs::LEGACY_LISTED => self.listed = flag(self.listed),
             _ => {}
         }
     }

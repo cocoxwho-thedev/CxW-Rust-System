@@ -63,7 +63,7 @@ def main():
              'crates/cxw-rust-core/src/nbt.rs', 'crates/cxw-rust-core/src/java_number.rs',
              'crates/cxw-rust-world/examples/probe/main.rs',
              'crates/cxw-rust-world/examples/probe/float_text_fixture.rs',
-             'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaFloatTextOracle.java',
+             'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaFloatTextOracle.java',
              'tools/test_float_text_parity.py']
     sources = [lab.ROOT / path for path in paths]
     hashes = base.source_hashes(sources)

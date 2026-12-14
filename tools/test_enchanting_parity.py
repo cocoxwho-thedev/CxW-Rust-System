@@ -55,7 +55,7 @@ def main():
     catalog = json.loads((resources / 'items.json').read_text())
     items = sorted((k, v.get('minecraft:max_damage', 0)) for k, v in catalog.items()
                    if 'minecraft:enchantable' in v)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaEnchantingOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaEnchantingOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'crates/cxw-rust-client/examples/probe/enchanting_fixture.rs',
                *sorted((lab.ROOT / 'crates/cxw-rust-client/src').glob('*.rs')),
                *sorted((lab.ROOT / 'crates/cxw-rust-client-render/src').glob('*.rs'))]

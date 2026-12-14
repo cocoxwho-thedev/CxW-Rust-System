@@ -97,7 +97,7 @@ in Controls, and adding one would put a non-vanilla mapping into `options.txt`.
 ### Moved to native mods
 
 The **FPS counter**, **Keystrokes**, **Zoom** and the **Minimap** are official native mods now (in
-cocoxwho-thedev/CxW-Rust-System under `native/<name>/`, [installing.md](modding/src/start/installing.md#horizons-own-mods)), with the same look and
+cocoxwho-thedev/CxW-Rust-System under `native/<name>/`, [installing.md](modding/src/start/installing.md#cxw-rust-systems-own-mods)), with the same look and
 options. Players install them from the launcher's Mods page, and the launcher builds them into the game
 ([modding/src/how-to/native-mods.md](modding/src/how-to/native-mods.md)). The game keeps
 the hook points they use (`crates/cxw-rust-client/src/game/native_hooks/`), and `cxw-rust-extras.txt` keeps the old

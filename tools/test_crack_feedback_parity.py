@@ -39,7 +39,7 @@ def main():
         'crates/cxw-rust-client/src/game/network/lan_actions/packets.rs',
         'crates/cxw-rust-client/src/game/network/lan_actions/shared.rs',
         'crates/cxw-rust-client/src/game/network/lan_actions/tests/crack_feedback_tests.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaCrackFeedbackOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaCrackFeedbackOracle.java',
         'tools/test_crack_feedback_parity.py')]
     hashes = base.source_hashes(sources)
     classes, dependencies, _ = harness.compile_oracle(

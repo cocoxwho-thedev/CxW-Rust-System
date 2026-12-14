@@ -40,7 +40,7 @@ fn refusal_text(why: Refusal) -> String {
 
 fn not_cxw_rust_text() -> String {
     cxw_rust_client::lang::get_or(
-        "cxw.perf.not_horizon",
+        "cxw.perf.not_cxw_rust_system",
         "this server isn't running CxW Rust System",
     )
 }
