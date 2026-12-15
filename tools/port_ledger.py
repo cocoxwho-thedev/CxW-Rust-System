@@ -1134,7 +1134,7 @@ def registry_aliases(sources, van):
     return out
 
 
-ORACLE_DIR = ROOT / "mods" / "cxw_rust" / "src" / "test" / "java" / "dev" / "horizonlab" / "parity"
+ORACLE_DIR = ROOT / "mods" / "cxw-rust-system" / "src" / "test" / "java" / "dev" / "cxwrustlab" / "parity"
 
 
 def harness_coverage(van, methods, fns, edges, known):

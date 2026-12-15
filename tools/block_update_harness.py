@@ -134,7 +134,7 @@ def execute(name, cases, args, facts, origin_of=None):
     dependencies = os.pathsep.join(map(str, [jars['server'], *libraries]))
     java_root = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
     run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none', '-sourcepath', str(java_root), '-nowarn',
-                    '-cp', dependencies, '-d', str(classes), str(java_root / 'dev/horizonlab/parity/VanillaBlockUpdateOracle.java')])
+                    '-cp', dependencies, '-d', str(classes), str(java_root / 'dev/cxwrustlab/parity/VanillaBlockUpdateOracle.java')])
     run(['java', '-Xmx2G', '-cp', str(classes) + os.pathsep + dependencies, 'dev.cxwrustlab.parity.VanillaBlockUpdateOracle',
                     str(resources), str(work / 'cases.jsonl'), str(work / 'native.txt')])
     run(['cargo', 'run', '-q', '--profile', 'fast', '-p', 'cxw-rust-world', '--example', 'world_probe', '--',

@@ -150,7 +150,7 @@ def main():
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
     oh.run_logged(['javac', '--release', lock['minecraft']['java_major'], '-proc:none', '-nowarn', '-cp', dependencies,
-                   '-d', classes, lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaWorldSpawnOracle.java'],
+                   '-d', classes, lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaWorldSpawnOracle.java'],
                   build, 'compile-java')
     oh.run_logged(['cargo', 'build', '--profile', 'fast', '-p', 'cxw-rust-world', '--example', 'world_probe'], build, 'compile-probe')
     all_seeds = parity_shard.shard(args.seed or seeds(args.random))

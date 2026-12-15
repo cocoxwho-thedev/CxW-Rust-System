@@ -36,7 +36,7 @@ def main():
         'crates/cxw-rust-client/src/mobs.rs',
         'crates/cxw-rust-client/examples/probe/main.rs',
         'crates/cxw-rust-client/examples/probe/sheep_dye_fixture.rs',
-        'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSheepDyeOracle.java',
+        'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSheepDyeOracle.java',
     ]
     sources = [lab.ROOT / p for p in paths]
     hashes = h.base.source_hashes(sources)

@@ -26,7 +26,7 @@ except ImportError:
     import oracle_harness as harness
     import test_model_baking_parity as baking
 
-PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
 # Glyphs of the `default` include (ascii, accented, nonlatin_european); no Unihex.
 CHARS = ('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
          ' .,:;!?\'"()[]{}<>-_+=*/\\|@#$%^&~`' 'äöüßéèêñçÅØæ' 'АБВГДабвгдΩλπ')

@@ -13,7 +13,7 @@ except ImportError:
     import test_rust_parity as base
 
 RESOURCES = lab.RESOURCES
-PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
 
 
 def work_dir(name):

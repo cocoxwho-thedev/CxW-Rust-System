@@ -315,7 +315,7 @@ def main():
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
     resources = lab.RESOURCES
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaRaidOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaRaidOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'crates/cxw-rust-client/examples/probe/raid_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/raid.rs', lab.ROOT / 'crates/cxw-rust-client/src/patrol.rs']
     tested = base.source_hashes(sources)

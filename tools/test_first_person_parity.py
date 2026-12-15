@@ -202,7 +202,7 @@ def main():
         'rust-first-person-parity', 'VanillaFirstPersonOracle', 'first_person_probe', make_cases, scope,
         sources=[lab.ROOT / 'crates/cxw-rust-client/src/first_person.rs', lab.ROOT / 'crates/cxw-rust-client/src/attack_strength.rs',
                  lab.ROOT / 'crates/cxw-rust-client-render/src/camera.rs',
-                 lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java'])
+                 lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java'])
 
 
 if __name__ == '__main__':

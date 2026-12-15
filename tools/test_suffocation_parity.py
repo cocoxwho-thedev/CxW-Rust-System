@@ -36,7 +36,7 @@ def main():
     lock, jars, libraries = base.verify_artifacts()
     build = lab.LOCAL/'rust-suffocation-parity';build.mkdir(exist_ok=True)
     report_path = build/'report.json';report_path.unlink(missing_ok=True)
-    oracle = lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSuffocationOracle.java'
+    oracle = lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSuffocationOracle.java'
     helpers = [oracle.with_name(name+'.java') for name in
                ['VanillaHeightmapOracle', 'VanillaCollisionOracle', 'VanillaBlockStateCodecOracle']]
     sources = [oracle, *helpers, Path(__file__), lab.ROOT/'tools/test_rust_parity.py',

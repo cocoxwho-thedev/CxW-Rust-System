@@ -20,7 +20,7 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     report = build / 'report.json'
     report.unlink(missing_ok=True)
-    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaMobDiscardOracle.java'
+    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaMobDiscardOracle.java'
     sources = [source, Path(__file__).resolve(),
                lab.ROOT / 'crates/cxw-rust-client/src/game/mobs/mob_discard_tests.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/game/administration/commands/mod.rs',

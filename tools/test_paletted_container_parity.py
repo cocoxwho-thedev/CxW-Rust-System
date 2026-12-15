@@ -56,7 +56,7 @@ def main():
     parser.parse_args()
     lock, jars, libraries = base.verify_artifacts()
     BUILD.mkdir(parents=True, exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaPalettedContainerOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaPalettedContainerOracle.java'
     sources = [Path(__file__), oracle, lab.ROOT / 'tools/lab.py', lab.ROOT / 'tools/test_rust_parity.py', lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock',
                lab.ROOT / 'crates/cxw-rust-core/Cargo.toml', lab.ROOT / 'crates/cxw-rust-core/examples/paletted_fixture.rs',
                *sorted((lab.ROOT / 'crates/cxw-rust-core/src').rglob('*.rs'))]

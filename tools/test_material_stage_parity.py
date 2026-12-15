@@ -109,7 +109,7 @@ def main():
         if not bundle[field] or bundle[field]!=getter(jars['client']):raise ValueError('reference '+field+' resources differ')
     counts={key:len(value) for key,value in bundle.items()};bundle['rules'].update(synthetic_rules())
     for name,value in bundle.items():(build/(name+'.json')).write_text(json.dumps(value,separators=(',',':')),encoding='utf-8')
-    folder=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity';oracles=[folder/(name+'.java') for name in ['VanillaMaterialStageOracle','VanillaMaterialConditionOracle','VanillaAnchorOracle','VanillaBiomeTemperatureOracle','VanillaHeightmapOracle','VanillaBiomeExport']]
+    folder=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity';oracles=[folder/(name+'.java') for name in ['VanillaMaterialStageOracle','VanillaMaterialConditionOracle','VanillaAnchorOracle','VanillaBiomeTemperatureOracle','VanillaHeightmapOracle','VanillaBiomeExport']]
     sources=[*oracles,Path(__file__),*[lab.ROOT/'tools'/name for name in ['test_material_condition_parity.py','test_biome_temperature_parity.py','test_worldgen_parity.py','test_rust_parity.py','lab.py']],lab.ROOT/'Cargo.toml',lab.ROOT/'Cargo.lock',lab.ROOT/'crates/cxw-rust-core/Cargo.toml',lab.ROOT/'crates/cxw-rust-world/Cargo.toml',*sorted((lab.ROOT/'crates/cxw-rust-core/src').rglob('*.rs')),*sorted((lab.ROOT/'crates/cxw-rust-world/src').rglob('*.rs')),lab.ROOT/'crates/cxw-rust-world/examples/probe/material_stage_fixture.rs']
     tested_sources=base.source_hashes(sources);classes=build/'classes';classes.mkdir(exist_ok=True)
     def run(command,name):

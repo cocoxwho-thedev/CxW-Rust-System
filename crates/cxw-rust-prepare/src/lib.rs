@@ -1,7 +1,7 @@
 //! Prepares CxW Rust System's resources from the player's own Minecraft Java Edition: imports the pinned
 //! client jar, libraries and version JSON from their official launcher install and the server
 //! jar they downloaded (each checked against research-lock.json), copies the game's assets and
-//! data, and runs the vanilla exporters (mods/cxw-rust-system/src/test/java/dev/horizonlab/parity), which
+//! data, and runs the vanilla exporters (mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity), which
 //! call Mojang's own code and so stay Java. The result, `.local/cxw-rust-system/<version>` with its
 //! `cxw-rust-resources.json` manifest, is what the game's `--resources` and the launcher read.
 //!
@@ -455,7 +455,7 @@ struct Run<'a> {
     inputs: artifacts::Inputs,
 }
 
-const PARITY: &str = "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity";
+const PARITY: &str = "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity";
 
 impl Run<'_> {
     /// Opens the next stage of `steps`.

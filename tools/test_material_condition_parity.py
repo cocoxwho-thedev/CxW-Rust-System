@@ -281,7 +281,7 @@ def main():
     resource_count=len(conditions)
     conditions.update({"cxw_rust:aa_forward":'{"type":"not","invert":"cxw_rust:zz_leaf"}',"cxw_rust:zz_leaf":'{"type":"hole"}',"cxw_rust:chain":'{"type":"not","invert":"cxw_rust:aa_forward"}',"cxw_rust:":'{"type":"steep"}'})
     (build/"conditions.json").write_text(json.dumps(conditions,separators=(",",":")),encoding="utf-8")
-    oracle=lab.ROOT/"mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaMaterialConditionOracle.java"
+    oracle=lab.ROOT/"mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaMaterialConditionOracle.java"
     anchor_oracle=oracle.with_name("VanillaAnchorOracle.java")
     biome_oracle=oracle.with_name("VanillaBiomeTemperatureOracle.java")
     sources=[oracle,anchor_oracle,biome_oracle,lab.ROOT/"tools/test_biome_temperature_parity.py",Path(__file__),lab.ROOT/"tools/test_worldgen_parity.py",lab.ROOT/"tools/test_rust_parity.py",lab.ROOT/"tools/lab.py",lab.ROOT/"Cargo.toml",lab.ROOT/"Cargo.lock",lab.ROOT/"crates/cxw-rust-core/Cargo.toml",lab.ROOT/"crates/cxw-rust-world/Cargo.toml",

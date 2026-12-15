@@ -51,7 +51,7 @@ def main():
     rust = directory / "rust"
     shutil.rmtree(rust, ignore_errors=True)
     rust.mkdir()
-    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaCollisionOracle.java"
+    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaCollisionOracle.java"
     sources = [oracle, Path(__file__).resolve(), lab.ROOT / "tools/test_rust_parity.py", lab.ROOT / "Cargo.toml", lab.ROOT / "Cargo.lock", lab.ROOT / "crates/cxw-rust-core/Cargo.toml", lab.ROOT / "crates/cxw-rust-world/Cargo.toml", *sorted((lab.ROOT / "crates/cxw-rust-core/src").rglob("*.rs")), *sorted((lab.ROOT / "crates/cxw-rust-world/src").rglob("*.rs")), lab.ROOT / "crates/cxw-rust-world/examples/probe/collision_fixture.rs"]
     tested_sources = test_rust_parity.source_hashes(sources)
     classes = directory / "classes"

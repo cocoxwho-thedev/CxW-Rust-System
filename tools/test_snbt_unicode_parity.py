@@ -78,7 +78,7 @@ def main():
              'crates/cxw-rust-world/tests/it/snbt_unicode_order.rs',
              'crates/cxw-rust-world/examples/probe/main.rs',
              'crates/cxw-rust-world/examples/probe/snbt_unicode_fixture.rs',
-             'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSnbtUnicodeOracle.java',
+             'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSnbtUnicodeOracle.java',
              'tools/test_snbt_unicode_parity.py']
     sources = [lab.ROOT / path for path in paths]
     hashes = base.source_hashes(sources)

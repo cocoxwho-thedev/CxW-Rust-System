@@ -41,7 +41,7 @@ def main():
     base = Path(tempfile.mkdtemp(prefix="run-", dir=directory))
     classes = base / "classes"
     classes.mkdir()
-    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaWorldOracle.java"
+    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaWorldOracle.java"
     sources = [oracle, Path(__file__).resolve(), lab.ROOT / "tools/test_rust_parity.py", lab.ROOT / "Cargo.toml", lab.ROOT / "Cargo.lock", lab.ROOT / "crates/cxw-rust-world/Cargo.toml",
                *sorted((lab.ROOT / "crates/cxw-rust-world").rglob("*.rs")), *sorted((lab.ROOT / "crates/cxw-rust-core/src").rglob("*.rs"))]
     tested_sources = test_rust_parity.source_hashes(sources)

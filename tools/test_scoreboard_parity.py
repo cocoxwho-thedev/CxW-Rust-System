@@ -35,7 +35,7 @@ except ImportError:
     import oracle_folders
     import test_rust_parity as base
 
-PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+PARITY = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
 COLORS = ['black', 'dark_blue', 'dark_green', 'dark_aqua', 'dark_red', 'dark_purple', 'gold', 'gray', 'dark_gray',
           'blue', 'green', 'aqua', 'red', 'light_purple', 'yellow', 'white']
 CUSTOM = ['dummy', 'trigger', 'deathCount', 'playerKillCount', 'totalKillCount', 'health', 'food', 'air', 'armor',

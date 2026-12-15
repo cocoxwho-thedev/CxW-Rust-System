@@ -46,7 +46,7 @@ def run_harness(name, oracle, example, inputs_text, extra_sources=(), java_args=
     build.mkdir(parents=True, exist_ok=True)
     report = build / 'report.json'
     report.unlink(missing_ok=True)
-    oracle_path = lab.ROOT / f'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/{oracle}.java'
+    oracle_path = lab.ROOT / f'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/{oracle}.java'
     example_path = lab.ROOT / f'crates/cxw-rust-client/examples/probe/{example}.rs'
     sources = [*COMMON_SOURCES, oracle_path, example_path, *[Path(s) for s in extra_sources]]
     tested = base.source_hashes(sources)

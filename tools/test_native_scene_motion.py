@@ -845,7 +845,7 @@ def main():
     report=build/'report.json';report.unlink(missing_ok=True)
     resources=lab.LOCAL/'cxw-rust-client'/lock['minecraft']['version']
     resource_hash=client.resource_fingerprint(resources)
-    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSceneMotionOracle.java'
+    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSceneMotionOracle.java'
     helpers=[oracle.with_name(name+'.java') for name in ['VanillaSceneCollisionOracle','VanillaRegistryCollisionScanOracle',
         'VanillaHeightmapOracle','VanillaCollisionOracle','VanillaBlockStateCodecOracle','VanillaSuffocationOracle',
         'VanillaFaceSupportOracle','VanillaEntityAttributeOracle','VanillaBlockLandingOracle','VanillaMovementRegistryOracle','VanillaDamageSourceOracle']]

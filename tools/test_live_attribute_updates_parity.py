@@ -122,7 +122,7 @@ def main():
     if args.prepare:
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaLiveAttributeUpdatesOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaLiveAttributeUpdatesOracle.java'
     helper = oracle.with_name('VanillaEntityAttributeOracle.java')
     live_helper = oracle.with_name('VanillaLiveAttributesOracle.java')
     sources = [oracle, helper, live_helper, Path(__file__),

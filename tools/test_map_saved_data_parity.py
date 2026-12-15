@@ -55,10 +55,10 @@ def main():
     inputs = out / "cases.json"
     inputs.write_text(json.dumps(cases, sort_keys=True) + "\n", encoding="utf-8")
     lock, jars, libraries = base.verify_artifacts()
-    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaMapSavedDataOracle.java"
+    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaMapSavedDataOracle.java"
     tested_sources = base.source_hashes([
         Path(__file__), source,
-        lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java",
+        lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java",
         lab.ROOT / "crates/cxw-rust-client/src/game/blocks/maps/mod.rs",
         lab.ROOT / "crates/cxw-rust-client/src/game/blocks/maps/save_tests.rs",
         lab.ROOT / "crates/cxw-rust-client/Cargo.toml",

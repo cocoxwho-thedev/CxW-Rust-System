@@ -190,7 +190,7 @@ def main():
     resources = lab.RESOURCES
     entity_types = json.loads((resources / 'entity-types.json').read_text())
     types = sorted(t for t, v in entity_types.items() if 'attributes' in v and t.split(':')[1] not in SKIPPED)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSpawnRulesOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSpawnRulesOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'crates/cxw-rust-client/examples/probe/spawn_rules_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/spawn_rules.rs']
     tested = base.source_hashes(sources)

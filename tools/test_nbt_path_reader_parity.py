@@ -48,7 +48,7 @@ def main():
     report.unlink(missing_ok=True)
     paths = ['crates/cxw-rust-client-core/src/nbt_path.rs',
              'crates/cxw-rust-client-core/examples/nbt_path_reader_probe.rs',
-             'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaNbtPathReaderOracle.java',
+             'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaNbtPathReaderOracle.java',
              'tools/test_nbt_path_reader_parity.py']
     sources = [lab.ROOT / path for path in paths]
     hashes = base.source_hashes(sources)

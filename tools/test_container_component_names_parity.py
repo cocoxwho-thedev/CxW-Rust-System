@@ -53,7 +53,7 @@ def main(argv=None):
     for name,ops in PROGRAMS:(out/(name+'-script.jsonl')).write_text(script(ops))
     receipt={'processes':[],'unknown_times':None,'restart_boundary':'same storage, separate JVM/process; official embedded server recreates PrimaryLevelData; no general metadata/player/clock claim'}
     if args.reference_only:
-        classes=out/'classes';classes.mkdir();oracle=runner.lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaCommandExecOracle.java'
+        classes=out/'classes';classes.mkdir();oracle=runner.lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaCommandExecOracle.java'
         with (out/'compile-java.log').open('w') as log:subprocess.run(['javac','--release',str(lock['minecraft']['java_major']),'-proc:none','-cp',str(jars['server'])+os.pathsep+dependency,'-d',str(classes),str(oracle)],stdout=log,stderr=subprocess.STDOUT,check=True)
         cp=os.pathsep.join([str(classes),str(jars['server']),dependency]);cwd=out/'java';cwd.mkdir();sealed={str(p.relative_to(classes)):digest(p) for p in classes.rglob('*.class')};assert sealed
     else:

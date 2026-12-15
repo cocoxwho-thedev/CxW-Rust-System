@@ -60,7 +60,7 @@ def main():
     lock,jars,libraries=base.verify_artifacts()
     build=lab.LOCAL/'rust-ground-support-parity';build.mkdir(exist_ok=True)
     report_path=build/'report.json';report_path.unlink(missing_ok=True)
-    oracle_dir=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+    oracle_dir=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
     oracles=[oracle_dir/(name+'.java') for name in ['VanillaBlockCollisionScanOracle','VanillaGroundStateOracle','VanillaFaceSupportOracle']]
     sources=[*oracles,Path(__file__),lab.ROOT/'tools/test_block_collision_scan_parity.py',lab.ROOT/'tools/test_rust_parity.py',lab.ROOT/'tools/lab.py',lab.ROOT/'Cargo.toml',lab.ROOT/'Cargo.lock']
     for crate in ['cxw-rust-core','cxw-rust-world']:sources += [lab.ROOT/'crates'/crate/'Cargo.toml',*sorted((lab.ROOT/'crates'/crate/'src').rglob('*.rs'))]

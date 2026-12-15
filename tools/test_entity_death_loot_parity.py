@@ -130,7 +130,7 @@ def main():
     resources = lab.RESOURCES
     tables = resources / 'data/minecraft/loot_table/entities'
     types = sorted('minecraft:' + p.stem for p in tables.glob('*.json') if p.stem not in SKIPPED)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaEntityDeathLootOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaEntityDeathLootOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'crates/cxw-rust-client/examples/probe/entity_death_loot_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/drops.rs', lab.ROOT / 'crates/cxw-rust-client/src/mobs/enderman.rs',
                lab.ROOT / 'crates/cxw-rust-world/src/loot.rs']

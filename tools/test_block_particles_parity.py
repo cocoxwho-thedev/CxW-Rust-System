@@ -13,7 +13,7 @@ def main():
     resources = lab.RESOURCES
     build = lab.LOCAL / "block-particles-parity"
     build.mkdir(exist_ok=True)
-    paths = [lab.ROOT / p for p in ["tools/test_block_particles_parity.py", "tools/test_breaking_model_parity.py", "tools/oracle_harness.py", "tools/lab.py", "crates/cxw-rust-client-render/src/particles.rs", "crates/cxw-rust-client/src/game.rs", "crates/cxw-rust-items/src/blocks.rs", "crates/cxw-rust-client-render/src/mesher.rs", "crates/cxw-rust-client/examples/probe/block_particles_fixture.rs", "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaBlockParticlesOracle.java", "crates/cxw-rust-core/src/random.rs", "Cargo.lock", "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaGameplayFactsExporter.java"]]
+    paths = [lab.ROOT / p for p in ["tools/test_block_particles_parity.py", "tools/test_breaking_model_parity.py", "tools/oracle_harness.py", "tools/lab.py", "crates/cxw-rust-client-render/src/particles.rs", "crates/cxw-rust-client/src/game.rs", "crates/cxw-rust-items/src/blocks.rs", "crates/cxw-rust-client-render/src/mesher.rs", "crates/cxw-rust-client/examples/probe/block_particles_fixture.rs", "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaBlockParticlesOracle.java", "crates/cxw-rust-core/src/random.rs", "Cargo.lock", "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaGameplayFactsExporter.java"]]
     tested = base.source_hashes(paths)
     rows = [dict(case=i, seed=(-1 if i % 2 else 1) * i * 987654321, **row) for i, row in enumerate(breaking.cases(resources))]
     rows[0]["seed"] = -(2**63)

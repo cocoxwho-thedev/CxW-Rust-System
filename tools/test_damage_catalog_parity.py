@@ -83,7 +83,7 @@ def main():
     build = lab.LOCAL / "rust-damage-catalog-parity"
     build.mkdir(parents=True, exist_ok=True)
     (build / "report.json").unlink(missing_ok=True)
-    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaDamageCatalogOracle.java"
+    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaDamageCatalogOracle.java"
     sources = [source, Path(__file__).resolve(),
                lab.ROOT / "crates/cxw-rust-world/examples/damage_catalog_probe.rs",
                lab.ROOT / "crates/cxw-rust-world/src/damage_source.rs",

@@ -38,9 +38,9 @@ def main():
                lab.ROOT / 'crates/cxw-rust-client/src/save.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/save/loot_tests.rs',
                lab.ROOT / 'crates/cxw-rust-client-render/src/chunk.rs',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaOpenedLootOracle.java',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaBlockUpdateOracle.java',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java']
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaOpenedLootOracle.java',
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaBlockUpdateOracle.java',
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java']
     hashes = base.source_hashes(sources)
     rows = list(cases())
     inputs = build / 'inputs.txt'
