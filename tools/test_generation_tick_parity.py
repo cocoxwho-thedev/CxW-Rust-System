@@ -91,7 +91,7 @@ def main():
     report_path = build / 'report.json'; report_path.unlink(missing_ok=True)
     if args.prepare: lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaGenerationTickOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaGenerationTickOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'tools/test_rust_parity.py', lab.ROOT / 'tools/lab.py', lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock', lab.ROOT / 'crates/cxw-rust-core/Cargo.toml',
                *sorted((lab.ROOT / 'crates/cxw-rust-core/src').rglob('*.rs')), lab.ROOT / 'crates/cxw-rust-core/examples/generation_tick_fixture.rs']
     tested_sources = base.source_hashes(sources)

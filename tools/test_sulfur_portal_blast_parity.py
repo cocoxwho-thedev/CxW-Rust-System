@@ -68,7 +68,7 @@ def main(rust_filters=("portal_blast_sulfur_cube_", "portal_arrival_effects_"), 
     build.mkdir(parents=True, exist_ok=True)
     report = build / "report.json"
     report.unlink(missing_ok=True)
-    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaSulfurPortalBlastOracle.java"
+    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaSulfurPortalBlastOracle.java"
     sources = [Path(__file__), oracle, lab.ROOT / "tools/lab.py", lab.ROOT / "tools/test_rust_parity.py",
                lab.ROOT / "Cargo.toml", lab.ROOT / "Cargo.lock", lab.ROOT / "crates/cxw-rust-client/Cargo.toml",
                lab.ROOT / "crates/cxw-rust-client/src/lib.rs",
@@ -122,7 +122,7 @@ def main(rust_filters=("portal_blast_sulfur_cube_", "portal_arrival_effects_"), 
     base.ensure_sources_unchanged(sources, hashes)
     lab.write_json(report, {"minecraft": lab.VERSION, "sources_sha256": hashes,
                            "server_jar_sha256": lab.digest(jars["server"], "sha256"),
-                           "oracle_class_sha256": lab.digest(classes / "dev/horizonlab/parity/VanillaSulfurPortalBlastOracle.class", "sha256"),
+                           "oracle_class_sha256": lab.digest(classes / "dev/cxwrustlab/parity/VanillaSulfurPortalBlastOracle.class", "sha256"),
                            "rust_binary_sha256": binary_hash,
                            "vanilla_log_sha256": lab.digest(build / "vanilla.log", "sha256"),
                            "rust_log_sha256": lab.digest(build / "rust.log", "sha256"),

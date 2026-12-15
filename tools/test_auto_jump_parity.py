@@ -121,7 +121,7 @@ def main():
     resources = lab.LOCAL / 'cxw-rust-client' / lock['minecraft']['version']
     resources_before = client.resource_fingerprint(resources)
     oracle = 'VanillaAutoJumpOracle'
-    parity = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+    parity = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
     sources = [Path(__file__).resolve(), lab.ROOT / 'tools/oracle_harness.py', lab.ROOT / 'tools/lab.py',
                parity / (oracle + '.java'), parity / 'VanillaSceneCollisionOracle.java',
                parity / 'VanillaRegistryCollisionScanOracle.java', lab.ROOT / 'Cargo.lock',

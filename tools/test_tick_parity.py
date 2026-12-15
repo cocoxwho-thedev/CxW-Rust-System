@@ -143,7 +143,7 @@ def main():
     commands = list(corpus())
     inputs = base / "inputs.txt"
     inputs.write_text("\n".join(commands) + "\n", encoding="utf-8")
-    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaTickOracle.java"
+    oracle = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaTickOracle.java"
     data_oracle = oracle.with_name("VanillaTickDataOracle.java")
     sources = [oracle, data_oracle, Path(__file__).resolve(), lab.ROOT / "tools/test_rust_parity.py", lab.ROOT / "Cargo.toml", lab.ROOT / "Cargo.lock", lab.ROOT / "crates/cxw-rust-core/Cargo.toml", lab.ROOT / "crates/cxw-rust-world/Cargo.toml", *sorted((lab.ROOT / "crates/cxw-rust-core/src").rglob("*.rs")), *sorted((lab.ROOT / "crates/cxw-rust-world/src").rglob("*.rs")), lab.ROOT / "crates/cxw-rust-world/examples/probe/tick_fixture.rs"]
     tested_sources = test_rust_parity.source_hashes(sources)

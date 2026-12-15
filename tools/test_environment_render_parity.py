@@ -71,7 +71,7 @@ def main():
     resources = lab.RESOURCES
     inputs = build / 'inputs.txt'; inputs.write_text('\n'.join(cases(resources)) + '\n')
     classes = build / 'classes'; classes.mkdir(exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaEnvironmentOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaEnvironmentOracle.java'
     deps = os.pathsep.join(map(str, libraries))
 
     def run(command, name):

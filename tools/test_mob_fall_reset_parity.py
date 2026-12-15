@@ -32,7 +32,7 @@ def main():
     report = build / 'report.json'
     report.unlink(missing_ok=True)
     java_root = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
-    oracle = java_root / 'dev/horizonlab/parity/VanillaMobFallResetOracle.java'
+    oracle = java_root / 'dev/cxwrustlab/parity/VanillaMobFallResetOracle.java'
     sources = [Path(__file__), oracle, lab.ROOT / 'tools/lab.py',
                lab.ROOT / 'tools/oracle_harness.py', lab.ROOT / 'tools/test_rust_parity.py',
                lab.ROOT / 'tools/integration_env.py', lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock',
@@ -40,8 +40,8 @@ def main():
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/ai.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/living.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/world.rs',
-               java_root / 'dev/horizonlab/parity/ParityData.java',
-               java_root / 'dev/horizonlab/parity/VanillaBlockUpdateOracle.java']
+               java_root / 'dev/cxwrustlab/parity/ParityData.java',
+               java_root / 'dev/cxwrustlab/parity/VanillaBlockUpdateOracle.java']
     hashes = base.source_hashes(sources)
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)

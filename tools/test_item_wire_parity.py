@@ -151,7 +151,7 @@ def main():
     if args.prepare:
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaItemWireOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaItemWireOracle.java'
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
 

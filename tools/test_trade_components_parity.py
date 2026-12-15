@@ -56,7 +56,7 @@ def main():
     inputs.write_text(''.join(json.dumps(c) + '\n' for c in cases), encoding='utf-8')
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaTradeComponentsOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaTradeComponentsOracle.java'
     sources = [Path(__file__), oracle,
                lab.ROOT / 'crates/cxw-rust-client/examples/probe/trade_components_probe.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/merchant.rs']

@@ -47,7 +47,7 @@ def main():
                lab.ROOT / 'crates/cxw-rust-client-render/src/sound_engine.rs',
                lab.ROOT / 'crates/cxw-rust-client/examples/probe/sound_engine_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-client/examples/probe/audio_common/mod.rs',
-               *[lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity' / (name + '.java')
+               *[lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity' / (name + '.java')
                  for name in ['VanillaSoundEngineOracle', 'VanillaSoundRig', 'VanillaSoundEventOracle']]]
     hashes = h.base.source_hashes(sources)
     resources = build / 'resources'

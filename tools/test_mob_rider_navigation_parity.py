@@ -190,7 +190,7 @@ def main():
         classes = out/'classes'
         classes.mkdir()
         cp = os.pathsep.join(map(str, [jars['server'], *libraries]))
-        oracle = lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaCommandExecOracle.java'
+        oracle = lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaCommandExecOracle.java'
         run(['javac', '--release', lock['minecraft']['java_major'], '-proc:none', '-cp', cp, '-d', classes, oracle], 'javac')
         vanilla = out/'vanilla'
         vanilla.mkdir()

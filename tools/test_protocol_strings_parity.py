@@ -66,7 +66,7 @@ def main():
     build = lab.LOCAL / 'protocol-strings-parity'
     build.mkdir(parents=True, exist_ok=True)
     (build / 'report.json').unlink(missing_ok=True)
-    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaProtocolStringsOracle.java'
+    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaProtocolStringsOracle.java'
     sources = [source, lab.ROOT / 'crates/cxw-rust-protocol/src/buf.rs',
                lab.ROOT / 'crates/cxw-rust-protocol/examples/protocol_strings_probe.rs',
                lab.ROOT / 'tools/test_protocol_strings_parity.py']

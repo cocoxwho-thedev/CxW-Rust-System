@@ -52,7 +52,7 @@ def main():
     if args.lab_root:
         lab.LOCAL = args.lab_root.resolve()
     lock, jars, libraries = base.verify_artifacts()
-    java = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+    java = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
     sources = [Path(__file__), java / 'VanillaLavaCauldronItemOracle.java', java / 'ParityData.java',
                lab.ROOT / 'crates/cxw-rust-client/src/entities.rs',
                lab.ROOT / 'crates/cxw-rust-client/examples/probe/main.rs',

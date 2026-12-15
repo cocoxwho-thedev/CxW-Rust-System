@@ -49,7 +49,7 @@ def main():
              'crates/cxw-rust-protocol/src/packets/play.rs',
              'crates/cxw-rust-protocol/examples/protocol_identifiers_probe.rs',
              'crates/cxw-rust-protocol/tests/identifier_codec.rs',
-             'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaProtocolIdentifierOracle.java',
+             'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaProtocolIdentifierOracle.java',
              'tools/test_protocol_identifiers_parity.py']
     sources = [lab.ROOT / path for path in paths]
     hashes = base.source_hashes(sources)

@@ -80,7 +80,7 @@ def main():
     lock,jars,libraries=base.verify_artifacts()
     resources=sort.biome_features(jars['server'])
     if len(resources)!=67 or resources!=sort.biome_features(jars['client']):raise ValueError('pinned biome feature resources differ')
-    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaDecorationOracle.java';helper=oracle.with_name('VanillaPlacementOracle.java')
+    oracle=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaDecorationOracle.java';helper=oracle.with_name('VanillaPlacementOracle.java')
     sources=[oracle,helper,Path(__file__),lab.ROOT/'tools/test_feature_sort_parity.py',lab.ROOT/'tools/test_rust_parity.py',lab.ROOT/'tools/lab.py',lab.ROOT/'Cargo.toml',lab.ROOT/'Cargo.lock',lab.ROOT/'crates/cxw-rust-core/Cargo.toml',lab.ROOT/'crates/cxw-rust-world/Cargo.toml',*sorted((lab.ROOT/'crates/cxw-rust-core/src').rglob('*.rs')),*sorted((lab.ROOT/'crates/cxw-rust-world/src').rglob('*.rs')),lab.ROOT/'crates/cxw-rust-world/examples/probe/decoration_fixture.rs']
     tested_sources=base.source_hashes(sources)
     fixtures=list(corpus(resources));inputs=build/'inputs.txt';inputs.write_text(''.join(json.dumps(f,separators=(',',':'))+'\n' for f in fixtures),encoding='utf-8')

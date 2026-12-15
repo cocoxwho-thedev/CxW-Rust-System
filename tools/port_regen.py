@@ -34,7 +34,7 @@ except ImportError:
 
 # Classes whose decompiled source a generator parses: (side, class).
 SOURCES = [("client", "net/minecraft/world/entity/EntityTypes")]
-PARITY = "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity"
+PARITY = "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity"
 
 
 # --- the candidate -----------------------------------------------------------------------------------------

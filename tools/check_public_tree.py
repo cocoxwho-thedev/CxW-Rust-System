@@ -44,7 +44,7 @@ def prohibited(path):
         return False
     # Original CxW Rust System mod sources may also be tracked.
     if parsed.suffix == ".java" and path.startswith(("mods/cxw-rust-system/src/", "mods/cxw-rust-system-lab/src/")):
-        return not ("/dev/horizonlab/" in path)
+        return not ("/dev/cxwrustlab/" in path)
     return (
         bool(parsed.parts and parsed.parts[0] in PRIVATE_ROOTS)
         or parsed.suffix.lower() in PRIVATE_EXTENSIONS

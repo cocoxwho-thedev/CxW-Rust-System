@@ -117,7 +117,7 @@ def main():
         lab.prepare()
     lock, jars, libraries = base.verify_artifacts()
     resources = lab.RESOURCES
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaFinalizeSpawnOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaFinalizeSpawnOracle.java'
     sources = [oracle, Path(__file__), lab.ROOT / 'crates/cxw-rust-client/examples/probe/finalize_spawn_fixture.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/mobs/finalize.rs']
     tested = base.source_hashes([s for s in sources if s.exists()])

@@ -41,7 +41,7 @@ def main():
     report.unlink(missing_ok=True)
     classes = build / 'classes'
     classes.mkdir(exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaServerPropertyNumbersOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaServerPropertyNumbersOracle.java'
     sources = [oracle, lab.ROOT / 'crates/cxw-rust-core/src/text.rs',
                lab.ROOT / 'crates/cxw-rust-server-files/src/properties.rs',
                lab.ROOT / 'crates/cxw-rust-server-files/examples/properties_numbers.rs',

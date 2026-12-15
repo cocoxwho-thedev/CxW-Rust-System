@@ -67,7 +67,7 @@ def main():
     if a.phase=='fixed' and inputs.read_bytes()!=input_bytes:
         p.error('input changed since the pinned Java oracle run')
     inputs.write_bytes(input_bytes)
-    source=root/f'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/{ORACLE}.java'
+    source=root/f'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/{ORACLE}.java'
     native=root/'crates/cxw-rust-client/src/game/items/potions.rs'
     provenance=dict(source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
                     phase=a.phase,rows=len(rows),input_sha256=sha(input_bytes),

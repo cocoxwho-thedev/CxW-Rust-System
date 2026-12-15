@@ -36,8 +36,8 @@ def main():
                lab.ROOT / 'tools/test_rust_parity.py', lab.ROOT / 'tools/integration_env.py',
                lab.ROOT / 'Cargo.toml', lab.ROOT / 'Cargo.lock',
                lab.ROOT / 'crates/cxw-rust-client/src/game/items/fishing.rs',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaBreezeHookOracle.java',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java']
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaBreezeHookOracle.java',
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java']
     hashes = base.source_hashes(sources)
     rows = list(cases())
     inputs = build / 'inputs.txt'

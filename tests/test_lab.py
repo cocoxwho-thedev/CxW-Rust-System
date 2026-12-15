@@ -179,8 +179,8 @@ class PublicationTests(unittest.TestCase):
                      "fixtures/26.3/cxw-rust-data.bin"]:
             self.assertTrue(check_public_tree.prohibited(path), path)
         for path in ["tools/lab.py", "crates/cxw-rust-core/src/lib.rs", "Cargo.lock", "docs/analysis.md",
-                     "mods/cxw-rust-system/src/main/java/dev/horizonlab/CxwRustLab.java",
-                     "mods/cxw-rust-system-lab/src/main/java/dev/horizonlab/CxwRustLab.java"]:
+                     "mods/cxw-rust-system/src/main/java/dev/cxwrustlab/CxwRustLab.java",
+                     "mods/cxw-rust-system-lab/src/main/java/dev/cxwrustlab/CxwRustLab.java"]:
             self.assertFalse(check_public_tree.prohibited(path), path)
         self.assertTrue(check_public_tree.prohibited("mods/cxw-rust-system/src/main/java/net/minecraft/Client.java"))
         for path in ["tools/JfrSummary.java", "tests/java/JfrFixture.java"]:

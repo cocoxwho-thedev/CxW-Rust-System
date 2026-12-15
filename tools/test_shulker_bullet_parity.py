@@ -66,8 +66,8 @@ def main():
                  lab.ROOT / 'crates/cxw-rust-client-render/src/collisions.rs',
                  lab.ROOT / 'crates/cxw-rust-world/src/block_collision.rs',
                  lab.ROOT / 'crates/cxw-rust-world/src/collision_context.rs',
-                 lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaBlockUpdateOracle.java',
-                 lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java'])
+                 lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaBlockUpdateOracle.java',
+                 lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java'])
 
 
 if __name__ == '__main__':

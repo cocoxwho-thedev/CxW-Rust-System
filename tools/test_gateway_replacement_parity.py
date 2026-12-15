@@ -35,7 +35,7 @@ def main():
         lab.LOCAL = args.lab_root.resolve()
         lab.GAME = lab.LOCAL / 'minecraft' / lab.VERSION
     lock, jars, libraries = base.verify_artifacts()
-    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaGatewayReplacementOracle.java'
+    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaGatewayReplacementOracle.java'
     sources = [Path(__file__), source, source.parent / 'ParityData.java', lab.ROOT / 'Cargo.lock',
                lab.ROOT / 'crates/cxw-rust-client/src/game.rs',
                lab.ROOT / 'crates/cxw-rust-client/src/game/blocks/block_entity_anims.rs',

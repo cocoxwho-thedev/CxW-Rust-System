@@ -36,7 +36,7 @@ def clients(build):
     classes=build/'classes'
     if not classes.exists():
         classes.mkdir()
-        subprocess.run(['javac','--release',str(lock['minecraft']['java_major']),'-proc:none','-nowarn','-sourcepath',str(net.lab.ROOT/'mods/cxw-rust-system/src/test/java'),'-cp',cp,'-d',str(classes),str(net.lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/LocatorBarClient.java')],check=True)
+        subprocess.run(['javac','--release',str(lock['minecraft']['java_major']),'-proc:none','-nowarn','-sourcepath',str(net.lab.ROOT/'mods/cxw-rust-system/src/test/java'),'-cp',cp,'-d',str(classes),str(net.lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/LocatorBarClient.java')],check=True)
     return ['java','-Xmx2g','-Duser.timezone=UTC','-cp',cp,'net.minecraft.server.Main','nogui'],['java','-Xmx1g','-cp',str(classes)+os.pathsep+cp,'dev.cxwrustlab.parity.LocatorBarClient']
 
 def generate(java,build):

@@ -1058,7 +1058,7 @@ def main():
     commands = list(corpus())
     inputs = build / "inputs.txt"
     inputs.write_text("\n".join(commands) + "\n", encoding="utf-8")
-    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaDensityOracle.java"
+    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaDensityOracle.java"
     sources = [source, Path(__file__), lab.ROOT / "tools/test_rust_parity.py", lab.ROOT / "tools/lab.py",
                *sorted((lab.ROOT / "crates/cxw-rust-core").rglob("*.rs")),
                lab.ROOT / "crates/cxw-rust-core/Cargo.toml", lab.ROOT / "Cargo.toml", lab.ROOT / "Cargo.lock"]

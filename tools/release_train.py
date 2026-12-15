@@ -56,7 +56,7 @@ LAUNCHER_MAX_WAIT = dt.timedelta(hours=1)
 # Kept as typed in release titles, where the clauses after the first are lowercased.
 PROPER = {"CxW Rust System", "CxW Rust System's", "Minecraft", "Mojang", "Microsoft", "Java", "Xbox", "PlayStation", "Steam", "Windows",
           "Linux", "LAN", "Kira", "Discord", "Wayland", "Hyprland", "F3", "GUI", "UI"}
-EXPORTERS = "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/"
+EXPORTERS = "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/"
 # The release line (docs/versioning.md): MAJOR.MINOR. Without the file, releases keep the tags from before 0.2.
 LINE_FILE = ROOT / ".github" / "release-line.txt"
 SEMVER = r"(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"

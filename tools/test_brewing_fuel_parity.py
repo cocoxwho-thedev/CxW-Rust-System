@@ -36,7 +36,7 @@ def main():
     inputs.write_text("".join(json.dumps(case) + "\n" for case in fixtures), encoding="utf-8")
     classes = build / "classes"
     classes.mkdir(exist_ok=True)
-    sources = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity"
+    sources = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity"
     tested_paths = [Path(__file__), sources / "ParityData.java", sources / "VanillaBrewingFuelOracle.java",
                     lab.ROOT / "crates/cxw-rust-client-render/examples/brewing_fuel_probe.rs",
                     lab.ROOT / "crates/cxw-rust-client-render/src/brewing.rs",

@@ -65,7 +65,7 @@ def main():
     counts={key:len(value) for key,value in bundle.items()}
     bundle['rules'].update({'cxw_rust:a_forward':'{"type":"condition","if_true":{"type":"hole"},"then_run":"cxw_rust:z_leaf"}','cxw_rust:z_leaf':'{"type":"block","result_state":{"id":"minecraft:oak_log","properties":{"axis":"x"}}}','cxw_rust:empty':'{"type":"sequence","sequence":[]}','cxw_rust:constant_ore':'{"type":"ore_vein","ore_block":"minecraft:copper_ore","raw_ore_block":"minecraft:raw_copper_block","filler_block":"minecraft:granite","raw_ore_chance":0.02,"density":1,"richness":0.5,"filler_gap":-1}'})
     for field,value in bundle.items():(build/(field+'.json')).write_text(json.dumps(value,separators=(',',':')),encoding='utf-8')
-    folder=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity'
+    folder=lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity'
     oracles=[folder/(name+'.java') for name in ['VanillaMaterialConditionOracle','VanillaAnchorOracle','VanillaBiomeTemperatureOracle','VanillaBlockStateCodecOracle']]
     sources=[*oracles,Path(__file__),*[lab.ROOT/'tools'/name for name in ['test_material_condition_parity.py','test_biome_temperature_parity.py','test_worldgen_parity.py','test_rust_parity.py','lab.py']],lab.ROOT/'Cargo.toml',lab.ROOT/'Cargo.lock',lab.ROOT/'crates/cxw-rust-core/Cargo.toml',lab.ROOT/'crates/cxw-rust-world/Cargo.toml',*sorted((lab.ROOT/'crates/cxw-rust-core/src').rglob('*.rs')),*sorted((lab.ROOT/'crates/cxw-rust-world/src').rglob('*.rs')),lab.ROOT/'crates/cxw-rust-world/examples/probe/material_condition_fixture.rs']
     tested_sources=base.source_hashes(sources);classes=build/'classes';classes.mkdir(exist_ok=True)

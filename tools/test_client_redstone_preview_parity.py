@@ -20,7 +20,7 @@ def main():
         raise FileNotFoundError(resources)
     work = lab.LOCAL / 'client-redstone-preview-parity'
     work.mkdir(parents=True, exist_ok=True)
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaClientRedstonePreviewOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaClientRedstonePreviewOracle.java'
     dependencies = os.pathsep.join(map(str, [jars['client'], *libraries]))
     base.run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none',
               '-cp', dependencies, '-d', str(work), str(oracle)])

@@ -1073,7 +1073,7 @@ def main():
     dependencies = os.pathsep.join(map(str, [jars['server'], *libraries]))
     java_root = lab.ROOT / 'mods/cxw-rust-system/src/test/java'
     d.run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none', '-sourcepath', str(java_root), '-nowarn',
-           '-cp', dependencies, '-d', str(classes), str(java_root / 'dev/horizonlab/parity/VanillaDispenserOracle.java')])
+           '-cp', dependencies, '-d', str(classes), str(java_root / 'dev/cxwrustlab/parity/VanillaDispenserOracle.java')])
     d.run(['java', '-Xmx3G', '-cp', str(classes) + os.pathsep + dependencies, 'dev.cxwrustlab.parity.VanillaDispenserOracle',
            str(resources), str(work / 'cases.jsonl'), str(work / 'native.txt')])
     d.run([*fast_bins.command('cxw-rust-client'), '-q'], cwd=lab.ROOT,

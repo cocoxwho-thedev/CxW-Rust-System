@@ -46,7 +46,7 @@ def main():
     report_path.unlink(missing_ok=True)
     inputs = build / 'cases.jsonl'
     inputs.write_text(''.join(json.dumps(c) + '\n' for c in corpus()), encoding='utf-8')
-    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaStackFoilOracle.java'
+    oracle = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaStackFoilOracle.java'
     flags_oracle = oracle.with_name('VanillaStackModelFlagsOracle.java')
     flags_inputs = build / 'flags-cases.jsonl'
     flags_inputs.write_text(''.join(json.dumps(c) + '\n' for c in flags_corpus()), encoding='utf-8')

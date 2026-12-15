@@ -40,7 +40,7 @@ def main():
     inputs.write_text(''.join(label + '\t' + item + ('[' + arg + ']' if arg else '') + '\t'
                              + f'{{id:"{item}",count:1,components:{patch}}}\n'
                              for label, item, arg, patch in cases()), encoding='utf-8')
-    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaStoredEnchantmentPatchOracle.java'
+    source = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaStoredEnchantmentPatchOracle.java'
     sources = [Path(__file__), source, source.parent / 'ParityData.java', inputs, lab.ROOT / 'Cargo.lock',
                lab.ROOT / 'crates/cxw-rust-items/src/item_data.rs', lab.ROOT / 'crates/cxw-rust-items/src/item_nbt.rs',
                lab.ROOT / 'crates/cxw-rust-items/examples/stored_enchantment_patch_probe.rs']

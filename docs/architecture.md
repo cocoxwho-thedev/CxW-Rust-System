@@ -129,7 +129,7 @@ Game workspace (root `Cargo.toml`); `launcher/` and `crates/cxw-rust-telemetry-s
 | `cxw-rust-dualsense`, `cxw-rust-threads`, `cxw-rust-release-sign`, `cxw-rust-bots`, `xtask` | DualSense and Xbox One output, thread priorities, signed release checksums, load-test bots, repo tasks |
 | `launcher/` | GPUI launcher: `main.rs` (UI), `backend.rs` (installs, updates), `cli.rs`, `mcp.rs`, `*_page.rs` |
 
-Other top-level folders: `tools/` (harnesses and dev scripts), `tests/` (Python unit tests: `python3 -m unittest discover -s tests`), `mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/` (Java oracles), `docs/`, `.github/workflows/`. The website (cxw-rust.dev) is the private `cocoxwho-thedev/CxW-Rust-System-site`: its build reads `README.md`, `launcher/links.json`, `docs/api/`, `roadmap/roadmap.json` and `crates/cxw-rust-theme/tokens.css` from main.
+Other top-level folders: `tools/` (harnesses and dev scripts), `tests/` (Python unit tests: `python3 -m unittest discover -s tests`), `mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/` (Java oracles), `docs/`, `.github/workflows/`. The website (cxw-rust.dev) is the private `cocoxwho-thedev/CxW-Rust-System-site`: its build reads `README.md`, `launcher/links.json`, `docs/api/`, `roadmap/roadmap.json` and `crates/cxw-rust-theme/tokens.css` from main.
 
 ## `cxw-rust-client`: where things live
 

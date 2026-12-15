@@ -78,7 +78,7 @@ def run(args):
         lock,jars,libraries=runner.base.verify_artifacts()
         classes=out/'classes';classes.mkdir()
         dependency=os.pathsep.join(map(str,libraries))
-        oracle=runner.lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaCommandExecOracle.java'
+        oracle=runner.lab.ROOT/'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaCommandExecOracle.java'
         with (out/'compile-java.log').open('w') as log:
             subprocess.run(['javac','--release',str(lock['minecraft']['java_major']),'-proc:none','-cp',str(jars['server'])+os.pathsep+dependency,'-d',str(classes),str(oracle)],stdout=log,stderr=subprocess.STDOUT,check=True)
         cwd=out/'java';cwd.mkdir()

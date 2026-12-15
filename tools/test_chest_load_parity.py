@@ -42,8 +42,8 @@ def main():
                lab.ROOT / 'crates/cxw-rust-client/src/save.rs',
                lab.ROOT / 'crates/cxw-rust-client-core/src/identifier.rs',
                lab.ROOT / 'crates/cxw-rust-client/examples/probe/chest_load_fixture.rs',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaChestLoadOracle.java',
-               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/ParityData.java']
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaChestLoadOracle.java',
+               lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/ParityData.java']
     hashes = base.source_hashes(sources)
     rows = list(cases())
     inputs = build / 'inputs.txt'

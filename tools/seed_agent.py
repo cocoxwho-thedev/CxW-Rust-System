@@ -14,7 +14,7 @@ try:
 except ImportError:
     import lab
 
-SOURCE = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/SeedAgent.java'
+SOURCE = lab.ROOT / 'mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/SeedAgent.java'
 ENV = {'CXW_RUST_TEST_SEEDS': '1'}
 MANIFEST = 'Manifest-Version: 1.0\r\nPremain-Class: dev.cxwrustlab.parity.SeedAgent\r\n\r\n'
 # A fixed date: the same classes make the same jar, which tools/parity_shim.py hashes as an oracle input.

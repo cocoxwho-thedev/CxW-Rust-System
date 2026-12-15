@@ -52,7 +52,7 @@ def main():
     report_path = build / "report.json"
     report_path.unlink(missing_ok=True)
     lock, jars, libraries = test_rust_parity.verify_artifacts()
-    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/horizonlab/parity/VanillaFloatLogOracle.java"
+    source = lab.ROOT / "mods/cxw-rust-system/src/test/java/dev/cxwrustlab/parity/VanillaFloatLogOracle.java"
     sources = [source, Path(__file__), lab.ROOT / "tools/test_rust_parity.py", lab.ROOT / "tools/lab.py",
         *sorted((lab.ROOT / "crates/cxw-rust-core").rglob("*.rs")), lab.ROOT / "crates/cxw-rust-core/Cargo.toml",
         lab.ROOT / "Cargo.toml", lab.ROOT / "Cargo.lock"]
