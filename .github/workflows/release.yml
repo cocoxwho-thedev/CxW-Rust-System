@@ -80,7 +80,7 @@ jobs:
           fi
           ls -la release-assets
       - name: Upload build artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: CxW-Rust-System-${{ matrix.platform }}-${{ matrix.arch }}
           path: release-assets/*
@@ -93,7 +93,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download all builds
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           pattern: CxW-Rust-System-*
           path: release-assets
