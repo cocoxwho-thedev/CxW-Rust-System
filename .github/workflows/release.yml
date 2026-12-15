@@ -51,6 +51,10 @@ jobs:
         uses: actions/checkout@v7
       - name: Set up Rust toolchain
         uses: actions-rust-lang/setup-rust-toolchain@v2
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-dev libwayland-dev libx11-xcb-dev libfontconfig-dev libvulkan-dev libasound2-dev libudev-dev libssl-dev pkg-config
       - name: Build CxW Rust System client and prepare tool
         shell: bash
         run: |
